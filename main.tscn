@@ -1,0 +1,102 @@
+[gd_scene format=3 uid="uid://daujabbqipipy"]
+
+[ext_resource type="Script" uid="uid://bls8kiuin0fol" path="res://game.gd" id="1_ig7tw"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7dm0k"]
+bg_color = Color(0.22310293, 0.22310287, 0.22310299, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[node name="Node2D" type="Node2D" unique_id=358139003]
+
+[node name="MainUI" type="CanvasLayer" parent="." unique_id=335895361]
+script = ExtResource("1_ig7tw")
+
+[node name="UpgradeUI" type="Panel" parent="MainUI" unique_id=1773368516]
+offset_left = 750.0
+offset_right = 1152.0
+offset_bottom = 648.0
+
+[node name="TitleLabel" type="Label" parent="MainUI/UpgradeUI" unique_id=1808330266]
+layout_mode = 0
+offset_left = 124.0
+offset_top = 20.0
+offset_right = 266.0
+offset_bottom = 43.0
+text = "empire idle clicker"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainUI/UpgradeUI" unique_id=1252364837]
+layout_mode = 0
+offset_left = 9.0
+offset_top = 129.0
+offset_right = 393.0
+offset_bottom = 577.0
+
+[node name="Upgrade1" type="Panel" parent="MainUI/UpgradeUI/VBoxContainer" unique_id=1308600142]
+custom_minimum_size = Vector2(384, 77)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_7dm0k")
+
+[node name="UpgradeLabel" type="Label" parent="MainUI/UpgradeUI/VBoxContainer/Upgrade1" unique_id=36950977]
+layout_mode = 0
+offset_left = 21.0
+offset_top = 12.0
+offset_right = 105.0
+offset_bottom = 35.0
+text = "Build Farm"
+
+[node name="CostLabel" type="Label" parent="MainUI/UpgradeUI/VBoxContainer/Upgrade1" unique_id=514910670]
+layout_mode = 0
+offset_left = 31.0
+offset_top = 44.0
+offset_right = 92.0
+offset_bottom = 67.0
+text = "Cost: 10$"
+
+[node name="QuantityLabel" type="Label" parent="MainUI/UpgradeUI/VBoxContainer/Upgrade1" unique_id=1959301369]
+layout_mode = 0
+offset_left = 117.0
+offset_top = 12.0
+offset_right = 135.0
+offset_bottom = 35.0
+text = "0x"
+
+[node name="UpgradeButton" type="Button" parent="MainUI/UpgradeUI/VBoxContainer/Upgrade1" unique_id=1028380582]
+layout_mode = 0
+offset_left = 272.0
+offset_top = 22.0
+offset_right = 368.0
+offset_bottom = 53.0
+text = "Upgrade"
+
+[node name="StatsUI" type="Panel" parent="MainUI" unique_id=1173437360]
+offset_left = 13.0
+offset_top = 13.0
+offset_right = 184.0
+offset_bottom = 70.0
+
+[node name="TreasuryLabel" type="Label" parent="MainUI/StatsUI" unique_id=762053530]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 17.0
+offset_right = 62.0
+offset_bottom = 40.0
+text = "0$"
+
+[node name="IncomePSLabel" type="Label" parent="MainUI/StatsUI" unique_id=1787509360]
+layout_mode = 0
+offset_left = 122.0
+offset_top = 17.0
+offset_right = 162.0
+offset_bottom = 40.0
+text = "0/s"
+
+[node name="WorkButton" type="Button" parent="MainUI" unique_id=596115798]
+offset_left = 320.0
+offset_top = 448.0
+offset_right = 448.0
+offset_bottom = 576.0
+text = "Work"
