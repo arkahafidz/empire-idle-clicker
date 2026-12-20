@@ -22,7 +22,7 @@ Events="*uid://da8kro3b1gb3m"
 [display]
 
 window/stretch/mode="canvas_items"
-window/stretch/aspect="expand"
+window/stretch/aspect="keep_width"
 
 [editor_plugins]
 

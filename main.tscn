@@ -46,7 +46,7 @@ offset_left = 21.0
 offset_top = 12.0
 offset_right = 105.0
 offset_bottom = 35.0
-text = "Build Farm"
+text = "Upgrade Pickaxe"
 
 [node name="CostLabel" type="Label" parent="MainUI/UpgradeUI/VBoxContainer/Upgrade1" unique_id=514910670]
 layout_mode = 0
@@ -54,9 +54,47 @@ offset_left = 31.0
 offset_top = 44.0
 offset_right = 92.0
 offset_bottom = 67.0
-text = "Cost: 10$"
+text = "Cost: 5$"
 
 [node name="QuantityLabel" type="Label" parent="MainUI/UpgradeUI/VBoxContainer/Upgrade1" unique_id=1959301369]
+layout_mode = 0
+offset_left = 156.0
+offset_top = 11.0
+offset_right = 174.0
+offset_bottom = 34.0
+text = "0x"
+
+[node name="UpgradeButton" type="Button" parent="MainUI/UpgradeUI/VBoxContainer/Upgrade1" unique_id=1028380582]
+layout_mode = 0
+offset_left = 272.0
+offset_top = 22.0
+offset_right = 368.0
+offset_bottom = 53.0
+text = "Upgrade"
+
+[node name="Upgrade2" type="Panel" parent="MainUI/UpgradeUI/VBoxContainer" unique_id=452445250]
+custom_minimum_size = Vector2(384, 77)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_7dm0k")
+
+[node name="UpgradeLabel" type="Label" parent="MainUI/UpgradeUI/VBoxContainer/Upgrade2" unique_id=2091205412]
+layout_mode = 0
+offset_left = 21.0
+offset_top = 12.0
+offset_right = 105.0
+offset_bottom = 35.0
+text = "Build Farm"
+
+[node name="CostLabel" type="Label" parent="MainUI/UpgradeUI/VBoxContainer/Upgrade2" unique_id=1799778194]
+layout_mode = 0
+offset_left = 31.0
+offset_top = 44.0
+offset_right = 92.0
+offset_bottom = 67.0
+text = "Cost: 10$"
+
+[node name="QuantityLabel" type="Label" parent="MainUI/UpgradeUI/VBoxContainer/Upgrade2" unique_id=485904017]
 layout_mode = 0
 offset_left = 117.0
 offset_top = 12.0
@@ -64,7 +102,7 @@ offset_right = 135.0
 offset_bottom = 35.0
 text = "0x"
 
-[node name="UpgradeButton" type="Button" parent="MainUI/UpgradeUI/VBoxContainer/Upgrade1" unique_id=1028380582]
+[node name="UpgradeButton" type="Button" parent="MainUI/UpgradeUI/VBoxContainer/Upgrade2" unique_id=1304479448]
 layout_mode = 0
 offset_left = 272.0
 offset_top = 22.0
@@ -82,7 +120,7 @@ offset_bottom = 70.0
 layout_mode = 0
 offset_left = 22.0
 offset_top = 17.0
-offset_right = 62.0
+offset_right = 109.0
 offset_bottom = 40.0
 text = "0$"
 
@@ -95,8 +133,8 @@ offset_bottom = 40.0
 text = "0/s"
 
 [node name="WorkButton" type="Button" parent="MainUI" unique_id=596115798]
-offset_left = 320.0
-offset_top = 448.0
-offset_right = 448.0
-offset_bottom = 576.0
+offset_left = 339.0
+offset_top = 528.0
+offset_right = 403.0
+offset_bottom = 592.0
 text = "Work"
