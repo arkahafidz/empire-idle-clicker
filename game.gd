@@ -17,6 +17,7 @@ extends CanvasLayer
 @onready var nav_upg: Button = $NavigationUI/HBoxContainer/UpgradeButton
 
 var cd: float = 0.0
+var events_cd: float = 0.0
 
 func _ready() -> void:
 	work_button.pressed.connect(selfwork)
@@ -28,11 +29,16 @@ func _ready() -> void:
 	
 func _physics_process(delta: float) -> void:
 	cd += delta
+	events_cd += delta
 	if cd >= 1.0 and Events.upgrade_quantity2 >= 1:
 		Events.treasury += int(Events.income_second)
 		income_effect(Events.income_second)
 		update_stats_ui()
 		cd = 0
+		
+	if events_cd >= randf_range(0.2, 1.0):
+		events_cd = 0.0
+		events_triggered()
 	
 func selfwork() -> void:
 	Events.treasury += int(Events.income_cps)
@@ -87,3 +93,8 @@ func income_effect(income: int) -> void:
 	tween_opa.tween_property(duplicated_effect_label, "modulate:a", 0.0, 1.0)
 	await tween_pos.finished
 	duplicated_effect_label.queue_free()
+	
+func events_triggered() -> void:
+	var event_variant = randi_range(1, 3)
+	var choosed_event = event_variant
+	Events.event_pick_text(choosed_event)
