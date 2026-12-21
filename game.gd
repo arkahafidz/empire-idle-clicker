@@ -106,7 +106,20 @@ func income_effect(income: int) -> void:
 func events_triggered() -> void:
 	var event_variant = randi_range(1, 3)
 	var choosed_event = event_variant
-	events_label.text = Events.event_pick_text(choosed_event)
+	var data = Events.get_event_data(choosed_event)
+	
+	events_label.text = str(data.get("text", ""))
+	var options: Array = data.get("options", [])
+	var option_buttons: Array[Button] = [option1, option2, option3]
+	
+	for a in range(option_buttons.size()):
+		var btn = option_buttons[a]
+		if a < options.size() and str(options[a]):
+			btn.text = str(options[a])
+			btn.visible = true
+		else:
+			btn.visible = false
+	
 	events_ui.visible = true
 	Events.game_running = false
 
@@ -122,7 +135,6 @@ func events_choosen(choice: int) -> void:
 				print("aawawpaw")
 			elif choice == 2:
 				print("waawpowapowap")
-				
 		3:
 			if choice == 1:
 				print("awawawaaaa")

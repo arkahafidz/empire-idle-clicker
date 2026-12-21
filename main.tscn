@@ -14,6 +14,44 @@ corner_radius_bottom_left = 5
 [node name="MainUI" type="CanvasLayer" parent="." unique_id=335895361]
 script = ExtResource("1_ig7tw")
 
+[node name="RebirthUI" type="Panel" parent="MainUI" unique_id=1089687747]
+visible = false
+offset_left = 750.0
+offset_right = 1152.0
+offset_bottom = 648.0
+
+[node name="RebirthButton" type="Button" parent="MainUI/RebirthUI" unique_id=79395073]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.48800004
+anchor_top = 0.72800004
+anchor_right = 0.48800004
+anchor_bottom = 0.72800004
+offset_left = -52.17601
+offset_top = -196.74402
+offset_right = 52.82399
+offset_bottom = -156.74402
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(32, 31)
+text = "Rebirth Now"
+
+[node name="RebirthLabel" type="Label" parent="MainUI/RebirthUI" unique_id=526548394]
+layout_mode = 0
+offset_left = 50.0
+offset_top = 239.0
+offset_right = 363.0
+offset_bottom = 262.0
+text = "get 3x multiplier income for each rebirth"
+
+[node name="TitleLabel" type="Label" parent="MainUI/RebirthUI" unique_id=1015652957]
+layout_mode = 0
+offset_left = 124.0
+offset_top = 20.0
+offset_right = 266.0
+offset_bottom = 43.0
+text = "empire idle clicker"
+
 [node name="UpgradeUI" type="Panel" parent="MainUI" unique_id=1773368516]
 visible = false
 offset_left = 750.0
@@ -165,6 +203,12 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 10
 text = "Upgrade"
 
+[node name="RebirthButton" type="Button" parent="MainUI/NavigationUI/HBoxContainer" unique_id=1094503422]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "Rebirth"
+
 [node name="StatsUI" type="Panel" parent="MainUI" unique_id=1173437360]
 offset_left = 13.0
 offset_top = 13.0
@@ -196,24 +240,24 @@ text = "0/s"
 
 [node name="EventsUI" type="Panel" parent="MainUI" unique_id=386885009]
 visible = false
-offset_left = 16.0
-offset_top = 444.0
-offset_right = 286.0
-offset_bottom = 633.0
+offset_left = 238.0
+offset_top = 239.0
+offset_right = 592.2857
+offset_bottom = 487.0
 
 [node name="EventsLabel" type="Label" parent="MainUI/EventsUI" unique_id=456943767]
 layout_mode = 0
 offset_left = 8.0
 offset_top = 9.0
-offset_right = 259.0
-offset_bottom = 100.0
+offset_right = 346.0
+offset_bottom = 153.0
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MainUI/EventsUI" unique_id=1820704154]
 layout_mode = 0
-offset_left = 64.0
-offset_top = 108.0
-offset_right = 203.0
-offset_bottom = 182.0
+offset_left = 42.0
+offset_top = 162.0
+offset_right = 304.973
+offset_bottom = 236.0
 
 [node name="Option1" type="Button" parent="MainUI/EventsUI/VBoxContainer" unique_id=924073081]
 custom_minimum_size = Vector2(0, 15)
