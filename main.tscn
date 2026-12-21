@@ -193,3 +193,42 @@ offset_top = 17.0
 offset_right = 162.0
 offset_bottom = 40.0
 text = "0/s"
+
+[node name="EventsUI" type="Panel" parent="MainUI" unique_id=386885009]
+visible = false
+offset_left = 16.0
+offset_top = 444.0
+offset_right = 286.0
+offset_bottom = 633.0
+
+[node name="EventsLabel" type="Label" parent="MainUI/EventsUI" unique_id=456943767]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 9.0
+offset_right = 259.0
+offset_bottom = 100.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainUI/EventsUI" unique_id=1820704154]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 108.0
+offset_right = 203.0
+offset_bottom = 182.0
+
+[node name="Option1" type="Button" parent="MainUI/EventsUI/VBoxContainer" unique_id=924073081]
+custom_minimum_size = Vector2(0, 15)
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "Option"
+
+[node name="Option2" type="Button" parent="MainUI/EventsUI/VBoxContainer" unique_id=1589190432]
+custom_minimum_size = Vector2(0, 15)
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "Option"
+
+[node name="Option3" type="Button" parent="MainUI/EventsUI/VBoxContainer" unique_id=1918797235]
+custom_minimum_size = Vector2(0, 15)
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "Option"

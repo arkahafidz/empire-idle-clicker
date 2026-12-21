@@ -15,6 +15,11 @@ extends CanvasLayer
 @onready var nav_ui: Panel = $NavigationUI
 @onready var nav_work: Button = $NavigationUI/HBoxContainer/WorkButton
 @onready var nav_upg: Button = $NavigationUI/HBoxContainer/UpgradeButton
+@onready var events_ui: Panel = $EventsUI
+@onready var events_label: Label = $EventsUI/EventsLabel
+@onready var option1: Button = $EventsUI/VBoxContainer/Option1
+@onready var option2: Button = $EventsUI/VBoxContainer/Option2
+@onready var option3: Button = $EventsUI/VBoxContainer/Option3
 
 var cd: float = 0.0
 var events_cd: float = 0.0
@@ -27,16 +32,20 @@ func _ready() -> void:
 	nav_upg.pressed.connect(open_upgui)
 	update_stats_ui()
 	
+	option1.pressed.connect(func() -> void: events_choosen(1))
+	option2.pressed.connect(func() -> void: events_choosen(2))
+	option3.pressed.connect(func() -> void: events_choosen(3))
+	
 func _physics_process(delta: float) -> void:
 	cd += delta
 	events_cd += delta
-	if cd >= 1.0 and Events.upgrade_quantity2 >= 1:
+	if cd >= 1.0 and Events.upgrade_quantity2 >= 1 and Events.game_running == true:
 		Events.treasury += int(Events.income_second)
 		income_effect(Events.income_second)
 		update_stats_ui()
 		cd = 0
 		
-	if events_cd >= randf_range(0.2, 1.0):
+	if events_cd >= randf_range(5.0, 10.0) and Events.game_running == true:
 		events_cd = 0.0
 		events_triggered()
 	
@@ -97,4 +106,31 @@ func income_effect(income: int) -> void:
 func events_triggered() -> void:
 	var event_variant = randi_range(1, 3)
 	var choosed_event = event_variant
-	Events.event_pick_text(choosed_event)
+	events_label.text = Events.event_pick_text(choosed_event)
+	events_ui.visible = true
+	Events.game_running = false
+
+func events_choosen(choice: int) -> void:
+	match Events.current_event_id:
+		1:
+			if choice == 1:
+				print("+300 monehhh")
+			elif choice == 2:
+				print("noooo")
+		2:
+			if choice == 1:
+				print("aawawpaw")
+			elif choice == 2:
+				print("waawpowapowap")
+				
+		3:
+			if choice == 1:
+				print("awawawaaaa")
+			elif choice == 2:
+				print("aaaaaaaaaaaaaaaaaaa")
+
+	Events.current_event_id = 0
+	events_ui.visible = false
+	events_cd = 0.0
+	Events.game_running = true
+	update_stats_ui()
