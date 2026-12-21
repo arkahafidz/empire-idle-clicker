@@ -1,6 +1,6 @@
 extends CanvasLayer
 
-@onready var work_button: Button = $WorkButton
+@onready var work_button: Button = $WorkUI/WorkButton
 @onready var treasury_label: Label = $StatsUI/TreasuryLabel
 @onready var upgrade_button1: Button = $UpgradeUI/VBoxContainer/Upgrade1/UpgradeButton
 @onready var quantity_label1: Label = $UpgradeUI/VBoxContainer/Upgrade1/QuantityLabel
@@ -9,6 +9,12 @@ extends CanvasLayer
 @onready var quantity_label2: Label = $UpgradeUI/VBoxContainer/Upgrade2/QuantityLabel
 @onready var cost_label2: Label = $UpgradeUI/VBoxContainer/Upgrade2/CostLabel
 @onready var income_ps_label: Label = $StatsUI/IncomePSLabel
+@onready var effect_label: Label = $StatsUI/EffectLabel
+@onready var upg_ui: Panel = $UpgradeUI
+@onready var work_ui: Panel = $WorkUI
+@onready var nav_ui: Panel = $NavigationUI
+@onready var nav_work: Button = $NavigationUI/HBoxContainer/WorkButton
+@onready var nav_upg: Button = $NavigationUI/HBoxContainer/UpgradeButton
 
 var cd: float = 0.0
 
@@ -16,21 +22,38 @@ func _ready() -> void:
 	work_button.pressed.connect(selfwork)
 	upgrade_button1.pressed.connect(buy_upgrade1)
 	upgrade_button2.pressed.connect(buy_upgrade2)
+	nav_work.pressed.connect(open_workui)
+	nav_upg.pressed.connect(open_upgui)
+	update_stats_ui()
 	
 func _physics_process(delta: float) -> void:
 	cd += delta
-	if cd >= 1.0:
+	if cd >= 1.0 and Events.upgrade_quantity2 >= 1:
 		Events.treasury += int(Events.income_second)
+		income_effect(Events.income_second)
 		update_stats_ui()
 		cd = 0
 	
 func selfwork() -> void:
 	Events.treasury += int(Events.income_cps)
+	income_effect(Events.income_cps)
 	update_stats_ui()
+	
+	var tween = create_tween()
+	tween.tween_property(work_button, "scale", Vector2(1.2, 1.2), 0.08).set_ease(Tween.EASE_OUT)
+	tween.tween_property(work_button, "scale", Vector2(1, 1), 0.08).set_ease(Tween.EASE_IN)
 
 func update_stats_ui() -> void:
 	treasury_label.text = str(Events.treasury) + "$"
 	income_ps_label.text = str(Events.income_second) + "/s"
+	
+func open_workui() -> void:
+	work_ui.visible = true
+	upg_ui.visible = false
+	
+func open_upgui() -> void:
+	work_ui.visible = false
+	upg_ui.visible = true
 	
 func buy_upgrade1() -> void:
 	if Events.treasury >= Events.upgrade_cost1:
@@ -53,3 +76,14 @@ func buy_upgrade2() -> void:
 		Events.income_second += 1
 		Events.treasury = int(Events.treasury)
 		update_stats_ui()
+		
+func income_effect(income: int) -> void:
+	var duplicated_effect_label = effect_label.duplicate()
+	duplicated_effect_label.text = "+" + str(income)
+	add_child(duplicated_effect_label)
+	var tween_pos = create_tween()
+	var tween_opa = create_tween()
+	tween_pos.tween_property(duplicated_effect_label, "position:y", 100, 1.0)
+	tween_opa.tween_property(duplicated_effect_label, "modulate:a", 0.0, 1.0)
+	await tween_pos.finished
+	duplicated_effect_label.queue_free()

@@ -15,6 +15,7 @@ corner_radius_bottom_left = 5
 script = ExtResource("1_ig7tw")
 
 [node name="UpgradeUI" type="Panel" parent="MainUI" unique_id=1773368516]
+visible = false
 offset_left = 750.0
 offset_right = 1152.0
 offset_bottom = 648.0
@@ -110,6 +111,60 @@ offset_right = 368.0
 offset_bottom = 53.0
 text = "Upgrade"
 
+[node name="WorkUI" type="Panel" parent="MainUI" unique_id=774302830]
+offset_left = 750.0
+offset_right = 1152.0
+offset_bottom = 648.0
+
+[node name="WorkButton" type="Button" parent="MainUI/WorkUI" unique_id=596115798]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.48800004
+anchor_top = 0.72800004
+anchor_right = 0.48800004
+anchor_bottom = 0.72800004
+offset_left = -32.17601
+offset_top = -31.744019
+offset_right = 31.82399
+offset_bottom = 32.25598
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(32, 31)
+text = "Work"
+
+[node name="TitleLabel" type="Label" parent="MainUI/WorkUI" unique_id=294488526]
+layout_mode = 0
+offset_left = 124.0
+offset_top = 20.0
+offset_right = 266.0
+offset_bottom = 43.0
+text = "empire idle clicker"
+
+[node name="NavigationUI" type="Panel" parent="MainUI" unique_id=86407576]
+offset_left = 762.0
+offset_top = 562.0
+offset_right = 1132.0
+offset_bottom = 639.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MainUI/NavigationUI" unique_id=215341494]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 3.0
+offset_right = 368.0
+offset_bottom = 73.0
+
+[node name="WorkButton" type="Button" parent="MainUI/NavigationUI/HBoxContainer" unique_id=911124371]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "Work"
+
+[node name="UpgradeButton" type="Button" parent="MainUI/NavigationUI/HBoxContainer" unique_id=1070127499]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "Upgrade"
+
 [node name="StatsUI" type="Panel" parent="MainUI" unique_id=1173437360]
 offset_left = 13.0
 offset_top = 13.0
@@ -124,6 +179,13 @@ offset_right = 109.0
 offset_bottom = 40.0
 text = "0$"
 
+[node name="EffectLabel" type="Label" parent="MainUI/StatsUI" unique_id=255295336]
+layout_mode = 0
+offset_left = 46.0
+offset_top = 43.0
+offset_right = 133.0
+offset_bottom = 66.0
+
 [node name="IncomePSLabel" type="Label" parent="MainUI/StatsUI" unique_id=1787509360]
 layout_mode = 0
 offset_left = 122.0
@@ -131,10 +193,3 @@ offset_top = 17.0
 offset_right = 162.0
 offset_bottom = 40.0
 text = "0/s"
-
-[node name="WorkButton" type="Button" parent="MainUI" unique_id=596115798]
-offset_left = 339.0
-offset_top = 528.0
-offset_right = 403.0
-offset_bottom = 592.0
-text = "Work"
