@@ -3,7 +3,8 @@ extends Node
 var treasury = 0
 var income_cps = 1
 var income_second = 0
-var rebirth = 0
+var rebirth = 1
+var rebirth_cost = 100
 
 var upgrade_cost1 = 5
 var upgrade_quantity1 = 0
@@ -27,6 +28,9 @@ var events_data = {
 		"options": ["op1", "op2", "op3"],
 	},
 }
+func recalculate() -> void:
+	income_cps *= rebirth
+	income_second *= rebirth
 
 func get_event_data(number: int) -> Dictionary:
 	current_event_id = number if events_data.has(number) else 0

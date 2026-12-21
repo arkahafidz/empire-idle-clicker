@@ -15,11 +15,19 @@ extends CanvasLayer
 @onready var nav_ui: Panel = $NavigationUI
 @onready var nav_work: Button = $NavigationUI/HBoxContainer/WorkButton
 @onready var nav_upg: Button = $NavigationUI/HBoxContainer/UpgradeButton
+@onready var nav_rebirth: Button = $NavigationUI/HBoxContainer/RebirthButton
 @onready var events_ui: Panel = $EventsUI
 @onready var events_label: Label = $EventsUI/EventsLabel
 @onready var option1: Button = $EventsUI/VBoxContainer/Option1
 @onready var option2: Button = $EventsUI/VBoxContainer/Option2
 @onready var option3: Button = $EventsUI/VBoxContainer/Option3
+@onready var rebirth_ui: Panel = $RebirthUI
+@onready var rebirth_button: Button = $RebirthUI/RebirthButton
+@onready var rebirth_cost_label: Label = $RebirthUI/CostLabel
+@onready var rebirth_label_stats: Label = $StatsUI/RebirthLabel
+@onready var pickaxe: Label = $Pickaxe
+@onready var cps_label: Label = $WorkUI/CPSLabel
+@onready var particles: CPUParticles2D = $CPUParticles2D
 
 var cd: float = 0.0
 var events_cd: float = 0.0
@@ -30,6 +38,8 @@ func _ready() -> void:
 	upgrade_button2.pressed.connect(buy_upgrade2)
 	nav_work.pressed.connect(open_workui)
 	nav_upg.pressed.connect(open_upgui)
+	nav_rebirth.pressed.connect(open_rebirthui)
+	rebirth_button.pressed.connect(rebirth_triggered)
 	update_stats_ui()
 	
 	option1.pressed.connect(func() -> void: events_choosen(1))
@@ -58,17 +68,36 @@ func selfwork() -> void:
 	tween.tween_property(work_button, "scale", Vector2(1.2, 1.2), 0.08).set_ease(Tween.EASE_OUT)
 	tween.tween_property(work_button, "scale", Vector2(1, 1), 0.08).set_ease(Tween.EASE_IN)
 
+	var tween_pickaxe = create_tween()
+	tween_pickaxe.tween_property(pickaxe, "rotation_degrees", -68.2, 0.05)
+	tween_pickaxe.tween_property(pickaxe, "rotation_degrees", 0.0, 0.1)
+	
+	var dup_particles = particles.duplicate()
+	particles.get_parent().add_child(dup_particles)
+	dup_particles.emitting = true
+	
 func update_stats_ui() -> void:
 	treasury_label.text = str(Events.treasury) + "$"
 	income_ps_label.text = str(Events.income_second) + "/s"
+	rebirth_label_stats.text = "Rebirth: " + str(Events.rebirth)
+	cps_label.text = "Income per click: " + str(Events.income_cps) + "$"
 	
 func open_workui() -> void:
 	work_ui.visible = true
 	upg_ui.visible = false
+	rebirth_ui.visible = false
+	cps_label.text = "Income per click: " + str(Events.income_cps) + "$"
 	
 func open_upgui() -> void:
 	work_ui.visible = false
 	upg_ui.visible = true
+	rebirth_ui.visible = false
+	
+func open_rebirthui() -> void:
+	work_ui.visible = false
+	upg_ui.visible = false
+	rebirth_ui.visible = true
+	rebirth_cost_label.text = "$" + str(Events.rebirth_cost)
 	
 func buy_upgrade1() -> void:
 	if Events.treasury >= Events.upgrade_cost1:
@@ -146,3 +175,15 @@ func events_choosen(choice: int) -> void:
 	events_cd = 0.0
 	Events.game_running = true
 	update_stats_ui()
+	
+func rebirth_triggered() -> void:
+	if Events.treasury >= Events.rebirth_cost:
+		Events.treasury -= Events.rebirth_cost
+		Events.rebirth_cost *= 1.2
+		rebirth_cost_label.text = "$" + str(Events.rebirth_cost)
+		Events.rebirth += 1
+		print(Events.rebirth)
+		Events.recalculate()
+		update_stats_ui()
+		
+	

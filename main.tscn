@@ -2,6 +2,9 @@
 
 [ext_resource type="Script" uid="uid://bls8kiuin0fol" path="res://game.gd" id="1_ig7tw"]
 
+[sub_resource type="LabelSettings" id="LabelSettings_pll8k"]
+font_size = 187
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7dm0k"]
 bg_color = Color(0.22310293, 0.22310287, 0.22310299, 1)
 corner_radius_top_left = 5
@@ -13,6 +16,31 @@ corner_radius_bottom_left = 5
 
 [node name="MainUI" type="CanvasLayer" parent="." unique_id=335895361]
 script = ExtResource("1_ig7tw")
+
+[node name="Pickaxe" type="Label" parent="MainUI" unique_id=1264743505]
+offset_left = 280.0
+offset_top = 392.0
+offset_right = 513.0
+offset_bottom = 647.0
+pivot_offset = Vector2(183, 203)
+text = "⛏️"
+label_settings = SubResource("LabelSettings_pll8k")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="MainUI" unique_id=1332390780]
+z_index = -100
+position = Vector2(280, 635)
+emitting = false
+amount = 10
+one_shot = true
+explosiveness = 1.0
+lifetime_randomness = 1.0
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 500.0
+initial_velocity_max = 1000.0
+angle_max = 720.0
+scale_amount_max = 20.0
+color = Color(0.54497427, 0.5449743, 0.5449741, 1)
 
 [node name="RebirthUI" type="Panel" parent="MainUI" unique_id=1089687747]
 visible = false
@@ -40,9 +68,18 @@ text = "Rebirth Now"
 layout_mode = 0
 offset_left = 50.0
 offset_top = 239.0
-offset_right = 363.0
+offset_right = 341.0
 offset_bottom = 262.0
-text = "get 3x multiplier income for each rebirth"
+text = "get multiplier income for each rebirth"
+
+[node name="CostLabel" type="Label" parent="MainUI/RebirthUI" unique_id=22284109]
+layout_mode = 0
+offset_left = 50.0
+offset_top = 315.0
+offset_right = 347.0
+offset_bottom = 338.0
+text = "1$"
+horizontal_alignment = 1
 
 [node name="TitleLabel" type="Label" parent="MainUI/RebirthUI" unique_id=1015652957]
 layout_mode = 0
@@ -178,6 +215,14 @@ offset_right = 266.0
 offset_bottom = 43.0
 text = "empire idle clicker"
 
+[node name="CPSLabel" type="Label" parent="MainUI/WorkUI" unique_id=1314777777]
+layout_mode = 0
+offset_left = 114.0
+offset_top = 360.0
+offset_right = 267.0
+offset_bottom = 383.0
+text = "Income per click: 1$"
+
 [node name="NavigationUI" type="Panel" parent="MainUI" unique_id=86407576]
 offset_left = 762.0
 offset_top = 562.0
@@ -213,7 +258,7 @@ text = "Rebirth"
 offset_left = 13.0
 offset_top = 13.0
 offset_right = 184.0
-offset_bottom = 70.0
+offset_bottom = 95.0
 
 [node name="TreasuryLabel" type="Label" parent="MainUI/StatsUI" unique_id=762053530]
 layout_mode = 0
@@ -229,6 +274,14 @@ offset_left = 46.0
 offset_top = 43.0
 offset_right = 133.0
 offset_bottom = 66.0
+
+[node name="RebirthLabel" type="Label" parent="MainUI/StatsUI" unique_id=1159869013]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 50.0
+offset_right = 130.0
+offset_bottom = 73.0
+text = "Rebirth: 0"
 
 [node name="IncomePSLabel" type="Label" parent="MainUI/StatsUI" unique_id=1787509360]
 layout_mode = 0
