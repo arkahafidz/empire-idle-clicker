@@ -45,7 +45,7 @@ func get_ips() -> int:
 	if upgrades["ui2"]["qty"] <= 0:
 		return 0
 	var base: int = upgrades["ui2"]["qty"] * upgrades["ui2"]["effect"]
-	var mult: float = float(prestige) * pow(prestige_upgrades["p2"]["effect"], prestige_upgrades["p2"]["qty"])
+	var mult: float = float(prestige) * pow(prestige_upgrades["p2"]["effect"], prestige_upgrades["p2"]["qty"]) * stability_penalty()
 	return int(round(base * mult))
 	
 func buy_upgrade(id: String) -> bool:
@@ -87,3 +87,15 @@ func pick_indidents(number: int) -> Dictionary:
 		return {"text": "not found", "options": []}
 	current_event_id = number
 	return incident_data[number]
+	
+func stability_penalty() -> float:
+	if Events.stability == 50:
+		print("none")
+		return 1.0
+	elif Events.stability >= 51:
+		print("2x")
+		return 2.0
+	elif Events.stability <= 49:
+		print("0.5x")
+		return 0.5
+	return 1.0

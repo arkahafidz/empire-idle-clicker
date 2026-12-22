@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://mt3llxrko01e" path="res://gd/game.gd" id="1_ewaw7"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_pll8k"]
-font_size = 187
+font_size = 100
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7dm0k"]
 bg_color = Color(0.22310293, 0.22310287, 0.22310299, 1)
@@ -18,11 +18,11 @@ corner_radius_bottom_left = 5
 script = ExtResource("1_ewaw7")
 
 [node name="Pickaxe" type="Label" parent="MainUI" unique_id=1264743505]
-offset_left = 280.0
-offset_top = 392.0
-offset_right = 513.0
-offset_bottom = 647.0
-pivot_offset = Vector2(183, 203)
+offset_left = 322.0
+offset_top = 495.0
+offset_right = 447.0
+offset_bottom = 632.0
+pivot_offset = Vector2(90, 103)
 text = "⛏️"
 label_settings = SubResource("LabelSettings_pll8k")
 
@@ -272,6 +272,7 @@ offset_bottom = 53.0
 text = "Upgrade"
 
 [node name="WorkUI" type="Panel" parent="MainUI" unique_id=774302830]
+visible = false
 offset_left = 750.0
 offset_right = 1152.0
 offset_bottom = 648.0
@@ -308,6 +309,63 @@ offset_right = 267.0
 offset_bottom = 383.0
 text = "Income per click: 1$"
 
+[node name="OverviewUI" type="Panel" parent="MainUI" unique_id=127623685]
+offset_left = 750.0
+offset_right = 1152.0
+offset_bottom = 648.0
+
+[node name="StabilizeButton" type="Button" parent="MainUI/OverviewUI" unique_id=107288618]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.48800004
+anchor_top = 0.72800004
+anchor_right = 0.48800004
+anchor_bottom = 0.72800004
+offset_left = -36.17601
+offset_top = -70.74402
+offset_right = 27.82399
+offset_bottom = -6.7440186
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(32, 31)
+text = "Stabilize at once! 
+(require < 50%)"
+
+[node name="TitleLabel" type="Label" parent="MainUI/OverviewUI" unique_id=1912528554]
+layout_mode = 0
+offset_left = 124.0
+offset_top = 20.0
+offset_right = 266.0
+offset_bottom = 43.0
+text = "empire idle clicker"
+
+[node name="InfoLabel" type="Label" parent="MainUI/OverviewUI" unique_id=137311009]
+layout_mode = 0
+offset_left = 114.0
+offset_top = 472.0
+offset_right = 284.0
+offset_bottom = 495.0
+text = "Cost: $100 and CD 10s"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainUI/OverviewUI" unique_id=1615456]
+layout_mode = 0
+offset_left = 107.0
+offset_top = 296.0
+offset_right = 281.0
+offset_bottom = 373.0
+
+[node name="TreasuryLabel" type="Label" parent="MainUI/OverviewUI/VBoxContainer" unique_id=912202199]
+layout_mode = 2
+text = "Empire's Treasury: $0"
+
+[node name="IncomeLabel" type="Label" parent="MainUI/OverviewUI/VBoxContainer" unique_id=675414069]
+layout_mode = 2
+text = "Empire's Income: $0/s"
+
+[node name="StabilityLabel" type="Label" parent="MainUI/OverviewUI/VBoxContainer" unique_id=301521014]
+layout_mode = 2
+text = "Empire's Stability: 50%"
+
 [node name="NavigationUI" type="Panel" parent="MainUI" unique_id=86407576]
 offset_left = 762.0
 offset_top = 562.0
@@ -320,6 +378,13 @@ offset_left = 1.0
 offset_top = 3.0
 offset_right = 368.0
 offset_bottom = 73.0
+
+[node name="OverviewButton" type="Button" parent="MainUI/NavigationUI/HBoxContainer" unique_id=179819155]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "Overview
+"
 
 [node name="WorkButton" type="Button" parent="MainUI/NavigationUI/HBoxContainer" unique_id=911124371]
 custom_minimum_size = Vector2(70, 70)

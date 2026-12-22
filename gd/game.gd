@@ -13,14 +13,20 @@ extends CanvasLayer
 @onready var incidents_ui: Panel = $IncidentsUI
 @onready var incidents_label: Label = $IncidentsUI/IncidentsUI
 @onready var stability_label: Label = $StatsUI/StabilityLabel
+@onready var stabilize_button: Button = $OverviewUI/StabilizeButton
+@onready var o_treasury_label: Label = $OverviewUI/VBoxContainer/TreasuryLabel
+@onready var o_income_label: Label = $OverviewUI/VBoxContainer/IncomeLabel
+@onready var o_stability_label: Label = $OverviewUI/VBoxContainer/StabilityLabel
 
 @onready var panels = {
+	"overview": $OverviewUI,
 	"work": $WorkUI,
 	"upgrade": $UpgradeUI,
 	"prestige": $RebirthUI
 }
 
 @onready var nav_buttons = {
+	"overview": $NavigationUI/HBoxContainer/OverviewButton,
 	"work": $NavigationUI/HBoxContainer/WorkButton,
 	"upgrade": $NavigationUI/HBoxContainer/UpgradeButton,
 	"prestige": $NavigationUI/HBoxContainer/RebirthButton
@@ -60,11 +66,13 @@ extends CanvasLayer
 
 var tick_cd: float = 0.0
 var incidents_cd: float = 0.0
+var stabilize_cd: float = 0.0
 
 func _ready() -> void:
 	for key in nav_buttons:
 		nav_buttons[key].pressed.connect(show_panel.bind(key))
 		
+	stabilize_button.pressed.connect(stabilize)
 	work_button.pressed.connect(selfwork)
 	rebirth_button.pressed.connect(func() -> void:
 		if Events.trigger_rebirth():
@@ -88,6 +96,11 @@ func _physics_process(delta: float) -> void:
 	if Events.game_running == false:
 		return
 	
+	stabilize_cd -= delta
+	if stabilize_cd <= 0.0:
+		stabilize_cd = 0.0
+		stabilize_button.disabled = false
+	
 	tick_cd += delta
 	if tick_cd >= 1.0:
 		tick_cd = 0.0
@@ -101,7 +114,6 @@ func _physics_process(delta: float) -> void:
 	if incidents_cd >= randi_range(8, 10):
 		incidents_cd = 0.0
 		trigger_incident_ui()
-		
 	
 func show_panel(active_key: String) -> void:
 	for key in panels:
@@ -112,8 +124,8 @@ func selfwork() -> void:
 	Events.treasury += cps
 	
 	var tween = create_tween()
-	tween.tween_property(work_button, "scale", Vector2(1.5, 1.5), 0.02)
-	tween.tween_property(work_button, "scale", Vector2(1., 1), 0.02)
+	tween.tween_property(work_button, "scale", Vector2(1.5, 1.5), 0.05)
+	tween.tween_property(work_button, "scale", Vector2(1., 1), 0.1)
 	
 	spawn_floating_income(Events.get_cps())
 	swing_pickaxe()
@@ -123,7 +135,7 @@ func selfwork() -> void:
 func swing_pickaxe() -> void:
 	var tween = create_tween()
 	tween.tween_property(pickaxe, "rotation_degrees", -68.5, 0.05)
-	tween.tween_property(pickaxe, "rotation_degrees", 0, 0.10)
+	tween.tween_property(pickaxe, "rotation_degrees", 0, 0.2).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	
 func spawn_pickaxe_particles() -> void:
 	var dup = pickaxe_particles.duplicate()
@@ -198,6 +210,9 @@ func refresh_all_ui() -> void:
 	cps_label.text = "Income per click: $" + str(Events.get_cps())
 	rebirth_cost_label.text = "Cost: " + str(Events.prestige_cost)
 	stability_label.text = str(Events.stability) + "%"
+	o_treasury_label.text = "Empire's Treasury: $" + str(Events.treasury)
+	o_income_label.text = "Empire's Income: $" + str(Events.get_ips())
+	o_stability_label.text = "Empire's Stability: $" + str(Events.stability)
 	
 	for id in upgrade_ui:
 		var u: Dictionary = Events.upgrades[id]
@@ -217,3 +232,11 @@ func refresh_all_ui() -> void:
 		stability_label.modulate = Color.GREEN
 	elif Events.stability <= 49:
 		stability_label.modulate = Color.RED
+		
+func stabilize() -> void:
+	if Events.stability < 50 and Events.treasury >= 100 and stabilize_cd <= 0.0:
+		stabilize_cd = 10.0
+		stabilize_button.disabled = true
+		Events.treasury -= 100
+		Events.stability = 51
+		refresh_all_ui()
