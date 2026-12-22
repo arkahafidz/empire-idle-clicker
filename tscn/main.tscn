@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://daujabbqipipy"]
 
-[ext_resource type="Script" uid="uid://bls8kiuin0fol" path="res://game.gd" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://mt3llxrko01e" path="res://gd/game.gd" id="1_ewaw7"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_pll8k"]
 font_size = 187
@@ -15,7 +15,7 @@ corner_radius_bottom_left = 5
 [node name="Node2D" type="Node2D" unique_id=358139003]
 
 [node name="MainUI" type="CanvasLayer" parent="." unique_id=335895361]
-script = ExtResource("1_ig7tw")
+script = ExtResource("1_ewaw7")
 
 [node name="Pickaxe" type="Label" parent="MainUI" unique_id=1264743505]
 offset_left = 280.0

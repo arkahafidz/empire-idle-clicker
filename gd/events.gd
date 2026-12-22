@@ -1,6 +1,6 @@
 extends Node
 
-signal state_changed
+signal ui_changed
 
 var treasury: int = 0
 var prestige: int = 1
@@ -28,5 +28,45 @@ var incident_data: Dictionary = {
 
 func get_cps() -> int:
 	var base: int = 1 + upgrades["u1"]["qty"] * upgrades["u1"]["effect"]
-	var mult: float = float(prestige) * pow(prestige_upgrades["p1"]["mult"], prestige_upgrades["p1"]["qty"])
+	var mult: float = float(prestige) * pow(prestige_upgrades["p1"]["effect"], prestige_upgrades["p1"]["qty"])
 	return int(round(base * mult))
+	
+func get_ips() -> int:
+	if upgrades["u2"]["qty"] <= 0:
+		return 0
+	var base: int = upgrades["u2"]["qty"] * upgrades["u2"]["bonus"]
+	var mult: float = float(prestige) * pow(prestige_upgrades["p2"]["effect"], prestige_upgrades["p2"]["qty"])
+	return int(round(base * mult))
+	
+func buy_upgrade(id: String) -> bool:
+	var u: Dictionary = upgrades[id]
+	var cost = int(u["cost"])
+	if treasury < cost:
+		return false
+	treasury -= cost
+	u["qty"] += 1
+	u["cost"] = u["cost"] * u["costx"]
+	ui_changed.emit()
+	return true
+	
+func buy_prestige_upgrade(id: String) -> bool:
+	var u: Dictionary = prestige_upgrades[id]
+	var cost = int(u["cost"])
+	if prestige_upgrades < cost:
+		return false
+	prestige_upgrades -= cost
+	u["qty"] += 1
+	u["cost"] = u["cost"] * u["costx"]
+	ui_changed.emit()
+	return true
+	
+func trigger_rebirth() -> bool:
+	var cost = int(prestige_cost)
+	if treasury < cost:
+		return false
+	treasury -= cost
+	prestige += 1
+	prestige_points += 1
+	prestige_cost *= 1.2
+	ui_changed.emit()
+	return true
