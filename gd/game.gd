@@ -17,6 +17,8 @@ extends CanvasLayer
 @onready var o_treasury_label: Label = $OverviewUI/VBoxContainer/TreasuryLabel
 @onready var o_income_label: Label = $OverviewUI/VBoxContainer/IncomeLabel
 @onready var o_stability_label: Label = $OverviewUI/VBoxContainer/StabilityLabel
+@onready var combo_label: Label = $ComboLabel
+@onready var combo_progress: ProgressBar = $ComboProgress
 
 @onready var panels = {
 	"overview": $OverviewUI,
@@ -67,6 +69,8 @@ extends CanvasLayer
 var tick_cd: float = 0.0
 var incidents_cd: float = 0.0
 var stabilize_cd: float = 0.0
+var combo_selfwork_cd: float = 0.0
+var current_combo: int = 0
 
 func _ready() -> void:
 	for key in nav_buttons:
@@ -92,6 +96,12 @@ func _ready() -> void:
 	Events.ui_changed.connect(refresh_all_ui)
 	refresh_all_ui()
 	
+func _unhandled_input(event: InputEvent) -> void:
+	if Events.game_running == false:
+		return
+	if event.is_action_pressed("work"):
+		selfwork()
+	
 func _physics_process(delta: float) -> void:
 	if Events.game_running == false:
 		return
@@ -100,6 +110,14 @@ func _physics_process(delta: float) -> void:
 	if stabilize_cd <= 0.0:
 		stabilize_cd = 0.0
 		stabilize_button.disabled = false
+		
+	combo_selfwork_cd -= delta
+	combo_progress.value -= delta
+	if combo_selfwork_cd <= 0.0:
+		current_combo = 0
+		combo_progress.value = 0.0
+		combo_selfwork_cd = 0.0
+		combo_label.text = ""
 	
 	tick_cd += delta
 	if tick_cd >= 1.0:
@@ -120,14 +138,15 @@ func show_panel(active_key: String) -> void:
 		panels[key].visible = (key == active_key)
 
 func selfwork() -> void:
-	var cps = Events.get_cps()
+	combo_selfwork()
+	var cps = Events.get_cps() * current_combo
 	Events.treasury += cps
 	
 	var tween = create_tween()
 	tween.tween_property(work_button, "scale", Vector2(1.5, 1.5), 0.05)
 	tween.tween_property(work_button, "scale", Vector2(1., 1), 0.1)
 	
-	spawn_floating_income(Events.get_cps())
+	spawn_floating_income(cps)
 	swing_pickaxe()
 	spawn_pickaxe_particles()
 	refresh_all_ui()
@@ -233,6 +252,8 @@ func refresh_all_ui() -> void:
 	elif Events.stability <= 49:
 		stability_label.modulate = Color.RED
 		
+	Savemanager.save_g()
+		
 func stabilize() -> void:
 	if Events.stability < 50 and Events.treasury >= 100 and stabilize_cd <= 0.0:
 		stabilize_cd = 10.0
@@ -240,3 +261,11 @@ func stabilize() -> void:
 		Events.treasury -= 100
 		Events.stability = 51
 		refresh_all_ui()
+		
+func combo_selfwork() -> void:
+	combo_selfwork_cd = 1.0
+	current_combo += +1
+	if current_combo > 10:
+		current_combo = 10
+	combo_label.text = str(current_combo) + "x"
+	combo_progress.value = combo_selfwork_cd

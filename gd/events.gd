@@ -75,9 +75,11 @@ func trigger_rebirth() -> bool:
 	if treasury < cost:
 		return false
 	treasury -= cost
+	treasury = 0
 	prestige += 1
 	prestige_points += 1
 	prestige_cost *= 1.2
+	prestige_cost = int(prestige_cost)
 	ui_changed.emit()
 	return true
 

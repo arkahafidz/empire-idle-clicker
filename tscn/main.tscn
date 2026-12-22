@@ -6,6 +6,12 @@
 [sub_resource type="LabelSettings" id="LabelSettings_pll8k"]
 font_size = 100
 
+[sub_resource type="LabelSettings" id="LabelSettings_qtm2r"]
+font_size = 10
+
+[sub_resource type="LabelSettings" id="LabelSettings_8wxc5"]
+font_size = 20
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7dm0k"]
 bg_color = Color(0.22310293, 0.22310287, 0.22310299, 1)
 corner_radius_top_left = 5
@@ -33,17 +39,42 @@ corner_radius_bottom_left = 10
 script = ExtResource("1_ewaw7")
 
 [node name="Pickaxe" type="Label" parent="MainUI" unique_id=1264743505]
-offset_left = 322.0
-offset_top = 495.0
-offset_right = 447.0
-offset_bottom = 632.0
+offset_left = 323.0
+offset_top = 520.0
+offset_right = 448.0
+offset_bottom = 657.0
 pivot_offset = Vector2(90, 103)
 text = "⛏️"
 label_settings = SubResource("LabelSettings_pll8k")
 
+[node name="Info" type="Label" parent="MainUI" unique_id=228824980]
+offset_left = 515.0
+offset_top = 103.0
+offset_right = 618.0
+offset_bottom = 117.0
+pivot_offset = Vector2(77, 10)
+text = "press [space] to work"
+label_settings = SubResource("LabelSettings_qtm2r")
+
+[node name="ComboProgress" type="ProgressBar" parent="MainUI" unique_id=1178592896]
+offset_left = 509.0
+offset_top = 73.0
+offset_right = 627.0
+offset_bottom = 100.0
+max_value = 1.0
+show_percentage = false
+
+[node name="ComboLabel" type="Label" parent="MainUI" unique_id=1302136440]
+offset_left = 551.0
+offset_top = 73.0
+offset_right = 585.0
+offset_bottom = 101.0
+label_settings = SubResource("LabelSettings_8wxc5")
+horizontal_alignment = 1
+
 [node name="CPUParticles2D" type="CPUParticles2D" parent="MainUI" unique_id=1332390780]
 z_index = -100
-position = Vector2(280, 635)
+position = Vector2(323, 648)
 emitting = false
 amount = 10
 one_shot = true
