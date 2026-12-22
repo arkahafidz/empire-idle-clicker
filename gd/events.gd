@@ -3,6 +3,7 @@ extends Node
 signal ui_changed
 
 var treasury: int = 0
+var stability: int = 50
 var prestige: int = 1
 var prestige_cost: float = 100.0
 var prestige_points: int = 0
@@ -22,31 +23,16 @@ var prestige_upgrades: Dictionary = {
 
 var incident_data: Dictionary = {
 	1: {
-		"text": "placeholder1", 
-		"options": ["op1", "op2", "op3"],
-		"effects": [
-			{"treasury": 100},
-			{"treasury": 99},
-			{"treasury": -99}
-		]
+		"text": "famine haunts the empire", 
+		"options": ["help", "help but half", "no"]
 	},
 	2: {
-		"text": "placeholder2", 
-		"options": ["op1", "op2", ""],
-		"effects": [
-			{"treasury": 100},
-			{"treasury": 99},
-			{}
-		]
+		"text": "our neighbour offers a money for our people", 
+		"options": ["yes", "no", ""]
 	},
 	3: {
-		"text": "placeholder2", 
-		"options": ["op1", "", ""],
-		"effects": [
-			{"treasury": 100},
-			{},
-			{}
-		]
+		"text": "tsunami", 
+		"options": ["god save us", "", ""]
 	}
 }
 

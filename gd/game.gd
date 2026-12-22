@@ -12,6 +12,7 @@ extends CanvasLayer
 @onready var rebirth_cost_label: Label = $RebirthUI/CostLabel
 @onready var incidents_ui: Panel = $IncidentsUI
 @onready var incidents_label: Label = $IncidentsUI/IncidentsUI
+@onready var stability_label: Label = $StatsUI/StabilityLabel
 
 @onready var panels = {
 	"work": $WorkUI,
@@ -75,7 +76,7 @@ func _ready() -> void:
 		(upgrade_ui[id]["btn"]).pressed.connect(Events.buy_upgrade.bind(id))
 		
 	for id in p_upgrade_ui:
-		(p_upgrade_ui[id]["btn"]).pressed.connect(Events.buy_upgrade.bind(id))
+		(p_upgrade_ui[id]["btn"]).pressed.connect(Events.buy_prestige_upgrade.bind(id))
 		
 	for a in range(option_buttons.size()):
 		option_buttons[a].pressed.connect(option_triggered.bind(a + 1))
@@ -109,6 +110,11 @@ func show_panel(active_key: String) -> void:
 func selfwork() -> void:
 	var cps = Events.get_cps()
 	Events.treasury += cps
+	
+	var tween = create_tween()
+	tween.tween_property(work_button, "scale", Vector2(1.5, 1.5), 0.02)
+	tween.tween_property(work_button, "scale", Vector2(1., 1), 0.02)
+	
 	spawn_floating_income(Events.get_cps())
 	swing_pickaxe()
 	spawn_pickaxe_particles()
@@ -131,7 +137,9 @@ func spawn_floating_income(type: int) -> void:
 	effect_label.get_parent().add_child(dup)
 	dup.text = "+" + str(type)
 	var tween = create_tween()
+	var tween_opa = create_tween()
 	tween.tween_property(dup, "position:y", 100, 1.0)
+	tween_opa.tween_property(dup, "modulate:a", 0.0, 1.0)
 	await tween.finished
 	dup.queue_free()
 	
@@ -150,11 +158,32 @@ func trigger_incident_ui() -> void:
 func option_triggered(choice: int) -> void:
 	match Events.current_event_id:
 		1:
-			print("1 idk")
+			if choice == 1:
+				print("money")
+				Events.treasury -= 100
+				Events.stability += 5
+			elif choice == 2:
+				print("moneyyy")
+				Events.treasury -= 50
+				Events.stability += 2
+			elif choice == 3:
+				print("moneyyyyyy")
+				Events.stability -= 5
+				
 		2:
-			print ("2 yes")
+			if choice == 1:
+				print("money")
+				Events.treasury += 50
+				Events.stability -= 2
+			elif choice == 2:
+				print("moneyyy")
+				Events.stability += 1
+				
 		3:
-			print("3 bruh")
+			if choice == 1:
+				print("money")
+				Events.treasury -= 100
+				Events.stability -= 5
 			
 	Events.current_event_id = 0
 	incidents_ui.visible = false
@@ -166,8 +195,9 @@ func refresh_all_ui() -> void:
 	treasury_label.text = "$" + str(Events.treasury)
 	income_ps_label.text = "+" + str(Events.get_ips())
 	rebirth_label_stats.text = "Prestige Points: " + str(Events.prestige_points)
-	cps_label.text = "Income per click: " + str(Events.get_cps())
+	cps_label.text = "Income per click: $" + str(Events.get_cps())
 	rebirth_cost_label.text = "Cost: " + str(Events.prestige_cost)
+	stability_label.text = str(Events.stability) + "%"
 	
 	for id in upgrade_ui:
 		var u: Dictionary = Events.upgrades[id]
@@ -179,4 +209,11 @@ func refresh_all_ui() -> void:
 		var u: Dictionary = Events.prestige_upgrades[id]
 		var ui: Dictionary = p_upgrade_ui[id]
 		ui["qty"].text = "x" + str(u["qty"])
-		ui["cost"].text = "Cost: $" + str(int(u["cost"]))
+		ui["cost"].text = "Cost: " + str(int(u["cost"])) + " PP"
+		
+	if Events.stability == 50:
+		stability_label.modulate = Color.GOLD
+	elif Events.stability >= 51:
+		stability_label.modulate = Color.GREEN
+	elif Events.stability <= 49:
+		stability_label.modulate = Color.RED
