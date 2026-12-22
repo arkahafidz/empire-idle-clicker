@@ -5,11 +5,17 @@ var income_cps = 1
 var income_second = 0
 var rebirth = 1
 var rebirth_cost = 100
+var prestige_points = 0
 
 var upgrade_cost1 = 5
 var upgrade_quantity1 = 0
 var upgrade_cost2 = 10
 var upgrade_quantity2 = 0
+
+var p_upgrade_cost1 = 1
+var p_upgrade_quantity1 = 0
+var p_upgrade_cost2 = 1
+var p_upgrade_quantity2 = 0
 
 var game_running = true
 var current_event_id = 0

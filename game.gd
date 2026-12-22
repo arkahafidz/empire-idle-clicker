@@ -28,6 +28,12 @@ extends CanvasLayer
 @onready var pickaxe: Label = $Pickaxe
 @onready var cps_label: Label = $WorkUI/CPSLabel
 @onready var particles: CPUParticles2D = $CPUParticles2D
+@onready var p_upgrade_button1: Button = $RebirthUI/VBoxContainer/Upgrade1/UpgradeButton
+@onready var p_quantity_label1: Label = $RebirthUI/VBoxContainer/Upgrade1/QuantityLabel
+@onready var p_cost_label1: Label = $RebirthUI/VBoxContainer/Upgrade1/CostLabel
+@onready var p_upgrade_button2: Button = $RebirthUI/VBoxContainer/Upgrade2/UpgradeButton
+@onready var p_quantity_label2: Label = $RebirthUI/VBoxContainer/Upgrade2/QuantityLabel
+@onready var p_cost_label2: Label = $RebirthUI/VBoxContainer/Upgrade2/CostLabel
 
 var cd: float = 0.0
 var events_cd: float = 0.0
@@ -36,6 +42,8 @@ func _ready() -> void:
 	work_button.pressed.connect(selfwork)
 	upgrade_button1.pressed.connect(buy_upgrade1)
 	upgrade_button2.pressed.connect(buy_upgrade2)
+	p_upgrade_button1.pressed.connect(buy_p_upgrade1)
+	p_upgrade_button2.pressed.connect(buy_p_upgrade2)
 	nav_work.pressed.connect(open_workui)
 	nav_upg.pressed.connect(open_upgui)
 	nav_rebirth.pressed.connect(open_rebirthui)
@@ -79,7 +87,7 @@ func selfwork() -> void:
 func update_stats_ui() -> void:
 	treasury_label.text = str(Events.treasury) + "$"
 	income_ps_label.text = str(Events.income_second) + "/s"
-	rebirth_label_stats.text = "Rebirth: " + str(Events.rebirth)
+	rebirth_label_stats.text = "Prestige Points: " + str(Events.prestige_points)
 	cps_label.text = "Income per click: " + str(Events.income_cps) + "$"
 	
 func open_workui() -> void:
@@ -182,8 +190,29 @@ func rebirth_triggered() -> void:
 		Events.rebirth_cost *= 1.2
 		rebirth_cost_label.text = "$" + str(Events.rebirth_cost)
 		Events.rebirth += 1
+		Events.prestige_points += 1
 		print(Events.rebirth)
 		Events.recalculate()
 		update_stats_ui()
 		
-	
+func buy_p_upgrade1() -> void:
+	if Events.prestige_points >= Events.p_upgrade_cost1:
+		Events.prestige_points -= Events.p_upgrade_cost1
+		Events.p_upgrade_cost1 *= 1.5
+		Events.p_upgrade_quantity1 += 1
+		p_quantity_label1.text = str(Events.p_upgrade_quantity1) + "x"
+		p_cost_label1.text = "Cost: " + str(int(Events.p_upgrade_cost1)) + "$"
+		Events.income_cps *= 2
+		Events.prestige_points = int(Events.prestige_points)
+		update_stats_ui()
+		
+func buy_p_upgrade2() -> void:
+	if Events.prestige_points >= Events.p_upgrade_cost2:
+		Events.prestige_points -= Events.p_upgrade_cost2
+		Events.p_upgrade_cost2 *= 1.5
+		Events.p_upgrade_quantity2 += 1
+		p_quantity_label2.text = str(Events.p_upgrade_quantity2) + "x"
+		p_cost_label1.text = "Cost: " + str(int(Events.p_upgrade_cost2)) + "$"
+		Events.income_second *= 2
+		Events.prestige_points = int(Events.prestige_points)
+		update_stats_ui()
