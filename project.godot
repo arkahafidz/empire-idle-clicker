@@ -18,6 +18,7 @@ config/icon="res://assets/icon.svg"
 [autoload]
 
 Events="*uid://dp08xh1utamxj"
+Savemanager="*uid://tyryl51vqprj"
 
 [display]
 
