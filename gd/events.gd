@@ -11,8 +11,8 @@ var game_running: bool = true
 var current_event_id: int = 0
 
 var upgrades: Dictionary = {
-	"u1": {"type": "cps", "effect": 1, "cost": 5.0, "qty": 0, "costx": 1.5},
-	"u2": {"type": "ips", "effect": 1, "cost": 10.0, "qty": 0, "costx": 1.5}
+	"ui1": {"type": "cps", "effect": 1, "cost": 5.0, "qty": 0, "costx": 1.5},
+	"ui2": {"type": "ips", "effect": 1, "cost": 10.0, "qty": 0, "costx": 1.5}
 }
 
 var prestige_upgrades: Dictionary = {
@@ -21,20 +21,44 @@ var prestige_upgrades: Dictionary = {
 }
 
 var incident_data: Dictionary = {
-	1: {"text": "placeholder1", "options": ["op1", "op2", "op3"]},
-	2: {"text": "placeholder2", "options": ["op1", "op2", ""]},
-	3: {"text": "placeholder3", "options": ["op1", "", ""]}
+	1: {
+		"text": "placeholder1", 
+		"options": ["op1", "op2", "op3"],
+		"effects": [
+			{"treasury": 100},
+			{"treasury": 99},
+			{"treasury": -99}
+		]
+	},
+	2: {
+		"text": "placeholder2", 
+		"options": ["op1", "op2", ""],
+		"effects": [
+			{"treasury": 100},
+			{"treasury": 99},
+			{}
+		]
+	},
+	3: {
+		"text": "placeholder2", 
+		"options": ["op1", "", ""],
+		"effects": [
+			{"treasury": 100},
+			{},
+			{}
+		]
+	}
 }
 
 func get_cps() -> int:
-	var base: int = 1 + upgrades["u1"]["qty"] * upgrades["u1"]["effect"]
+	var base: int = 1 + upgrades["ui1"]["qty"] * upgrades["ui1"]["effect"]
 	var mult: float = float(prestige) * pow(prestige_upgrades["p1"]["effect"], prestige_upgrades["p1"]["qty"])
 	return int(round(base * mult))
 	
 func get_ips() -> int:
-	if upgrades["u2"]["qty"] <= 0:
+	if upgrades["ui2"]["qty"] <= 0:
 		return 0
-	var base: int = upgrades["u2"]["qty"] * upgrades["u2"]["bonus"]
+	var base: int = upgrades["ui2"]["qty"] * upgrades["ui2"]["effect"]
 	var mult: float = float(prestige) * pow(prestige_upgrades["p2"]["effect"], prestige_upgrades["p2"]["qty"])
 	return int(round(base * mult))
 	
@@ -52,9 +76,9 @@ func buy_upgrade(id: String) -> bool:
 func buy_prestige_upgrade(id: String) -> bool:
 	var u: Dictionary = prestige_upgrades[id]
 	var cost = int(u["cost"])
-	if prestige_upgrades < cost:
+	if prestige_points < cost:
 		return false
-	prestige_upgrades -= cost
+	prestige_points -= cost
 	u["qty"] += 1
 	u["cost"] = u["cost"] * u["costx"]
 	ui_changed.emit()
@@ -70,3 +94,10 @@ func trigger_rebirth() -> bool:
 	prestige_cost *= 1.2
 	ui_changed.emit()
 	return true
+
+func pick_indidents(number: int) -> Dictionary:
+	if not incident_data.has(number):
+		current_event_id = 0
+		return {"text": "not found", "options": []}
+	current_event_id = number
+	return incident_data[number]

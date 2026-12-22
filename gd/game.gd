@@ -8,15 +8,111 @@ extends CanvasLayer
 @onready var effect_label: Label = $StatsUI/EffectLabel
 @onready var pickaxe: Label = $Pickaxe
 @onready var pickaxe_particles: CPUParticles2D = $CPUParticles2D
+@onready var rebirth_button: Button = $RebirthUI/RebirthButton
+@onready var rebirth_cost_label: Label = $RebirthUI/CostLabel
+@onready var incidents_ui: Panel = $IncidentsUI
+@onready var incidents_label: Label = $IncidentsUI/IncidentsUI
+
+@onready var panels = {
+	"work": $WorkUI,
+	"upgrade": $UpgradeUI,
+	"prestige": $RebirthUI
+}
+
+@onready var nav_buttons = {
+	"work": $NavigationUI/HBoxContainer/WorkButton,
+	"upgrade": $NavigationUI/HBoxContainer/UpgradeButton,
+	"prestige": $NavigationUI/HBoxContainer/RebirthButton
+}
+
+@onready var upgrade_ui = {
+	"ui1": {
+		"btn": $UpgradeUI/VBoxContainer/Upgrade1/UpgradeButton,
+		"qty": $UpgradeUI/VBoxContainer/Upgrade1/QuantityLabel,
+		"cost": $UpgradeUI/VBoxContainer/Upgrade1/CostLabel
+	},
+	"ui2": {
+		"btn": $UpgradeUI/VBoxContainer/Upgrade2/UpgradeButton,
+		"qty": $UpgradeUI/VBoxContainer/Upgrade2/QuantityLabel,
+		"cost": $UpgradeUI/VBoxContainer/Upgrade2/CostLabel
+	}
+}
+
+@onready var p_upgrade_ui = {
+	"p1": {
+		"btn": $RebirthUI/VBoxContainer/Upgrade1/UpgradeButton,
+		"qty": $RebirthUI/VBoxContainer/Upgrade1/QuantityLabel,
+		"cost": $RebirthUI/VBoxContainer/Upgrade1/CostLabel
+	},
+	"p2": {
+		"btn": $RebirthUI/VBoxContainer/Upgrade2/UpgradeButton,
+		"qty": $RebirthUI/VBoxContainer/Upgrade2/QuantityLabel,
+		"cost": $RebirthUI/VBoxContainer/Upgrade2/CostLabel
+	}
+}
+
+@onready var option_buttons: Array[Button] = [
+	$IncidentsUI/VBoxContainer/Option1,
+	$IncidentsUI/VBoxContainer/Option2,
+	$IncidentsUI/VBoxContainer/Option3
+]
+
+var tick_cd: float = 0.0
+var incidents_cd: float = 0.0
 
 func _ready() -> void:
+	for key in nav_buttons:
+		nav_buttons[key].pressed.connect(show_panel.bind(key))
+		
 	work_button.pressed.connect(selfwork)
+	rebirth_button.pressed.connect(func() -> void:
+		if Events.trigger_rebirth():
+			print("test")
+			print(Events.prestige)
+		)
+		
+	for id in upgrade_ui:
+		(upgrade_ui[id]["btn"]).pressed.connect(Events.buy_upgrade.bind(id))
+		
+	for id in p_upgrade_ui:
+		(p_upgrade_ui[id]["btn"]).pressed.connect(Events.buy_upgrade.bind(id))
+		
+	for a in range(option_buttons.size()):
+		option_buttons[a].pressed.connect(option_triggered.bind(a + 1))
+		
+	Events.ui_changed.connect(refresh_all_ui)
+	refresh_all_ui()
+	
+func _physics_process(delta: float) -> void:
+	if Events.game_running == false:
+		return
+	
+	tick_cd += delta
+	if tick_cd >= 1.0:
+		tick_cd = 0.0
+		var ips = Events.get_ips()
+		if ips > 0:
+			Events.treasury += ips
+			spawn_floating_income(ips)
+			refresh_all_ui()
+	
+	incidents_cd += delta
+	if incidents_cd >= randi_range(8, 10):
+		incidents_cd = 0.0
+		trigger_incident_ui()
+		
+	
+func show_panel(active_key: String) -> void:
+	for key in panels:
+		panels[key].visible = (key == active_key)
 
 func selfwork() -> void:
 	var cps = Events.get_cps()
 	Events.treasury += cps
+	spawn_floating_income(Events.get_cps())
 	swing_pickaxe()
 	spawn_pickaxe_particles()
+	refresh_all_ui()
 
 func swing_pickaxe() -> void:
 	var tween = create_tween()
@@ -29,3 +125,58 @@ func spawn_pickaxe_particles() -> void:
 	dup.emitting = true
 	await get_tree().create_timer(1.0).timeout
 	dup.queue_free()
+
+func spawn_floating_income(type: int) -> void:
+	var dup = effect_label.duplicate()
+	effect_label.get_parent().add_child(dup)
+	dup.text = "+" + str(type)
+	var tween = create_tween()
+	tween.tween_property(dup, "position:y", 100, 1.0)
+	await tween.finished
+	dup.queue_free()
+	
+func trigger_incident_ui() -> void:
+	var data = Events.pick_indidents(randi_range(1, 3))
+	incidents_label.text = str(data.get("text", ""))
+	var opts: Array = data.get("options", [])
+	for a in range (option_buttons.size()):
+		var has_opt = a < opts.size() and str(opts[a]) != ""
+		option_buttons[a].visible = has_opt
+		if has_opt:
+			option_buttons[a].text = str(opts[a])
+	incidents_ui.visible = true
+	Events.game_running = false
+		
+func option_triggered(choice: int) -> void:
+	match Events.current_event_id:
+		1:
+			print("1 idk")
+		2:
+			print ("2 yes")
+		3:
+			print("3 bruh")
+			
+	Events.current_event_id = 0
+	incidents_ui.visible = false
+	incidents_cd = 0.0
+	Events.game_running = true
+	refresh_all_ui()
+		
+func refresh_all_ui() -> void:
+	treasury_label.text = "$" + str(Events.treasury)
+	income_ps_label.text = "+" + str(Events.get_ips())
+	rebirth_label_stats.text = "Prestige Points: " + str(Events.prestige_points)
+	cps_label.text = "Income per click: " + str(Events.get_cps())
+	rebirth_cost_label.text = "Cost: " + str(Events.prestige_cost)
+	
+	for id in upgrade_ui:
+		var u: Dictionary = Events.upgrades[id]
+		var ui: Dictionary = upgrade_ui[id]
+		ui["qty"].text = "x" + str(u["qty"])
+		ui["cost"].text = "Cost: $" + str(int(u["cost"]))
+		
+	for id in p_upgrade_ui:
+		var u: Dictionary = Events.prestige_upgrades[id]
+		var ui: Dictionary = p_upgrade_ui[id]
+		ui["qty"].text = "x" + str(u["qty"])
+		ui["cost"].text = "Cost: $" + str(int(u["cost"]))
