@@ -20,6 +20,11 @@ extends CanvasLayer
 @onready var combo_label: Label = $ComboLabel
 @onready var combo_progress: ProgressBar = $ComboProgress
 
+@onready var asp: AudioStreamPlayer = $"../AudioStreamPlayer"
+@onready var pickaxe_sfx = preload("res://sfx/floraphonic-metal-hit-73-193332.mp3")
+@onready var upgrade_sfx = preload("res://sfx/spinopel-hammer-nails-442325.mp3")
+@onready var coins_sfx = preload("res://sfx/freesound_gamestudio-drop-coin-384921 (1).mp3")
+
 @onready var panels = {
 	"overview": $OverviewUI,
 	"work": $WorkUI,
@@ -71,6 +76,7 @@ var incidents_cd: float = 0.0
 var stabilize_cd: float = 0.0
 var combo_selfwork_cd: float = 0.0
 var current_combo: int = 0
+var selfwork_space_cd: float = 0.0
 
 func _ready() -> void:
 	for key in nav_buttons:
@@ -85,10 +91,18 @@ func _ready() -> void:
 		)
 		
 	for id in upgrade_ui:
-		(upgrade_ui[id]["btn"]).pressed.connect(Events.buy_upgrade.bind(id))
-		
+		var btn = upgrade_ui[id]["btn"]
+		btn.pressed.connect(func() -> void:
+			if Events.buy_upgrade(id):
+				play_sfx(upgrade_sfx)
+			)
+			
 	for id in p_upgrade_ui:
-		(p_upgrade_ui[id]["btn"]).pressed.connect(Events.buy_prestige_upgrade.bind(id))
+		var btn = p_upgrade_ui[id]["btn"]
+		btn.pressed.connect(func() -> void:
+			if Events.buy_prestige_upgrade(id):
+				play_sfx(upgrade_sfx)
+			)
 		
 	for a in range(option_buttons.size()):
 		option_buttons[a].pressed.connect(option_triggered.bind(a + 1))
@@ -99,12 +113,17 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if Events.game_running == false:
 		return
-	if event.is_action_pressed("work"):
+	if event.is_action_pressed("work") and selfwork_space_cd <= 0.0:
+		selfwork_space_cd = 0.1
 		selfwork()
 	
 func _physics_process(delta: float) -> void:
 	if Events.game_running == false:
 		return
+	
+	selfwork_space_cd -= delta
+	if selfwork_space_cd <= 0.0:
+		selfwork_space_cd = 0.0
 	
 	stabilize_cd -= delta
 	if stabilize_cd <= 0.0:
@@ -133,6 +152,10 @@ func _physics_process(delta: float) -> void:
 		incidents_cd = 0.0
 		trigger_incident_ui()
 	
+func play_sfx(sfx: AudioStream) -> void:
+	asp.stream = sfx
+	asp.play()
+	
 func show_panel(active_key: String) -> void:
 	for key in panels:
 		panels[key].visible = (key == active_key)
@@ -141,6 +164,7 @@ func selfwork() -> void:
 	combo_selfwork()
 	var cps = Events.get_cps() * current_combo
 	Events.treasury += cps
+	play_sfx(pickaxe_sfx)
 	
 	var tween = create_tween()
 	tween.tween_property(work_button, "scale", Vector2(1.5, 1.5), 0.05)
@@ -164,9 +188,10 @@ func spawn_pickaxe_particles() -> void:
 	dup.queue_free()
 
 func spawn_floating_income(type: int) -> void:
+	play_sfx(coins_sfx)
 	var dup = effect_label.duplicate()
 	effect_label.get_parent().add_child(dup)
-	dup.text = "+" + str(type)
+	dup.text = "+$" + str(type)
 	var tween = create_tween()
 	var tween_opa = create_tween()
 	tween.tween_property(dup, "position:y", 100, 1.0)
@@ -223,15 +248,15 @@ func option_triggered(choice: int) -> void:
 	refresh_all_ui()
 		
 func refresh_all_ui() -> void:
-	treasury_label.text = "$" + str(Events.treasury)
-	income_ps_label.text = "+" + str(Events.get_ips())
+	treasury_label.text = "$" + Events.format_number(Events.treasury)
+	income_ps_label.text = "$" + Events.format_number(Events.get_ips()) + "/s"
 	rebirth_label_stats.text = "Prestige Points: " + str(Events.prestige_points)
-	cps_label.text = "Income per click: $" + str(Events.get_cps())
+	cps_label.text = "Income per click: $" + Events.format_number(Events.get_cps())
 	rebirth_cost_label.text = "Cost: " + str(Events.prestige_cost)
 	stability_label.text = str(Events.stability) + "%"
-	o_treasury_label.text = "Empire's Treasury: $" + str(Events.treasury)
-	o_income_label.text = "Empire's Income: $" + str(Events.get_ips())
-	o_stability_label.text = "Empire's Stability: $" + str(Events.stability)
+	o_treasury_label.text = "Empire's Treasury: $" + Events.format_number(Events.treasury)
+	o_income_label.text = "Empire's Income: $" + Events.format_number(Events.get_ips())
+	o_stability_label.text = "Empire's Stability: $" + Events.format_number(Events.stability)
 	
 	for id in upgrade_ui:
 		var u: Dictionary = Events.upgrades[id]

@@ -101,3 +101,23 @@ func stability_penalty() -> float:
 		print("0.5x")
 		return 0.5
 	return 1.0
+	
+func format_number(val: float) -> String:
+	var sign = "-" if val < 0.0 else ""
+	var n = absf(val)
+	
+	if n < 1000.0:
+		return sign + str(int(n))
+		
+	var belakangnya = ["", "K", "M", "B", "T", "Qa", "Qi"]
+	var idx = 0
+	while n >= 1000.0 and idx < belakangnya.size() - 1:
+		n /= 1000.0
+		idx += 1
+
+	if n < 100.0:
+		var rounded = snappedf(n, 0.1)
+		if is_equal_approx(rounded, floor(rounded)):
+			return sign + str(int(rounded)) + belakangnya[idx]
+		return sign + str(rounded) + belakangnya[idx]
+	return sign + str(int(round(n))) + belakangnya[idx]
