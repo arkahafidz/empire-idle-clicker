@@ -33,6 +33,12 @@ corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 
+[sub_resource type="LabelSettings" id="LabelSettings_a7rub"]
+font_size = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k0c2n"]
+bg_color = Color(1, 1, 1, 1)
+
 [node name="Node2D" type="Node2D" unique_id=358139003]
 
 [node name="MainUI" type="CanvasLayer" parent="." unique_id=335895361]
@@ -359,7 +365,6 @@ offset_bottom = 240.0
 text = "Income per click: 1$"
 
 [node name="LawUI" type="Panel" parent="MainUI" unique_id=1317705041]
-visible = false
 offset_left = 750.0
 offset_right = 1152.0
 offset_bottom = 648.0
@@ -407,7 +412,62 @@ layout_mode = 2
 toggle_mode = true
 text = "High"
 
+[node name="AdvisorLabel" type="Label" parent="MainUI/LawUI" unique_id=1718979647]
+layout_mode = 0
+offset_left = 160.0
+offset_top = 370.0
+offset_right = 228.0
+offset_bottom = 393.0
+text = "Advisor"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="MainUI/LawUI" unique_id=1095108171]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 399.0
+offset_right = 348.0
+offset_bottom = 519.0
+
+[node name="Panel" type="Panel" parent="MainUI/LawUI/HBoxContainer2" unique_id=853011007]
+custom_minimum_size = Vector2(100, 120)
+layout_mode = 2
+
+[node name="Button" type="Button" parent="MainUI/LawUI/HBoxContainer2/Panel" unique_id=542262885]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 0
+offset_top = 82.0
+offset_right = 100.0
+offset_bottom = 119.0
+toggle_mode = true
+text = "Add"
+
+[node name="Panel2" type="Panel" parent="MainUI/LawUI/HBoxContainer2" unique_id=1409243302]
+custom_minimum_size = Vector2(100, 120)
+layout_mode = 2
+
+[node name="Button" type="Button" parent="MainUI/LawUI/HBoxContainer2/Panel2" unique_id=1326765679]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 0
+offset_top = 82.0
+offset_right = 100.0
+offset_bottom = 119.0
+toggle_mode = true
+text = "Add"
+
+[node name="Panel3" type="Panel" parent="MainUI/LawUI/HBoxContainer2" unique_id=22067532]
+custom_minimum_size = Vector2(100, 120)
+layout_mode = 2
+
+[node name="Button" type="Button" parent="MainUI/LawUI/HBoxContainer2/Panel3" unique_id=690249411]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 0
+offset_top = 82.0
+offset_right = 100.0
+offset_bottom = 119.0
+toggle_mode = true
+text = "Add"
+
 [node name="OverviewUI" type="Panel" parent="MainUI" unique_id=127623685]
+visible = false
 offset_left = 750.0
 offset_right = 1152.0
 offset_bottom = 648.0
@@ -533,27 +593,37 @@ offset_right = 633.0
 offset_bottom = 63.0
 theme_override_styles/panel = ExtResource("2_qtm2r")
 
+[node name="TierButton" type="Button" parent="MainUI/StatsUI" unique_id=1577864259]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 0
+offset_left = 12.0
+offset_top = 7.0
+offset_right = 94.0
+offset_bottom = 43.0
+theme_override_font_sizes/font_size = 15
+text = "Tier: 1"
+
 [node name="Panel" type="Panel" parent="MainUI/StatsUI" unique_id=2017402255]
 layout_mode = 0
-offset_left = 6.0
+offset_left = 231.0
 offset_top = 7.0
-offset_right = 83.0
+offset_right = 308.0
 offset_bottom = 44.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_pll8k")
 
 [node name="Panel2" type="Panel" parent="MainUI/StatsUI" unique_id=1104719258]
 layout_mode = 0
-offset_left = 89.0
+offset_left = 314.0
 offset_top = 7.0
-offset_right = 166.0
+offset_right = 391.0
 offset_bottom = 44.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_pll8k")
 
 [node name="Panel3" type="Panel" parent="MainUI/StatsUI" unique_id=928889884]
 layout_mode = 0
-offset_left = 173.0
+offset_left = 398.0
 offset_top = 7.0
-offset_right = 325.0
+offset_right = 550.0
 offset_bottom = 44.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_pll8k")
 
@@ -567,34 +637,34 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_pll8k")
 
 [node name="TreasuryLabel" type="Label" parent="MainUI/StatsUI" unique_id=762053530]
 layout_mode = 0
-offset_left = 6.0
+offset_left = 231.0
 offset_top = 15.0
-offset_right = 83.0
+offset_right = 308.0
 offset_bottom = 38.0
 text = "0$"
 horizontal_alignment = 1
 
 [node name="EffectLabel" type="Label" parent="MainUI/StatsUI" unique_id=255295336]
 layout_mode = 0
-offset_left = 46.0
-offset_top = 43.0
-offset_right = 133.0
-offset_bottom = 66.0
+offset_left = 244.0
+offset_top = 30.0
+offset_right = 308.0
+offset_bottom = 53.0
 
 [node name="RebirthLabel" type="Label" parent="MainUI/StatsUI" unique_id=1159869013]
 layout_mode = 0
-offset_left = 173.0
+offset_left = 398.0
 offset_top = 15.0
-offset_right = 325.0
+offset_right = 550.0
 offset_bottom = 38.0
 text = "Prestige Points: "
 horizontal_alignment = 1
 
 [node name="IncomePSLabel" type="Label" parent="MainUI/StatsUI" unique_id=1787509360]
 layout_mode = 0
-offset_left = 89.0
+offset_left = 314.0
 offset_top = 15.0
-offset_right = 166.0
+offset_right = 391.0
 offset_bottom = 38.0
 text = "0/s"
 horizontal_alignment = 1
@@ -710,6 +780,201 @@ offset_right = 374.0
 offset_bottom = 276.0
 theme_override_font_sizes/font_size = 10
 text = "choose"
+
+[node name="TierUI" type="Panel" parent="MainUI" unique_id=961526660]
+visible = false
+offset_left = 102.0
+offset_top = 173.0
+offset_right = 597.7143
+offset_bottom = 520.0
+theme_override_styles/panel = ExtResource("2_qtm2r")
+
+[node name="CloseButton" type="Button" parent="MainUI/TierUI" unique_id=1487989805]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 0
+offset_left = 454.0
+offset_top = 9.0
+offset_right = 482.0
+offset_bottom = 39.0
+theme_override_font_sizes/font_size = 10
+text = "X"
+
+[node name="TierLabel" type="Label" parent="MainUI/TierUI" unique_id=586221952]
+layout_mode = 0
+offset_left = 21.0
+offset_top = 129.0
+offset_right = 99.0
+offset_bottom = 160.0
+text = "Unstable Empire"
+label_settings = SubResource("LabelSettings_a7rub")
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="TierLabel2" type="Label" parent="MainUI/TierUI" unique_id=1694971975]
+layout_mode = 0
+offset_left = 99.0
+offset_top = 129.0
+offset_right = 177.0
+offset_bottom = 160.0
+text = "Emerging Empire"
+label_settings = SubResource("LabelSettings_a7rub")
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="TierLabel3" type="Label" parent="MainUI/TierUI" unique_id=605768060]
+layout_mode = 0
+offset_left = 374.0
+offset_top = 139.0
+offset_right = 452.0
+offset_bottom = 153.0
+text = "The Real Empire"
+label_settings = SubResource("LabelSettings_a7rub")
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="TierLabel4" type="Label" parent="MainUI/TierUI" unique_id=1720248060]
+layout_mode = 0
+offset_left = 177.0
+offset_top = 139.0
+offset_right = 255.0
+offset_bottom = 160.0
+text = "Stable Empire"
+label_settings = SubResource("LabelSettings_a7rub")
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="TierLabel5" type="Label" parent="MainUI/TierUI" unique_id=735501186]
+layout_mode = 0
+offset_left = 273.0
+offset_top = 139.0
+offset_right = 351.0
+offset_bottom = 153.0
+text = "Wealthy Empire"
+label_settings = SubResource("LabelSettings_a7rub")
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="InfoLabel" type="Label" parent="MainUI/TierUI" unique_id=1263255251]
+layout_mode = 0
+offset_left = 205.0
+offset_top = 226.0
+offset_right = 283.0
+offset_bottom = 257.0
+text = "Each Prestige: +1 Tier"
+label_settings = SubResource("LabelSettings_a7rub")
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="ProgressBar" type="ProgressBar" parent="MainUI/TierUI" unique_id=481217274]
+layout_mode = 0
+offset_left = 21.0
+offset_top = 170.0
+offset_right = 475.0
+offset_bottom = 197.0
+max_value = 5.0
+value = 1.0
+show_percentage = false
+
+[node name="Panel" type="Panel" parent="MainUI/TierUI" unique_id=978550244]
+layout_mode = 0
+offset_left = 84.0
+offset_top = 133.0
+offset_right = 85.0
+offset_bottom = 197.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_k0c2n")
+
+[node name="Panel2" type="Panel" parent="MainUI/TierUI" unique_id=107833553]
+layout_mode = 0
+offset_left = 169.0
+offset_top = 133.0
+offset_right = 170.0
+offset_bottom = 197.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_k0c2n")
+
+[node name="Panel3" type="Panel" parent="MainUI/TierUI" unique_id=380676458]
+layout_mode = 0
+offset_left = 255.0
+offset_top = 133.0
+offset_right = 256.0
+offset_bottom = 197.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_k0c2n")
+
+[node name="Panel4" type="Panel" parent="MainUI/TierUI" unique_id=840632128]
+layout_mode = 0
+offset_left = 351.0
+offset_top = 133.0
+offset_right = 352.0
+offset_bottom = 197.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_k0c2n")
+
+[node name="Panel5" type="Panel" parent="MainUI/TierUI" unique_id=1836822393]
+layout_mode = 0
+offset_left = 454.0
+offset_top = 133.0
+offset_right = 455.0
+offset_bottom = 197.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_k0c2n")
+
+[node name="AdvisorUI" type="Panel" parent="MainUI" unique_id=1107612450]
+offset_left = 102.0
+offset_top = 173.0
+offset_right = 597.7143
+offset_bottom = 520.0
+theme_override_styles/panel = ExtResource("2_qtm2r")
+
+[node name="CloseButton" type="Button" parent="MainUI/AdvisorUI" unique_id=465673532]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 0
+offset_left = 454.0
+offset_top = 9.0
+offset_right = 482.0
+offset_bottom = 39.0
+theme_override_font_sizes/font_size = 10
+text = "X"
+
+[node name="GridContainer" type="GridContainer" parent="MainUI/AdvisorUI" unique_id=1645907118]
+layout_mode = 0
+offset_left = 11.0
+offset_top = 41.0
+offset_right = 482.0
+offset_bottom = 324.0
+columns = 4
+
+[node name="Advisor1" type="Panel" parent="MainUI/AdvisorUI/GridContainer" unique_id=971885222]
+custom_minimum_size = Vector2(100, 120)
+layout_mode = 2
+
+[node name="HireButton" type="Button" parent="MainUI/AdvisorUI/GridContainer/Advisor1" unique_id=123637531]
+layout_mode = 0
+offset_top = 80.0
+offset_right = 100.0
+offset_bottom = 119.0
+theme_override_font_sizes/font_size = 11
+text = "Mr. Prabs"
+
+[node name="Advisor2" type="Panel" parent="MainUI/AdvisorUI/GridContainer" unique_id=830535367]
+custom_minimum_size = Vector2(100, 120)
+layout_mode = 2
+
+[node name="HireButton" type="Button" parent="MainUI/AdvisorUI/GridContainer/Advisor2" unique_id=1440319160]
+layout_mode = 0
+offset_top = 80.0
+offset_right = 100.0
+offset_bottom = 119.0
+theme_override_font_sizes/font_size = 11
+text = "Mr. qepkui"
+
+[node name="Advisor3" type="Panel" parent="MainUI/AdvisorUI/GridContainer" unique_id=1005785092]
+custom_minimum_size = Vector2(100, 120)
+layout_mode = 2
+
+[node name="HireButton" type="Button" parent="MainUI/AdvisorUI/GridContainer/Advisor3" unique_id=863154691]
+layout_mode = 0
+offset_top = 80.0
+offset_right = 100.0
+offset_bottom = 119.0
+theme_override_font_sizes/font_size = 11
+text = "Uaawwaopop"
 
 [node name="IncidentsUI" type="Panel" parent="MainUI" unique_id=386885009]
 visible = false

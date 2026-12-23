@@ -22,6 +22,13 @@ extends CanvasLayer
 @onready var open_tree: Button = $OverviewUI/OpenTreeButton
 @onready var tree_panel: Panel = $TreeUI
 @onready var close_tree: Button = $TreeUI/CloseButton
+@onready var open_tier: Button = $StatsUI/TierButton
+@onready var tier_panel: Panel = $TierUI
+@onready var tier_progress: ProgressBar = $TierUI/ProgressBar
+@onready var close_tier: Button = $TierUI/CloseButton
+@onready var advisor_panel: Panel = $AdvisorUI
+@onready var close_advisor: Button = $AdvisorUI/CloseButton
+
 
 @onready var asp: AudioStreamPlayer = $"../AudioStreamPlayer"
 @onready var pickaxe_sfx = preload("res://sfx/floraphonic-metal-hit-73-193332.mp3")
@@ -137,6 +144,13 @@ func _ready() -> void:
 		btn.pressed.connect(func() -> void:
 			Events.choose_tree(id)
 			)
+			
+	open_tier.pressed.connect(func() -> void: 
+		tier_panel.visible = true
+		)
+	close_tier.pressed.connect(func() -> void: 
+		tier_panel.visible = false
+		)
 		
 	Events.ui_changed.connect(refresh_all_ui)
 	setup_tax_buttos()
@@ -291,6 +305,8 @@ func refresh_all_ui() -> void:
 	o_treasury_label.text = "Empire's Treasury: $" + Events.format_number(Events.treasury)
 	o_income_label.text = "Empire's Income: $" + Events.format_number(Events.get_ips())
 	o_stability_label.text = "Empire's Stability: $" + Events.format_number(Events.stability)
+	tier_progress.value = Events.prestige
+	open_tier.text = "Tier: " + str(Events.prestige)
 	
 	for id in upgrade_ui:
 		var u: Dictionary = Events.upgrades[id]
