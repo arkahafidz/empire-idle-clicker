@@ -5,7 +5,7 @@ signal ui_changed
 enum tax_level { low, medium, high}
 
 var treasury: int = 0
-var stability: int = 50
+var stability: float = 50.0
 var prestige: int = 1
 var prestige_cost: float = 100.0
 var prestige_points: int = 0
@@ -49,6 +49,32 @@ const tax_conf = {
 	},
 	tax_level.high: {
 		"ips_mult": 1.5
+	}
+}
+
+var unlocked_tree: Array[String] = []
+
+const trees = {
+	"open_market": {
+		"path": "A",
+		"requires": [],
+		"excludes": []
+	},
+	"invest_economy": {
+		"path": "A",
+		"requires": ["open_market"],
+		"excludes": []
+	},
+	
+	"empire_control": {
+		"path": "B",
+		"requires": [],
+		"excludes": ["open_market"]
+	},
+	"media_control": {
+		"path": "B",
+		"requires": ["empire_control"],
+		"excludes": []
 	}
 }
 
@@ -146,3 +172,23 @@ func set_tax_level(lvl: tax_level) -> void:
 	
 func get_tax_mult() -> float:
 	return float(tax_conf[current_tax]["ips_mult"])
+	
+func can_choose_tree(id: String) -> bool:
+	var data: Dictionary = trees[id]
+	
+	for x in data["excludes"]:
+		if unlocked_tree.has(x):
+			return false
+	
+	for y in data["requires"]:
+		if not unlocked_tree.has(y):
+			return false
+			
+	return true
+
+func choose_tree(id: String) -> bool:
+	if not can_choose_tree(id):
+		return false
+	unlocked_tree.append(id)
+	ui_changed.emit()
+	return true

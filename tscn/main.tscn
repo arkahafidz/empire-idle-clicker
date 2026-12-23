@@ -359,6 +359,7 @@ offset_bottom = 240.0
 text = "Income per click: 1$"
 
 [node name="LawUI" type="Panel" parent="MainUI" unique_id=1317705041]
+visible = false
 offset_left = 750.0
 offset_right = 1152.0
 offset_bottom = 648.0
@@ -407,7 +408,6 @@ toggle_mode = true
 text = "High"
 
 [node name="OverviewUI" type="Panel" parent="MainUI" unique_id=127623685]
-visible = false
 offset_left = 750.0
 offset_right = 1152.0
 offset_bottom = 648.0
@@ -429,6 +429,22 @@ grow_vertical = 2
 pivot_offset = Vector2(32, 31)
 text = "Stabilize at once! 
 (require < 50%)"
+
+[node name="OpenTreeButton" type="Button" parent="MainUI/OverviewUI" unique_id=1667609459]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.48800004
+anchor_top = 0.72800004
+anchor_right = 0.48800004
+anchor_bottom = 0.72800004
+offset_left = -70.17601
+offset_top = -86.74402
+offset_right = 68.82399
+offset_bottom = -22.744019
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(32, 31)
+text = "Empire's Focus"
 
 [node name="TitleLabel" type="Label" parent="MainUI/OverviewUI" unique_id=1912528554]
 layout_mode = 0
@@ -631,6 +647,98 @@ custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
 theme_override_font_sizes/font_size = 10
 text = "Option"
+
+[node name="TreeUI" type="Panel" parent="MainUI" unique_id=920759205]
+offset_left = 102.0
+offset_top = 173.0
+offset_right = 597.7143
+offset_bottom = 520.0
+theme_override_styles/panel = ExtResource("2_qtm2r")
+
+[node name="AFocusTree1" type="Label" parent="MainUI/TreeUI" unique_id=301933978]
+layout_mode = 0
+offset_left = 77.0
+offset_top = 23.0
+offset_right = 155.0
+offset_bottom = 98.0
+text = "embrace open market"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="AFocusTreeBtn1" type="Button" parent="MainUI/TreeUI" unique_id=847984861]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 0
+offset_left = 77.0
+offset_top = 106.0
+offset_right = 155.0
+offset_bottom = 136.0
+theme_override_font_sizes/font_size = 10
+text = "choose"
+
+[node name="AFocusTree2" type="Label" parent="MainUI/TreeUI" unique_id=1232347595]
+layout_mode = 0
+offset_left = 114.0
+offset_top = 163.0
+offset_right = 192.0
+offset_bottom = 238.0
+text = "invest
+on economy"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="AFocusTreeBtn2" type="Button" parent="MainUI/TreeUI" unique_id=1268707701]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 0
+offset_left = 114.0
+offset_top = 246.0
+offset_right = 192.0
+offset_bottom = 276.0
+theme_override_font_sizes/font_size = 10
+text = "choose"
+
+[node name="BFocusTree1" type="Label" parent="MainUI/TreeUI" unique_id=1122224225]
+layout_mode = 0
+offset_left = 321.0
+offset_top = 23.0
+offset_right = 399.0
+offset_bottom = 98.0
+text = "tightens
+empire
+control"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="BFocusTreeBtn1" type="Button" parent="MainUI/TreeUI" unique_id=776976719]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 0
+offset_left = 321.0
+offset_top = 106.0
+offset_right = 399.0
+offset_bottom = 136.0
+theme_override_font_sizes/font_size = 10
+text = "choose"
+
+[node name="BFocusTree2" type="Label" parent="MainUI/TreeUI" unique_id=815234352]
+layout_mode = 0
+offset_left = 296.0
+offset_top = 163.0
+offset_right = 374.0
+offset_bottom = 238.0
+text = "pursue
+media
+control"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="BFocusTreeBtn2" type="Button" parent="MainUI/TreeUI" unique_id=1870052916]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 0
+offset_left = 296.0
+offset_top = 246.0
+offset_right = 374.0
+offset_bottom = 276.0
+theme_override_font_sizes/font_size = 10
+text = "choose"
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=120755340]
 max_polyphony = 9999

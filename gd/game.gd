@@ -79,6 +79,13 @@ extends CanvasLayer
 	$LawUI/HBoxContainer/Taxation3
 ]
 
+@onready var tree_buttons = {
+	"open_market": $TreeUI/AFocusTreeBtn1,
+	"invest_economy": $TreeUI/AFocusTreeBtn2,
+	"empire_control": $TreeUI/BFocusTreeBtn1,
+	"media_control": $TreeUI/BFocusTreeBtn2
+}
+
 var tick_cd: float = 0.0
 var incidents_cd: float = 0.0
 var stabilize_cd: float = 0.0
@@ -114,6 +121,12 @@ func _ready() -> void:
 		
 	for a in range(option_buttons.size()):
 		option_buttons[a].pressed.connect(option_triggered.bind(a + 1))
+		
+	for id in tree_buttons:
+		var btn: Button = tree_buttons[id]
+		btn.pressed.connect(func() -> void:
+			Events.choose_tree(id)
+			)
 		
 	Events.ui_changed.connect(refresh_all_ui)
 	setup_tax_buttos()
@@ -279,6 +292,15 @@ func refresh_all_ui() -> void:
 		var ui: Dictionary = p_upgrade_ui[id]
 		ui["qty"].text = "x" + str(u["qty"])
 		ui["cost"].text = "Cost: " + str(int(u["cost"])) + " PP"
+	
+	for id in tree_buttons:
+		var btn: Button = tree_buttons[id]
+		if Events.unlocked_tree.has(id):
+			btn.text = "noo"
+			btn.disabled = true
+		else:
+			btn.text = "choose"
+			btn.disabled = false
 		
 	if Events.stability == 50:
 		stability_label.modulate = Color.GOLD
@@ -327,8 +349,8 @@ func sync_tax_buttons() -> void:
 		
 func tax_penalty() -> void:
 	if Events.current_tax == Events.tax_level.low:
-		Events.stability -= 0.5
+		Events.stability -= 0.1
 	elif Events.current_tax == Events.tax_level.medium:
-		Events.stability -= 1.0
+		Events.stability -= 0.3
 	elif Events.current_tax == Events.tax_level.high:
-		Events.stability -= 1.5
+		Events.stability -= 0.5
