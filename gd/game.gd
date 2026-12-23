@@ -29,6 +29,13 @@ extends CanvasLayer
 @onready var advisor_panel: Panel = $AdvisorUI
 @onready var close_advisor: Button = $AdvisorUI/CloseButton
 @onready var hire_advisor: Button = $LawUI/HireAdvisor
+@onready var offline_panel: Panel = $OfflineUI
+@onready var time_offline_label: Label = $OfflineUI/TimeLabel
+@onready var acumulated_label: Label = $OfflineUI/AcumulatedLabel
+@onready var close_offline_panel: Button = $OfflineUI/CloseButton
+@onready var milestone_paneL: Panel = $MilestoneUI
+@onready var open_milestone: Button = $MilestoneButton
+@onready var close_milestone: Button = $MilestoneUI/CloseButton
 
 @onready var milestone_label1: Label = $MilestoneUI/VBoxContainer/MilestoneLabel1
 @onready var milestone_label2: Label = $MilestoneUI/VBoxContainer/MilestoneLabel2
@@ -175,6 +182,17 @@ func _ready() -> void:
 		advisor_panel.visible = false
 		)
 		
+	open_milestone.pressed.connect(func() -> void: 
+		milestone_paneL.visible = true
+		)
+	close_milestone.pressed.connect(func() -> void: 
+		milestone_paneL.visible = false
+		)
+		
+	close_offline_panel.pressed.connect(func() -> void: 
+		offline_panel.visible = false
+		)
+		
 	for id in advisor_buttons:
 		var btn = advisor_buttons[id]
 		btn.pressed.connect(func() -> void:
@@ -184,6 +202,9 @@ func _ready() -> void:
 	Events.ui_changed.connect(refresh_all_ui)
 	setup_tax_buttos()
 	refresh_all_ui()
+	
+	await get_tree().create_timer(2.0).timeout
+	offline_popup()
 	
 func _unhandled_input(event: InputEvent) -> void:
 	if Events.game_running == false:
@@ -432,5 +453,14 @@ func check_milestones() -> void:
 	if ips >= 500.0:
 		Events.treasury += 1000.0
 		milestone_label1.text = "Reach $500/s Income (Rewards: $1000) (Completed)"
-	
 	refresh_all_ui()
+
+func offline_popup() -> void:
+	if Events.pending_offline_gain <= 0:
+		return
+	var time = int(Events.pending_offline)
+	offline_panel.visible = true
+	time_offline_label.text = "not playing game for " + str(time) + " secs"
+	acumulated_label.text = "you got $" + str(Events.pending_offline_gain)
+	Events.pending_offline = 0
+	Events.pending_offline_gain = 0

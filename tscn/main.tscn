@@ -1027,6 +1027,40 @@ text = "Reach $10K Treasruy (Rewards: $5000)"
 layout_mode = 2
 text = "Reach $500/s Income (Rewards: $1000)"
 
+[node name="OfflineUI" type="Panel" parent="MainUI" unique_id=2102256996]
+visible = false
+offset_left = 102.0
+offset_top = 173.0
+offset_right = 597.7143
+offset_bottom = 520.0
+theme_override_styles/panel = ExtResource("2_qtm2r")
+
+[node name="CloseButton" type="Button" parent="MainUI/OfflineUI" unique_id=939363693]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 0
+offset_left = 454.0
+offset_top = 9.0
+offset_right = 482.0
+offset_bottom = 39.0
+theme_override_font_sizes/font_size = 10
+text = "X"
+
+[node name="TimeLabel" type="Label" parent="MainUI/OfflineUI" unique_id=1961754969]
+layout_mode = 0
+offset_left = 142.0
+offset_top = 257.0
+offset_right = 354.0
+offset_bottom = 280.0
+text = "not playing game for 9h 9m"
+
+[node name="AcumulatedLabel" type="Label" parent="MainUI/OfflineUI" unique_id=1335439508]
+layout_mode = 0
+offset_left = 192.0
+offset_top = 121.0
+offset_right = 292.0
+offset_bottom = 144.0
+text = "You got $100"
+
 [node name="IncidentsUI" type="Panel" parent="MainUI" unique_id=386885009]
 visible = false
 offset_left = 102.0

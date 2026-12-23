@@ -10,6 +10,11 @@ var prestige: int = 1
 var prestige_cost: float = 100.0
 var prestige_points: int = 0
 
+const offline_min = 1.0
+const offline_max = 36000.0
+var pending_offline_gain = 0
+var pending_offline = 0
+
 var game_running: bool = true
 var current_event_id: int = 0
 
@@ -263,3 +268,23 @@ func advisor_effect() -> void:
 		stability += 0.7
 	if has_advisor("ad3"):
 		stability += 1.4
+		
+func apply_offline_progress(last_saved: float) -> void:
+	var rn = Time.get_unix_time_from_system()
+	var elapsed = rn - last_saved
+	if elapsed < offline_min:
+		return
+	elapsed = minf(elapsed, offline_max)
+	
+	var ips = get_ips()
+	if ips <= 0:
+		return
+	
+	var gain = int(round(elapsed * float(ips) * 0.5))
+	if gain <= 0:
+		return
+	
+	treasury += gain
+	pending_offline_gain = gain
+	pending_offline = int(elapsed)
+	ui_changed.emit()

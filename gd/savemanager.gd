@@ -13,6 +13,7 @@ func save_g() -> void:
 	cfg.set_value("stats", "prestige", Events.prestige)
 	cfg.set_value("stats", "prestige_points", Events.prestige_points)
 	cfg.set_value("stats", "prestige_cost", Events.prestige_cost)
+	cfg.set_value("clock", "last_saved", Time.get_unix_time_from_system())
 	
 	for id in Events.upgrades:
 		var u: Dictionary = Events.upgrades[id]
@@ -35,6 +36,7 @@ func load_g() -> void:
 	Events.prestige = int(cfg.get_value("stats", "prestige", Events.prestige))
 	Events.prestige_points = int(cfg.get_value("stats", "prestige_points", Events.prestige_points))
 	Events.prestige_cost = float(cfg.get_value("stats", "prestige_cost", Events.prestige_cost))
+	var last_saved: float = float(cfg.get_value("clock", "last_saved", 0.0))
 	
 	for id in Events.upgrades:
 		var u: Dictionary = Events.upgrades[id]
@@ -46,4 +48,5 @@ func load_g() -> void:
 		u["qty"] = cfg.get_value("prestige_upgrades", id + "qty", u["qty"])
 		u["cost"] = cfg.get_value("prestige_upgrades", id + "cost", u["cost"])
 	
+	Events.apply_offline_progress(last_saved)
 	Events.ui_changed.emit()
