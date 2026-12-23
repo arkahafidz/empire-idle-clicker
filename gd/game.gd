@@ -27,6 +27,7 @@ extends CanvasLayer
 
 @onready var panels = {
 	"overview": $OverviewUI,
+	"law": $LawUI,
 	"work": $WorkUI,
 	"upgrade": $UpgradeUI,
 	"prestige": $RebirthUI
@@ -34,6 +35,7 @@ extends CanvasLayer
 
 @onready var nav_buttons = {
 	"overview": $NavigationUI/HBoxContainer/OverviewButton,
+	"law": $NavigationUI/HBoxContainer/LawButton,
 	"work": $NavigationUI/HBoxContainer/WorkButton,
 	"upgrade": $NavigationUI/HBoxContainer/UpgradeButton,
 	"prestige": $NavigationUI/HBoxContainer/RebirthButton
@@ -69,6 +71,12 @@ extends CanvasLayer
 	$IncidentsUI/VBoxContainer/Option1,
 	$IncidentsUI/VBoxContainer/Option2,
 	$IncidentsUI/VBoxContainer/Option3
+]
+
+@onready var tax_buttons: Array[Button] = [
+	$LawUI/HBoxContainer/Taxation1,
+	$LawUI/HBoxContainer/Taxation2,
+	$LawUI/HBoxContainer/Taxation3
 ]
 
 var tick_cd: float = 0.0
@@ -108,6 +116,7 @@ func _ready() -> void:
 		option_buttons[a].pressed.connect(option_triggered.bind(a + 1))
 		
 	Events.ui_changed.connect(refresh_all_ui)
+	setup_tax_buttos()
 	refresh_all_ui()
 	
 func _unhandled_input(event: InputEvent) -> void:
@@ -142,6 +151,7 @@ func _physics_process(delta: float) -> void:
 	if tick_cd >= 1.0:
 		tick_cd = 0.0
 		var ips = Events.get_ips()
+		tax_penalty()
 		if ips > 0:
 			Events.treasury += ips
 			spawn_floating_income(ips)
@@ -294,3 +304,31 @@ func combo_selfwork() -> void:
 		current_combo = 10
 	combo_label.text = str(current_combo) + "x"
 	combo_progress.value = combo_selfwork_cd
+	
+func setup_tax_buttos() -> void:
+	var lvls = [Events.tax_level.low, Events.tax_level.medium, Events.tax_level.high]
+	for a in range(tax_buttons.size()):
+		var btn = tax_buttons[a]
+		var lvl: Events.tax_level = lvls[a]
+		btn.toggle_mode = true
+		btn.pressed.connect(func() -> void:
+			Events.set_tax_level(lvl)
+			sync_tax_buttons()
+			)
+	sync_tax_buttons()
+
+func sync_tax_buttons() -> void:
+	var lvls = [Events.tax_level.low, Events.tax_level.medium, Events.tax_level.high]
+	for a in range(tax_buttons.size()):
+		var btn = tax_buttons[a]
+		var is_active = (lvls[a] == Events.current_tax)
+		btn.set_pressed_no_signal(is_active)
+		btn.disabled = is_active
+		
+func tax_penalty() -> void:
+	if Events.current_tax == Events.tax_level.low:
+		Events.stability -= 0.5
+	elif Events.current_tax == Events.tax_level.medium:
+		Events.stability -= 1.0
+	elif Events.current_tax == Events.tax_level.high:
+		Events.stability -= 1.5

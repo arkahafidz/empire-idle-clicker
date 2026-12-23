@@ -2,6 +2,8 @@ extends Node
 
 signal ui_changed
 
+enum tax_level { low, medium, high}
+
 var treasury: int = 0
 var stability: int = 50
 var prestige: int = 1
@@ -36,6 +38,20 @@ var incident_data: Dictionary = {
 	}
 }
 
+var current_tax: tax_level = tax_level.medium
+
+const tax_conf = {
+	tax_level.low: {
+		"ips_mult": 0.5
+	},
+	tax_level.medium: {
+		"ips_mult": 1.0
+	},
+	tax_level.high: {
+		"ips_mult": 1.5
+	}
+}
+
 func get_cps() -> int:
 	var base: int = 1 + upgrades["ui1"]["qty"] * upgrades["ui1"]["effect"]
 	var mult: float = float(prestige) * pow(prestige_upgrades["p1"]["effect"], prestige_upgrades["p1"]["qty"])
@@ -45,7 +61,7 @@ func get_ips() -> int:
 	if upgrades["ui2"]["qty"] <= 0:
 		return 0
 	var base: int = upgrades["ui2"]["qty"] * upgrades["ui2"]["effect"]
-	var mult: float = float(prestige) * pow(prestige_upgrades["p2"]["effect"], prestige_upgrades["p2"]["qty"]) * stability_penalty()
+	var mult: float = float(prestige) * pow(prestige_upgrades["p2"]["effect"], prestige_upgrades["p2"]["qty"]) * stability_penalty() * get_tax_mult()
 	return int(round(base * mult))
 	
 func buy_upgrade(id: String) -> bool:
@@ -121,3 +137,12 @@ func format_number(val: float) -> String:
 			return sign + str(int(rounded)) + belakangnya[idx]
 		return sign + str(rounded) + belakangnya[idx]
 	return sign + str(int(round(n))) + belakangnya[idx]
+
+func set_tax_level(lvl: tax_level) -> void:
+	if current_tax == lvl:
+		return
+	current_tax = lvl
+	ui_changed.emit()
+	
+func get_tax_mult() -> float:
+	return float(tax_conf[current_tax]["ips_mult"])

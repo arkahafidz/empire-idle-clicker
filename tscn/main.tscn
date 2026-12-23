@@ -358,7 +358,56 @@ offset_right = 273.0
 offset_bottom = 240.0
 text = "Income per click: 1$"
 
+[node name="LawUI" type="Panel" parent="MainUI" unique_id=1317705041]
+offset_left = 750.0
+offset_right = 1152.0
+offset_bottom = 648.0
+theme_override_styles/panel = ExtResource("2_qtm2r")
+
+[node name="TitleLabel" type="Label" parent="MainUI/LawUI" unique_id=1601724033]
+layout_mode = 0
+offset_left = 124.0
+offset_top = 20.0
+offset_right = 266.0
+offset_bottom = 43.0
+text = "empire idle clicker"
+
+[node name="TaxLabel" type="Label" parent="MainUI/LawUI" unique_id=1948641619]
+layout_mode = 0
+offset_left = 160.0
+offset_top = 164.0
+offset_right = 228.0
+offset_bottom = 187.0
+text = "Taxation"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MainUI/LawUI" unique_id=1463778294]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 196.0
+offset_right = 348.0
+offset_bottom = 233.0
+
+[node name="Taxation1" type="Button" parent="MainUI/LawUI/HBoxContainer" unique_id=850435041]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+toggle_mode = true
+text = "Low"
+
+[node name="Taxation2" type="Button" parent="MainUI/LawUI/HBoxContainer" unique_id=553445919]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+toggle_mode = true
+button_pressed = true
+text = "Medium"
+
+[node name="Taxation3" type="Button" parent="MainUI/LawUI/HBoxContainer" unique_id=228696715]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+toggle_mode = true
+text = "High"
+
 [node name="OverviewUI" type="Panel" parent="MainUI" unique_id=127623685]
+visible = false
 offset_left = 750.0
 offset_right = 1152.0
 offset_bottom = 648.0
@@ -436,6 +485,12 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 10
 text = "Overview
 "
+
+[node name="LawButton" type="Button" parent="MainUI/NavigationUI/HBoxContainer" unique_id=915777351]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "Law"
 
 [node name="WorkButton" type="Button" parent="MainUI/NavigationUI/HBoxContainer" unique_id=911124371]
 custom_minimum_size = Vector2(70, 70)
