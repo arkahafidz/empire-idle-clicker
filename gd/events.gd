@@ -7,7 +7,7 @@ enum tax_level { low, medium, high}
 var treasury: int = 0
 var stability: float = 50.0
 var prestige: int = 1
-var prestige_cost: float = 100.0
+var prestige_cost: float = 50000.0
 var prestige_points: int = 0
 
 const offline_min = 1.0
@@ -19,13 +19,13 @@ var game_running: bool = true
 var current_event_id: int = 0
 
 var upgrades: Dictionary = {
-	"ui1": {"type": "cps", "effect": 1, "cost": 5.0, "qty": 0, "costx": 1.5},
-	"ui2": {"type": "ips", "effect": 1, "cost": 10.0, "qty": 0, "costx": 1.5}
+	"ui1": {"type": "cps", "effect": 1, "cost": 15.0, "qty": 0, "costx": 1.6},
+	"ui2": {"type": "ips", "effect": 1, "cost": 50.0, "qty": 0, "costx": 1.6}
 }
 
 var prestige_upgrades: Dictionary = {
-	"p1": {"type": "cps_mult", "effect": 2.0, "cost": 1.0, "qty": 0, "costx": 1.5},
-	"p2": {"type": "ips_mult", "effect": 2.0, "cost": 1.0, "qty": 0, "costx": 1.5}
+	"p1": {"type": "cps_mult", "effect": 1.2, "cost": 1.0, "qty": 0, "costx": 2.0},
+	"p2": {"type": "ips_mult", "effect": 1.2, "cost": 1.0, "qty": 0, "costx": 2.0}
 }
 
 var incident_data: Dictionary = {
@@ -47,13 +47,13 @@ var current_tax: tax_level = tax_level.medium
 
 const tax_conf = {
 	tax_level.low: {
-		"ips_mult": 0.5
+		"ips_mult": 0.4
 	},
 	tax_level.medium: {
-		"ips_mult": 1.0
+		"ips_mult": 0.8
 	},
 	tax_level.high: {
-		"ips_mult": 1.5
+		"ips_mult": 1.2
 	}
 }
 
@@ -116,9 +116,9 @@ func get_ips() -> int:
 	var tree_mult: float = 1.0
 	if has_tree("open_market"):
 		print("yess")
-		tree_mult *= 1.2
+		tree_mult *= 1.1
 	if has_tree("invest_economy"):
-		tree_mult *= 1.5
+		tree_mult *= 1.2
 	return int(round(base * mult * tree_mult))
 	
 func buy_upgrade(id: String) -> bool:
@@ -151,7 +151,7 @@ func trigger_rebirth() -> bool:
 	treasury = 0
 	prestige += 1
 	prestige_points += 1
-	prestige_cost *= 1.2
+	prestige_cost *= 2.5
 	prestige_cost = int(prestige_cost)
 	ui_changed.emit()
 	return true
@@ -206,11 +206,11 @@ func get_tax_mult() -> float:
 	
 func tax_penalty() -> void:
 	if Events.current_tax == Events.tax_level.low:
-		Events.stability -= 0.1
+		Events.stability -= 0.2
 	elif Events.current_tax == Events.tax_level.medium:
-		Events.stability -= 0.3
+		Events.stability -= 0.6
 	elif Events.current_tax == Events.tax_level.high:
-		Events.stability -= 0.5
+		Events.stability -= 1.2
 	
 func can_choose_tree(id: String) -> bool:
 	var data: Dictionary = trees[id]
