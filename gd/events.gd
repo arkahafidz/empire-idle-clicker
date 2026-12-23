@@ -59,7 +59,7 @@ const trees = {
 		"path": "A",
 		"requires": [],
 		"excludes": []
-	},
+	},	
 	"invest_economy": {
 		"path": "A",
 		"requires": ["open_market"],
@@ -81,14 +81,23 @@ const trees = {
 func get_cps() -> int:
 	var base: int = 1 + upgrades["ui1"]["qty"] * upgrades["ui1"]["effect"]
 	var mult: float = float(prestige) * pow(prestige_upgrades["p1"]["effect"], prestige_upgrades["p1"]["qty"])
-	return int(round(base * mult))
+	var tree_mult: float = 1.0
+	if has_tree("invest_economy"):
+		tree_mult *= 1.5
+	return int(round(base * mult * tree_mult))
 	
 func get_ips() -> int:
 	if upgrades["ui2"]["qty"] <= 0:
 		return 0
 	var base: int = upgrades["ui2"]["qty"] * upgrades["ui2"]["effect"]
 	var mult: float = float(prestige) * pow(prestige_upgrades["p2"]["effect"], prestige_upgrades["p2"]["qty"]) * stability_penalty() * get_tax_mult()
-	return int(round(base * mult))
+	var tree_mult: float = 1.0
+	if has_tree("open_market"):
+		print("yess")
+		tree_mult *= 1.2
+	if has_tree("invest_economy"):
+		tree_mult *= 1.5
+	return int(round(base * mult * tree_mult))
 	
 func buy_upgrade(id: String) -> bool:
 	var u: Dictionary = upgrades[id]
@@ -173,6 +182,14 @@ func set_tax_level(lvl: tax_level) -> void:
 func get_tax_mult() -> float:
 	return float(tax_conf[current_tax]["ips_mult"])
 	
+func tax_penalty() -> void:
+	if Events.current_tax == Events.tax_level.low:
+		Events.stability -= 0.1
+	elif Events.current_tax == Events.tax_level.medium:
+		Events.stability -= 0.3
+	elif Events.current_tax == Events.tax_level.high:
+		Events.stability -= 0.5
+	
 func can_choose_tree(id: String) -> bool:
 	var data: Dictionary = trees[id]
 	
@@ -192,3 +209,19 @@ func choose_tree(id: String) -> bool:
 	unlocked_tree.append(id)
 	ui_changed.emit()
 	return true
+	
+func has_tree(id: String) -> bool:
+	return unlocked_tree.has((id))
+	
+func tree_stability_penalty() -> void:
+	if has_tree("open_market"):
+		stability -= 0.5
+	
+	if has_tree("invest_economy"):
+		stability -= 0.5
+		
+	if has_tree("empire_control"):
+		stability += 0.5
+	
+	if has_tree("media_control"):
+		stability += 0.5

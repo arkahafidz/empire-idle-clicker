@@ -19,6 +19,9 @@ extends CanvasLayer
 @onready var o_stability_label: Label = $OverviewUI/VBoxContainer/StabilityLabel
 @onready var combo_label: Label = $ComboLabel
 @onready var combo_progress: ProgressBar = $ComboProgress
+@onready var open_tree: Button = $OverviewUI/OpenTreeButton
+@onready var tree_panel: Panel = $TreeUI
+@onready var close_tree: Button = $TreeUI/CloseButton
 
 @onready var asp: AudioStreamPlayer = $"../AudioStreamPlayer"
 @onready var pickaxe_sfx = preload("res://sfx/floraphonic-metal-hit-73-193332.mp3")
@@ -122,6 +125,13 @@ func _ready() -> void:
 	for a in range(option_buttons.size()):
 		option_buttons[a].pressed.connect(option_triggered.bind(a + 1))
 		
+		
+	open_tree.pressed.connect(func() -> void: 
+		tree_panel.visible = true
+		)
+	close_tree.pressed.connect(func() -> void: 
+		tree_panel.visible = false
+		)
 	for id in tree_buttons:
 		var btn: Button = tree_buttons[id]
 		btn.pressed.connect(func() -> void:
@@ -164,7 +174,8 @@ func _physics_process(delta: float) -> void:
 	if tick_cd >= 1.0:
 		tick_cd = 0.0
 		var ips = Events.get_ips()
-		tax_penalty()
+		Events.tree_stability_penalty()
+		Events.tax_penalty()
 		if ips > 0:
 			Events.treasury += ips
 			spawn_floating_income(ips)
@@ -346,11 +357,3 @@ func sync_tax_buttons() -> void:
 		var is_active = (lvls[a] == Events.current_tax)
 		btn.set_pressed_no_signal(is_active)
 		btn.disabled = is_active
-		
-func tax_penalty() -> void:
-	if Events.current_tax == Events.tax_level.low:
-		Events.stability -= 0.1
-	elif Events.current_tax == Events.tax_level.medium:
-		Events.stability -= 0.3
-	elif Events.current_tax == Events.tax_level.high:
-		Events.stability -= 0.5

@@ -608,7 +608,7 @@ offset_bottom = 38.0
 text = "0"
 horizontal_alignment = 1
 
-[node name="IncidentsUI" type="Panel" parent="MainUI" unique_id=386885009]
+[node name="TreeUI" type="Panel" parent="MainUI" unique_id=920759205]
 visible = false
 offset_left = 102.0
 offset_top = 173.0
@@ -616,44 +616,15 @@ offset_right = 597.7143
 offset_bottom = 520.0
 theme_override_styles/panel = ExtResource("2_qtm2r")
 
-[node name="IncidentsUI" type="Label" parent="MainUI/IncidentsUI" unique_id=456943767]
+[node name="CloseButton" type="Button" parent="MainUI/TreeUI" unique_id=1186318028]
+custom_minimum_size = Vector2(0, 30)
 layout_mode = 0
-offset_left = 21.0
-offset_top = 23.0
-offset_right = 475.0
-offset_bottom = 226.0
-
-[node name="VBoxContainer" type="VBoxContainer" parent="MainUI/IncidentsUI" unique_id=1820704154]
-layout_mode = 0
-offset_left = 42.0
-offset_top = 226.0
-offset_right = 454.0
-offset_bottom = 324.0
-
-[node name="Option1" type="Button" parent="MainUI/IncidentsUI/VBoxContainer" unique_id=924073081]
-custom_minimum_size = Vector2(0, 30)
-layout_mode = 2
+offset_left = 454.0
+offset_top = 9.0
+offset_right = 482.0
+offset_bottom = 39.0
 theme_override_font_sizes/font_size = 10
-text = "Option"
-
-[node name="Option2" type="Button" parent="MainUI/IncidentsUI/VBoxContainer" unique_id=1589190432]
-custom_minimum_size = Vector2(0, 30)
-layout_mode = 2
-theme_override_font_sizes/font_size = 10
-text = "Option"
-
-[node name="Option3" type="Button" parent="MainUI/IncidentsUI/VBoxContainer" unique_id=1918797235]
-custom_minimum_size = Vector2(0, 30)
-layout_mode = 2
-theme_override_font_sizes/font_size = 10
-text = "Option"
-
-[node name="TreeUI" type="Panel" parent="MainUI" unique_id=920759205]
-offset_left = 102.0
-offset_top = 173.0
-offset_right = 597.7143
-offset_bottom = 520.0
-theme_override_styles/panel = ExtResource("2_qtm2r")
+text = "X"
 
 [node name="AFocusTree1" type="Label" parent="MainUI/TreeUI" unique_id=301933978]
 layout_mode = 0
@@ -739,6 +710,46 @@ offset_right = 374.0
 offset_bottom = 276.0
 theme_override_font_sizes/font_size = 10
 text = "choose"
+
+[node name="IncidentsUI" type="Panel" parent="MainUI" unique_id=386885009]
+visible = false
+offset_left = 102.0
+offset_top = 173.0
+offset_right = 597.7143
+offset_bottom = 520.0
+theme_override_styles/panel = ExtResource("2_qtm2r")
+
+[node name="IncidentsUI" type="Label" parent="MainUI/IncidentsUI" unique_id=456943767]
+layout_mode = 0
+offset_left = 21.0
+offset_top = 23.0
+offset_right = 475.0
+offset_bottom = 226.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainUI/IncidentsUI" unique_id=1820704154]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 226.0
+offset_right = 454.0
+offset_bottom = 324.0
+
+[node name="Option1" type="Button" parent="MainUI/IncidentsUI/VBoxContainer" unique_id=924073081]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "Option"
+
+[node name="Option2" type="Button" parent="MainUI/IncidentsUI/VBoxContainer" unique_id=1589190432]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "Option"
+
+[node name="Option3" type="Button" parent="MainUI/IncidentsUI/VBoxContainer" unique_id=1918797235]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "Option"
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=120755340]
 max_polyphony = 9999
