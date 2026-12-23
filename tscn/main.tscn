@@ -44,6 +44,13 @@ bg_color = Color(1, 1, 1, 1)
 [node name="MainUI" type="CanvasLayer" parent="." unique_id=335895361]
 script = ExtResource("1_ewaw7")
 
+[node name="MilestoneButton" type="Button" parent="MainUI" unique_id=833267327]
+offset_left = 13.0
+offset_top = 73.0
+offset_right = 98.0
+offset_bottom = 163.0
+text = "Milestone"
+
 [node name="Pickaxe" type="Label" parent="MainUI" unique_id=1264743505]
 offset_left = 323.0
 offset_top = 520.0
@@ -365,6 +372,7 @@ offset_bottom = 240.0
 text = "Income per click: 1$"
 
 [node name="LawUI" type="Panel" parent="MainUI" unique_id=1317705041]
+visible = false
 offset_left = 750.0
 offset_right = 1152.0
 offset_bottom = 648.0
@@ -473,7 +481,6 @@ offset_bottom = 506.0
 text = "Hire"
 
 [node name="OverviewUI" type="Panel" parent="MainUI" unique_id=127623685]
-visible = false
 offset_left = 750.0
 offset_right = 1152.0
 offset_bottom = 648.0
@@ -486,10 +493,10 @@ anchor_left = 0.48800004
 anchor_top = 0.72800004
 anchor_right = 0.48800004
 anchor_bottom = 0.72800004
-offset_left = -73.67601
-offset_top = -265.74402
-offset_right = 65.32399
-offset_bottom = -201.74402
+offset_left = -72.67601
+offset_top = -58.74402
+offset_right = 66.32399
+offset_bottom = 5.2559814
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(32, 31)
@@ -504,9 +511,9 @@ anchor_top = 0.72800004
 anchor_right = 0.48800004
 anchor_bottom = 0.72800004
 offset_left = -70.17601
-offset_top = -86.74402
+offset_top = -368.74402
 offset_right = 68.82399
-offset_bottom = -22.744019
+offset_bottom = -235.74402
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(32, 31)
@@ -522,18 +529,18 @@ text = "empire idle clicker"
 
 [node name="InfoLabel" type="Label" parent="MainUI/OverviewUI" unique_id=137311009]
 layout_mode = 0
-offset_left = 110.0
-offset_top = 279.0
-offset_right = 280.0
-offset_bottom = 302.0
+offset_left = 111.0
+offset_top = 486.0
+offset_right = 281.0
+offset_bottom = 509.0
 text = "Cost: $100 and CD 10s"
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MainUI/OverviewUI" unique_id=1615456]
 layout_mode = 0
 offset_left = 111.0
-offset_top = 119.0
+offset_top = 283.0
 offset_right = 285.0
-offset_bottom = 196.0
+offset_bottom = 360.0
 
 [node name="TreasuryLabel" type="Label" parent="MainUI/OverviewUI/VBoxContainer" unique_id=912202199]
 layout_mode = 2
@@ -922,6 +929,7 @@ offset_bottom = 197.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_k0c2n")
 
 [node name="AdvisorUI" type="Panel" parent="MainUI" unique_id=1107612450]
+visible = false
 offset_left = 102.0
 offset_top = 173.0
 offset_right = 597.7143
@@ -981,6 +989,43 @@ offset_right = 100.0
 offset_bottom = 119.0
 theme_override_font_sizes/font_size = 11
 text = "Uaawwaopop"
+
+[node name="MilestoneUI" type="Panel" parent="MainUI" unique_id=2129449787]
+visible = false
+offset_left = 102.0
+offset_top = 173.0
+offset_right = 597.7143
+offset_bottom = 520.0
+theme_override_styles/panel = ExtResource("2_qtm2r")
+
+[node name="CloseButton" type="Button" parent="MainUI/MilestoneUI" unique_id=2122222774]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 0
+offset_left = 454.0
+offset_top = 9.0
+offset_right = 482.0
+offset_bottom = 39.0
+theme_override_font_sizes/font_size = 10
+text = "X"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainUI/MilestoneUI" unique_id=2004943427]
+layout_mode = 0
+offset_left = 11.0
+offset_top = 60.0
+offset_right = 483.0
+offset_bottom = 324.0
+
+[node name="MilestoneLabel1" type="Label" parent="MainUI/MilestoneUI/VBoxContainer" unique_id=207274198]
+layout_mode = 2
+text = "Reach $1K Treasruy (Rewards: $500)"
+
+[node name="MilestoneLabel2" type="Label" parent="MainUI/MilestoneUI/VBoxContainer" unique_id=1759284864]
+layout_mode = 2
+text = "Reach $10K Treasruy (Rewards: $5000)"
+
+[node name="MilestoneLabel3" type="Label" parent="MainUI/MilestoneUI/VBoxContainer" unique_id=1646166420]
+layout_mode = 2
+text = "Reach $500/s Income (Rewards: $1000)"
 
 [node name="IncidentsUI" type="Panel" parent="MainUI" unique_id=386885009]
 visible = false

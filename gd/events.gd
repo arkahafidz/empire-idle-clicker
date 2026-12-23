@@ -255,3 +255,11 @@ func hire_advisor(id: String) -> bool:
 	hired_advisors.append(id)
 	ui_changed.emit()
 	return true
+	
+func advisor_effect() -> void:
+	if has_advisor("ad1"):
+		stability += 0.2
+	if has_advisor("ad2"):
+		stability += 0.7
+	if has_advisor("ad3"):
+		stability += 1.4

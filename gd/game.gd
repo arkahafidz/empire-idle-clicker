@@ -30,6 +30,10 @@ extends CanvasLayer
 @onready var close_advisor: Button = $AdvisorUI/CloseButton
 @onready var hire_advisor: Button = $LawUI/HireAdvisor
 
+@onready var milestone_label1: Label = $MilestoneUI/VBoxContainer/MilestoneLabel1
+@onready var milestone_label2: Label = $MilestoneUI/VBoxContainer/MilestoneLabel2
+@onready var milestone_label3: Label = $MilestoneUI/VBoxContainer/MilestoneLabel3
+
 @onready var asp: AudioStreamPlayer = $"../AudioStreamPlayer"
 @onready var pickaxe_sfx = preload("res://sfx/floraphonic-metal-hit-73-193332.mp3")
 @onready var upgrade_sfx = preload("res://sfx/spinopel-hammer-nails-442325.mp3")
@@ -212,8 +216,10 @@ func _physics_process(delta: float) -> void:
 	tick_cd += delta
 	if tick_cd >= 1.0:
 		tick_cd = 0.0
+		check_milestones()
 		var ips = Events.get_ips()
 		Events.tree_stability_penalty()
+		Events.advisor_effect()
 		Events.tax_penalty()
 		if ips > 0:
 			Events.treasury += ips
@@ -329,7 +335,7 @@ func refresh_all_ui() -> void:
 	stability_label.text = str(Events.stability) + "%"
 	o_treasury_label.text = "Empire's Treasury: $" + Events.format_number(Events.treasury)
 	o_income_label.text = "Empire's Income: $" + Events.format_number(Events.get_ips())
-	o_stability_label.text = "Empire's Stability: $" + Events.format_number(Events.stability)
+	o_stability_label.text = "Empire's Stability: " + str(Events.stability) + "%"
 	tier_progress.value = Events.prestige
 	open_tier.text = "Tier: " + str(Events.prestige)
 	
@@ -414,3 +420,17 @@ func sync_law_advisor_slot() -> void:
 			slot.text = str(Events.advisors.get(ad_id, {}).get("name", ad_id))
 		else:
 			slot.text = "Empty"
+			
+func check_milestones() -> void:
+	if Events.treasury >= 1000.0:
+		Events.treasury += 500.0
+		milestone_label1.text = "Reach $1K Treasruy (Rewards: $500) (Complted)"
+	if Events.treasury >= 10000.0:
+		Events.treasury += 5000.0
+		milestone_label1.text = "Reach $10K Treasruy (Rewards: $5000) (Complted)"
+	var ips = Events.get_ips()
+	if ips >= 500.0:
+		Events.treasury += 1000.0
+		milestone_label1.text = "Reach $500/s Income (Rewards: $1000) (Completed)"
+	
+	refresh_all_ui()
