@@ -28,7 +28,7 @@ extends CanvasLayer
 @onready var close_tier: Button = $TierUI/CloseButton
 @onready var advisor_panel: Panel = $AdvisorUI
 @onready var close_advisor: Button = $AdvisorUI/CloseButton
-
+@onready var hire_advisor: Button = $LawUI/HireAdvisor
 
 @onready var asp: AudioStreamPlayer = $"../AudioStreamPlayer"
 @onready var pickaxe_sfx = preload("res://sfx/floraphonic-metal-hit-73-193332.mp3")
@@ -96,6 +96,18 @@ extends CanvasLayer
 	"media_control": $TreeUI/BFocusTreeBtn2
 }
 
+@onready var advisor_buttons = {
+	"ad1": $AdvisorUI/GridContainer/Advisor1/HireButton,
+	"ad2": $AdvisorUI/GridContainer/Advisor2/HireButton,
+	"ad3": $AdvisorUI/GridContainer/Advisor3/HireButton,
+}
+
+@onready var law_advisor_slot: Array[Button] = [
+	$LawUI/HBoxContainer2/Panel/Button,
+	$LawUI/HBoxContainer2/Panel2/Button,
+	$LawUI/HBoxContainer2/Panel3/Button
+]
+
 var tick_cd: float = 0.0
 var incidents_cd: float = 0.0
 var stabilize_cd: float = 0.0
@@ -150,6 +162,19 @@ func _ready() -> void:
 		)
 	close_tier.pressed.connect(func() -> void: 
 		tier_panel.visible = false
+		)
+		
+	hire_advisor.pressed.connect(func() -> void: 
+		advisor_panel.visible = true
+		)
+	close_advisor.pressed.connect(func() -> void: 
+		advisor_panel.visible = false
+		)
+		
+	for id in advisor_buttons:
+		var btn = advisor_buttons[id]
+		btn.pressed.connect(func() -> void:
+			Events.hire_advisor(id)
 		)
 		
 	Events.ui_changed.connect(refresh_all_ui)
@@ -328,6 +353,12 @@ func refresh_all_ui() -> void:
 		else:
 			btn.text = "choose"
 			btn.disabled = false
+			
+	for id in advisor_buttons:
+		var btn: Button = advisor_buttons[id]
+		var data: Dictionary = Events.advisors[id]
+		if Events.has_advisor(id):
+			btn.text = "Hired"
 		
 	if Events.stability == 50:
 		stability_label.modulate = Color.GOLD
@@ -336,6 +367,7 @@ func refresh_all_ui() -> void:
 	elif Events.stability <= 49:
 		stability_label.modulate = Color.RED
 		
+	sync_law_advisor_slot()
 	Savemanager.save_g()
 		
 func stabilize() -> void:
@@ -373,3 +405,12 @@ func sync_tax_buttons() -> void:
 		var is_active = (lvls[a] == Events.current_tax)
 		btn.set_pressed_no_signal(is_active)
 		btn.disabled = is_active
+
+func sync_law_advisor_slot() -> void:
+	for a in range(law_advisor_slot.size()):
+		var slot := law_advisor_slot[a]
+		if a < Events.hired_advisors.size():
+			var ad_id: String = Events.hired_advisors[a]
+			slot.text = str(Events.advisors.get(ad_id, {}).get("name", ad_id))
+		else:
+			slot.text = "Empty"

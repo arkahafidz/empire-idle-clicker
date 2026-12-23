@@ -415,17 +415,17 @@ text = "High"
 [node name="AdvisorLabel" type="Label" parent="MainUI/LawUI" unique_id=1718979647]
 layout_mode = 0
 offset_left = 160.0
-offset_top = 370.0
+offset_top = 309.0
 offset_right = 228.0
-offset_bottom = 393.0
+offset_bottom = 332.0
 text = "Advisor"
 
 [node name="HBoxContainer2" type="HBoxContainer" parent="MainUI/LawUI" unique_id=1095108171]
 layout_mode = 0
 offset_left = 40.0
-offset_top = 399.0
+offset_top = 338.0
 offset_right = 348.0
-offset_bottom = 519.0
+offset_bottom = 458.0
 
 [node name="Panel" type="Panel" parent="MainUI/LawUI/HBoxContainer2" unique_id=853011007]
 custom_minimum_size = Vector2(100, 120)
@@ -437,8 +437,7 @@ layout_mode = 0
 offset_top = 82.0
 offset_right = 100.0
 offset_bottom = 119.0
-toggle_mode = true
-text = "Add"
+text = "Empty"
 
 [node name="Panel2" type="Panel" parent="MainUI/LawUI/HBoxContainer2" unique_id=1409243302]
 custom_minimum_size = Vector2(100, 120)
@@ -450,8 +449,7 @@ layout_mode = 0
 offset_top = 82.0
 offset_right = 100.0
 offset_bottom = 119.0
-toggle_mode = true
-text = "Add"
+text = "Empty"
 
 [node name="Panel3" type="Panel" parent="MainUI/LawUI/HBoxContainer2" unique_id=22067532]
 custom_minimum_size = Vector2(100, 120)
@@ -463,8 +461,16 @@ layout_mode = 0
 offset_top = 82.0
 offset_right = 100.0
 offset_bottom = 119.0
-toggle_mode = true
-text = "Add"
+text = "Empty"
+
+[node name="HireAdvisor" type="Button" parent="MainUI/LawUI" unique_id=1962328856]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 0
+offset_left = 144.0
+offset_top = 468.0
+offset_right = 244.0
+offset_bottom = 506.0
+text = "Hire"
 
 [node name="OverviewUI" type="Panel" parent="MainUI" unique_id=127623685]
 visible = false

@@ -78,6 +78,23 @@ const trees = {
 	}
 }
 
+var hired_advisors: Array[String] = []
+
+const advisors = {
+	"ad1": {
+		"name": "Mr. Prabs",
+		"cost": 500
+	},
+	"ad2": {
+		"name": "Mr. qepkui",
+		"cost": 500
+	},
+	"ad3": {
+		"name": "Uaawwaopop",
+		"cost": 500
+	}
+}
+
 func get_cps() -> int:
 	var base: int = 1 + upgrades["ui1"]["qty"] * upgrades["ui1"]["effect"]
 	var mult: float = float(prestige) * pow(prestige_upgrades["p1"]["effect"], prestige_upgrades["p1"]["qty"])
@@ -225,3 +242,16 @@ func tree_stability_penalty() -> void:
 	
 	if has_tree("media_control"):
 		stability += 0.5
+
+func has_advisor(id: String) -> bool:
+	return hired_advisors.has(id)
+	
+func hire_advisor(id: String) -> bool:
+	var data: Dictionary = advisors[id]
+	var cost = int(data.get("cost", 0))
+	if treasury < cost:
+		return false
+	treasury -= cost
+	hired_advisors.append(id)
+	ui_changed.emit()
+	return true
