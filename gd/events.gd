@@ -10,8 +10,8 @@ var prestige: int = 1
 var prestige_cost: float = 50000.0
 var prestige_points: int = 0
 
-const offline_min = 1.0
-const offline_max = 36000.0
+const offline_min = 60.0
+const offline_max = 14400
 var pending_offline_gain = 0
 var pending_offline = 0
 
@@ -88,11 +88,11 @@ var hired_advisors: Array[String] = []
 const advisors = {
 	"ad1": {
 		"name": "Mr. Prabs",
-		"cost": 500
+		"cost": 150
 	},
 	"ad2": {
 		"name": "Mr. qepkui",
-		"cost": 500
+		"cost": 300
 	},
 	"ad3": {
 		"name": "Uaawwaopop",
@@ -145,7 +145,7 @@ func buy_prestige_upgrade(id: String) -> bool:
 	
 func trigger_rebirth() -> bool:
 	var cost = int(prestige_cost)
-	if treasury < cost:
+	if treasury < cost and stability >= 75.0:
 		return false
 	treasury -= cost
 	treasury = 0
@@ -169,10 +169,10 @@ func stability_penalty() -> float:
 		return 1.0
 	elif Events.stability >= 51:
 		print("2x")
-		return 2.0
+		return 1.3
 	elif Events.stability <= 49:
 		print("0.5x")
-		return 0.5
+		return 0.4
 	return 1.0
 	
 func format_number(val: float) -> String:
@@ -237,16 +237,16 @@ func has_tree(id: String) -> bool:
 	
 func tree_stability_penalty() -> void:
 	if has_tree("open_market"):
-		stability -= 0.5
+		stability -= 0.4
 	
 	if has_tree("invest_economy"):
-		stability -= 0.5
+		stability -= 0.6
 		
 	if has_tree("empire_control"):
-		stability += 0.5
+		stability += 0.7
 	
 	if has_tree("media_control"):
-		stability += 0.5
+		stability += 0.4
 
 func has_advisor(id: String) -> bool:
 	return hired_advisors.has(id)
@@ -263,11 +263,11 @@ func hire_advisor(id: String) -> bool:
 	
 func advisor_effect() -> void:
 	if has_advisor("ad1"):
-		stability += 0.2
+		stability += 0.1
 	if has_advisor("ad2"):
-		stability += 0.7
+		stability += 0.3
 	if has_advisor("ad3"):
-		stability += 1.4
+		stability += 0.6
 		
 func apply_offline_progress(last_saved: float) -> void:
 	var rn = Time.get_unix_time_from_system()
@@ -280,7 +280,7 @@ func apply_offline_progress(last_saved: float) -> void:
 	if ips <= 0:
 		return
 	
-	var gain = int(round(elapsed * float(ips) * 0.5))
+	var gain = int(round(elapsed * float(ips) * 0.3))
 	if gain <= 0:
 		return
 	

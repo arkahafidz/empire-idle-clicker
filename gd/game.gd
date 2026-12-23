@@ -248,7 +248,7 @@ func _physics_process(delta: float) -> void:
 			refresh_all_ui()
 	
 	incidents_cd += delta
-	if incidents_cd >= randi_range(8, 10):
+	if incidents_cd >= randi_range(20, 35):
 		incidents_cd = 0.0
 		trigger_incident_ui()
 	
@@ -316,11 +316,11 @@ func option_triggered(choice: int) -> void:
 		1:
 			if choice == 1:
 				print("money")
-				Events.treasury -= 100
+				Events.treasury -= (Events.treasury * 0.4)
 				Events.stability += 5
 			elif choice == 2:
 				print("moneyyy")
-				Events.treasury -= 50
+				Events.treasury -= (Events.treasury * 0.5)
 				Events.stability += 2
 			elif choice == 3:
 				print("moneyyyyyy")
@@ -329,7 +329,7 @@ func option_triggered(choice: int) -> void:
 		2:
 			if choice == 1:
 				print("money")
-				Events.treasury += 50
+				Events.treasury += (Events.treasury * 1.25)
 				Events.stability -= 2
 			elif choice == 2:
 				print("moneyyy")
@@ -338,7 +338,7 @@ func option_triggered(choice: int) -> void:
 		3:
 			if choice == 1:
 				print("money")
-				Events.treasury -= 100
+				Events.treasury -= (Events.treasury * 0.1)
 				Events.stability -= 5
 			
 	Events.current_event_id = 0
@@ -352,11 +352,11 @@ func refresh_all_ui() -> void:
 	income_ps_label.text = "$" + Events.format_number(Events.get_ips()) + "/s"
 	rebirth_label_stats.text = "Prestige Points: " + str(Events.prestige_points)
 	cps_label.text = "Income per click: $" + Events.format_number(Events.get_cps())
-	rebirth_cost_label.text = "Cost: " + str(Events.prestige_cost)
-	stability_label.text = str(Events.stability) + "%"
+	rebirth_cost_label.text = "Cost: " + str(Events.prestige_cost) + " Stability >= 75%"
+	stability_label.text = "%.1f%%" % Events.stability
 	o_treasury_label.text = "Empire's Treasury: $" + Events.format_number(Events.treasury)
 	o_income_label.text = "Empire's Income: $" + Events.format_number(Events.get_ips())
-	o_stability_label.text = "Empire's Stability: " + str(Events.stability) + "%"
+	o_stability_label.text = "Empire's Stability: %.1f%%" % Events.stability
 	tier_progress.value = Events.prestige
 	open_tier.text = "Tier: " + str(Events.prestige)
 	
@@ -408,8 +408,8 @@ func stabilize() -> void:
 func combo_selfwork() -> void:
 	combo_selfwork_cd = 1.0
 	current_combo += +1
-	if current_combo > 10:
-		current_combo = 10
+	if current_combo > 4:
+		current_combo = 4
 	combo_label.text = str(current_combo) + "x"
 	combo_progress.value = combo_selfwork_cd
 	

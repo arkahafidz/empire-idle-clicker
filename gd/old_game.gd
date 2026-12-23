@@ -105,7 +105,7 @@ func open_rebirthui() -> void:
 	work_ui.visible = false
 	upg_ui.visible = false
 	rebirth_ui.visible = true
-	rebirth_cost_label.text = "$" + str(Events.rebirth_cost)
+	rebirth_cost_label.text = "$" + str(Events.rebirth_cost) + " Stability >= 75%"
 	
 func buy_upgrade1() -> void:
 	if Events.treasury >= Events.upgrade_cost1:
@@ -188,7 +188,7 @@ func rebirth_triggered() -> void:
 	if Events.treasury >= Events.rebirth_cost:
 		Events.treasury -= Events.rebirth_cost
 		Events.rebirth_cost *= 1.2
-		rebirth_cost_label.text = "$" + str(Events.rebirth_cost)
+		rebirth_cost_label.text = "$" + str(Events.rebirth_cost) + " Stability >= 75%"
 		Events.rebirth += 1
 		Events.prestige_points += 1
 		print(Events.rebirth)
