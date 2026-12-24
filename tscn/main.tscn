@@ -91,11 +91,26 @@ corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 
+[sub_resource type="LabelSettings" id="LabelSettings_8wxc5"]
+font = ExtResource("2_a7rub")
+font_color = Color(0, 0, 0, 1)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_04yqd"]
 bg_color = Color(0, 0, 0, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k0c2n"]
 bg_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mn4ff"]
+bg_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="LabelSettings" id="LabelSettings_d2uin"]
+font = ExtResource("2_a7rub")
+font_size = 50
 
 [node name="Node2D" type="Node2D" unique_id=358139003]
 
@@ -616,9 +631,9 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_8wxc5")
 
 [node name="TitleLabel" type="Label" parent="MainUI/LawUI" unique_id=1601724033]
 layout_mode = 0
-offset_left = 124.0
+offset_left = 142.0
 offset_top = 20.0
-offset_right = 266.0
+offset_right = 236.0
 offset_bottom = 43.0
 text = "empire idle clicker"
 label_settings = SubResource("LabelSettings_agxn6")
@@ -721,6 +736,13 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_y5plf")
 theme_override_styles/hover = SubResource("StyleBoxFlat_fcp2i")
 text = "Empty"
 
+[node name="InfoLabel" type="Label" parent="MainUI/LawUI/HBoxContainer2/Panel" unique_id=153203522]
+layout_mode = 0
+offset_top = 5.0
+offset_right = 100.0
+offset_bottom = 81.0
+label_settings = SubResource("LabelSettings_agxn6")
+
 [node name="Panel2" type="Panel" parent="MainUI/LawUI/HBoxContainer2" unique_id=1409243302]
 custom_minimum_size = Vector2(100, 120)
 layout_mode = 2
@@ -741,6 +763,13 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_y5plf")
 theme_override_styles/hover = SubResource("StyleBoxFlat_fcp2i")
 text = "Empty"
 
+[node name="InfoLabel" type="Label" parent="MainUI/LawUI/HBoxContainer2/Panel2" unique_id=1844679806]
+layout_mode = 0
+offset_top = 5.0
+offset_right = 100.0
+offset_bottom = 81.0
+label_settings = SubResource("LabelSettings_agxn6")
+
 [node name="Panel3" type="Panel" parent="MainUI/LawUI/HBoxContainer2" unique_id=22067532]
 custom_minimum_size = Vector2(100, 120)
 layout_mode = 2
@@ -760,6 +789,13 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_863k2")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_y5plf")
 theme_override_styles/hover = SubResource("StyleBoxFlat_fcp2i")
 text = "Empty"
+
+[node name="InfoLabel" type="Label" parent="MainUI/LawUI/HBoxContainer2/Panel3" unique_id=1175470120]
+layout_mode = 0
+offset_top = 5.0
+offset_right = 100.0
+offset_bottom = 81.0
+label_settings = SubResource("LabelSettings_agxn6")
 
 [node name="HireAdvisor" type="Button" parent="MainUI/LawUI" unique_id=1962328856]
 custom_minimum_size = Vector2(100, 0)
@@ -834,9 +870,9 @@ text = "Empire's Focus"
 
 [node name="TitleLabel" type="Label" parent="MainUI/OverviewUI" unique_id=1912528554]
 layout_mode = 0
-offset_left = 140.0
+offset_left = 142.0
 offset_top = 20.0
-offset_right = 234.0
+offset_right = 236.0
 offset_bottom = 41.0
 text = "empire idle clicker"
 label_settings = SubResource("LabelSettings_agxn6")
@@ -1055,7 +1091,7 @@ offset_top = 15.0
 offset_right = 607.0
 offset_bottom = 38.0
 text = "0"
-label_settings = SubResource("LabelSettings_agxn6")
+label_settings = SubResource("LabelSettings_8wxc5")
 horizontal_alignment = 1
 
 [node name="TreeUI" type="Panel" parent="MainUI" unique_id=920759205]
@@ -1548,6 +1584,40 @@ offset_right = 277.0
 offset_bottom = 141.0
 text = "You got $100"
 label_settings = SubResource("LabelSettings_agxn6")
+horizontal_alignment = 1
+
+[node name="WinLoseUI" type="Panel" parent="MainUI" unique_id=596398003]
+visible = false
+modulate = Color(1, 1, 1, 0.5686275)
+z_index = 3
+offset_right = 1152.0
+offset_bottom = 648.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_mn4ff")
+
+[node name="RestartButton" type="Button" parent="MainUI/WinLoseUI" unique_id=456964855]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 0
+offset_left = 531.0
+offset_top = 259.0
+offset_right = 630.0
+offset_bottom = 290.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_a7rub")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_863k2")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_y5plf")
+theme_override_styles/hover = SubResource("StyleBoxFlat_fcp2i")
+text = "Restart"
+
+[node name="WinLoseLabel" type="Label" parent="MainUI/WinLoseUI" unique_id=1868150659]
+layout_mode = 0
+offset_top = 196.0
+offset_right = 1152.0
+offset_bottom = 259.0
+text = "You lose"
+label_settings = SubResource("LabelSettings_d2uin")
 horizontal_alignment = 1
 
 [node name="IncidentsUI" type="Panel" parent="MainUI" unique_id=386885009]

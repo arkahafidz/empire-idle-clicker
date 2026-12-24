@@ -1,0 +1,294 @@
+extends Node
+
+signal ui_changed
+
+enum tax_level { low, medium, high}
+
+var treasury: int = 0
+var stability: float = 50.0
+var prestige: int = 1
+var prestige_cost: float = 50000.0
+var prestige_points: int = 0
+
+const offline_min = 60.0
+const offline_max = 14400
+var pending_offline_gain = 0
+var pending_offline = 0
+
+var game_running: bool = true
+var current_event_id: int = 0
+
+var upgrades: Dictionary = {
+	"ui1": {"type": "cps", "effect": 1, "cost": 15.0, "qty": 0, "costx": 1.6},
+	"ui2": {"type": "ips", "effect": 1, "cost": 50.0, "qty": 0, "costx": 1.6}
+}
+
+var prestige_upgrades: Dictionary = {
+	"p1": {"type": "cps_mult", "effect": 1.2, "cost": 1.0, "qty": 0, "costx": 2.0},
+	"p2": {"type": "ips_mult", "effect": 1.2, "cost": 1.0, "qty": 0, "costx": 2.0}
+}
+
+var incident_data: Dictionary = {
+	1: {
+		"text": "famine haunts the empire", 
+		"options": ["help", "help but half", "no"]
+	},
+	2: {
+		"text": "our neighbour offers a money for our people", 
+		"options": ["yes", "no", ""]
+	},
+	3: {
+		"text": "tsunami", 
+		"options": ["god save us", "", ""]
+	}
+}
+
+var current_tax: tax_level = tax_level.medium
+
+const tax_conf = {
+	tax_level.low: {
+		"ips_mult": 0.4
+	},
+	tax_level.medium: {
+		"ips_mult": 0.8
+	},
+	tax_level.high: {
+		"ips_mult": 1.2
+	}
+}
+
+var unlocked_tree: Array[String] = []
+
+const trees = {
+	"open_market": {
+		"path": "A",
+		"requires": [],
+		"excludes": []
+	},	
+	"invest_economy": {
+		"path": "A",
+		"requires": ["open_market"],
+		"excludes": []
+	},
+	
+	"empire_control": {
+		"path": "B",
+		"requires": [],
+		"excludes": ["open_market"]
+	},
+	"media_control": {
+		"path": "B",
+		"requires": ["empire_control"],
+		"excludes": []
+	}
+}
+
+var hired_advisors: Array[String] = []
+
+const advisors = {
+	"ad1": {
+		"name": "Mr. Prabs",
+		"cost": 150
+	},
+	"ad2": {
+		"name": "Mr. qepkui",
+		"cost": 300
+	},
+	"ad3": {
+		"name": "Uaawwaopop",
+		"cost": 500
+	}
+}
+
+func get_cps() -> int:
+	var base: int = 1 + upgrades["ui1"]["qty"] * upgrades["ui1"]["effect"]
+	var mult: float = float(prestige) * pow(prestige_upgrades["p1"]["effect"], prestige_upgrades["p1"]["qty"])
+	var tree_mult: float = 1.0
+	if has_tree("invest_economy"):
+		tree_mult *= 1.5
+	return int(round(base * mult * tree_mult))
+	
+func get_ips() -> int:
+	if upgrades["ui2"]["qty"] <= 0:
+		return 0
+	var base: int = upgrades["ui2"]["qty"] * upgrades["ui2"]["effect"]
+	var mult: float = float(prestige) * pow(prestige_upgrades["p2"]["effect"], prestige_upgrades["p2"]["qty"]) * stability_penalty() * get_tax_mult()
+	var tree_mult: float = 1.0
+	if has_tree("open_market"):
+		print("yess")
+		tree_mult *= 1.1
+	if has_tree("invest_economy"):
+		tree_mult *= 1.2
+	return int(round(base * mult * tree_mult))
+	
+func buy_upgrade(id: String) -> bool:
+	var u: Dictionary = upgrades[id]
+	var cost = int(u["cost"])
+	if treasury < cost:
+		return false
+	treasury -= cost
+	u["qty"] += 1
+	u["cost"] = u["cost"] * u["costx"]
+	ui_changed.emit()
+	return true
+	
+func buy_prestige_upgrade(id: String) -> bool:
+	var u: Dictionary = prestige_upgrades[id]
+	var cost = int(u["cost"])
+	if prestige_points < cost:
+		return false
+	prestige_points -= cost
+	u["qty"] += 1
+	u["cost"] = u["cost"] * u["costx"]
+	ui_changed.emit()
+	return true
+	
+func trigger_rebirth() -> bool:
+	var cost = int(prestige_cost)
+	if treasury < cost and stability >= 75.0:
+		return false
+	treasury -= cost
+	treasury = 0
+	prestige += 1
+	prestige_points += 1
+	prestige_cost *= 2.5
+	prestige_cost = int(prestige_cost)
+	ui_changed.emit()
+	return true
+
+func pick_indidents(number: int) -> Dictionary:
+	if not incident_data.has(number):
+		current_event_id = 0
+		return {"text": "not found", "options": []}
+	current_event_id = number
+	return incident_data[number]
+	
+func stability_penalty() -> float:
+	if Events.stability == 50:
+		print("none")
+		return 1.0
+	elif Events.stability >= 51:
+		print("2x")
+		return 1.3
+	elif Events.stability <= 49:
+		print("0.5x")
+		return 0.4
+	return 1.0
+	
+func format_number(val: float) -> String:
+	var sign = "-" if val < 0.0 else ""
+	var n = absf(val)
+	
+	if n < 1000.0:
+		return sign + str(int(n))
+		
+	var belakangnya = ["", "K", "M", "B", "T", "Qa", "Qi"]
+	var idx = 0
+	while n >= 1000.0 and idx < belakangnya.size() - 1:
+		n /= 1000.0
+		idx += 1
+
+	if n < 100.0:
+		var rounded = snappedf(n, 0.1)
+		if is_equal_approx(rounded, floor(rounded)):
+			return sign + str(int(rounded)) + belakangnya[idx]
+		return sign + str(rounded) + belakangnya[idx]
+	return sign + str(int(round(n))) + belakangnya[idx]
+
+func set_tax_level(lvl: tax_level) -> void:
+	if current_tax == lvl:
+		return
+	current_tax = lvl
+	ui_changed.emit()
+	
+func get_tax_mult() -> float:
+	return float(tax_conf[current_tax]["ips_mult"])
+	
+func tax_penalty() -> void:
+	if Events.current_tax == Events.tax_level.low:
+		Events.stability -= 0.2
+	elif Events.current_tax == Events.tax_level.medium:
+		Events.stability -= 0.6
+	elif Events.current_tax == Events.tax_level.high:
+		Events.stability -= 1.2
+	
+func can_choose_tree(id: String) -> bool:
+	var data: Dictionary = trees[id]
+	
+	for x in data["excludes"]:
+		if unlocked_tree.has(x):
+			return false
+	
+	for y in data["requires"]:
+		if not unlocked_tree.has(y):
+			return false
+			
+	return true
+
+func choose_tree(id: String) -> bool:
+	if not can_choose_tree(id):
+		return false
+	unlocked_tree.append(id)
+	ui_changed.emit()
+	return true
+	
+func has_tree(id: String) -> bool:
+	return unlocked_tree.has((id))
+	
+func tree_stability_penalty() -> void:
+	if has_tree("open_market"):
+		stability -= 0.4
+	
+	if has_tree("invest_economy"):
+		stability -= 0.6
+		
+	if has_tree("empire_control"):
+		stability += 0.7
+	
+	if has_tree("media_control"):
+		stability += 0.4
+
+func has_advisor(id: String) -> bool:
+	return hired_advisors.has(id)
+	
+func hire_advisor(id: String) -> bool:
+	var data: Dictionary = advisors[id]
+	var cost = int(data.get("cost", 0))
+	if treasury < cost:
+		return false
+	treasury -= cost
+	hired_advisors.append(id)
+	ui_changed.emit()
+	return true
+	
+func advisor_effect() -> void:
+	if has_advisor("ad1"):
+		stability += 0.1
+	if has_advisor("ad2"):
+		stability += 0.3
+	if has_advisor("ad3"):
+		stability += 0.6
+		
+func apply_offline_progress(last_saved: float) -> void:
+	var rn = Time.get_unix_time_from_system()
+	var elapsed = rn - last_saved
+	if elapsed < offline_min:
+		return
+	elapsed = minf(elapsed, offline_max)
+	
+	var ips = get_ips()
+	if ips <= 0:
+		return
+	
+	var gain = int(round(elapsed * float(ips) * 0.3))
+	if gain <= 0:
+		return
+	
+	treasury += gain
+	pending_offline_gain = gain
+	pending_offline = int(elapsed)
+	ui_changed.emit()
+	
+func reset_the_whole_game() -> void:
+	Savemanager.delete_data()
+	var fresh_events_file = load(get_script().res)

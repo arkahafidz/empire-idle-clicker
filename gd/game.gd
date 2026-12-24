@@ -36,6 +36,9 @@ extends CanvasLayer
 @onready var milestone_paneL: Panel = $MilestoneUI
 @onready var open_milestone: Button = $MilestoneButton
 @onready var close_milestone: Button = $MilestoneUI/CloseButton
+@onready var winlose_panel: Panel = $WinLoseUI
+@onready var restart_button: Button = $WinLoseUI/RestartButton
+@onready var winlose_label: Label = $WinLoseUI/WinLoseLabel
 
 @onready var milestone_label1: Label = $MilestoneUI/VBoxContainer/MilestoneLabel1
 @onready var milestone_label2: Label = $MilestoneUI/VBoxContainer/MilestoneLabel2
@@ -119,12 +122,19 @@ extends CanvasLayer
 	$LawUI/HBoxContainer2/Panel3/Button
 ]
 
+@onready var advisor_info: Array[Label] = [
+	$LawUI/HBoxContainer2/Panel/InfoLabel,
+	$LawUI/HBoxContainer2/Panel2/InfoLabel,
+	$LawUI/HBoxContainer2/Panel3/InfoLabel
+]
+
 var tick_cd: float = 0.0
 var incidents_cd: float = 0.0
 var stabilize_cd: float = 0.0
 var combo_selfwork_cd: float = 0.0
 var current_combo: int = 0
 var selfwork_space_cd: float = 0.0
+var game_lose: bool = false
 
 func _ready() -> void:
 	for key in nav_buttons:
@@ -193,6 +203,8 @@ func _ready() -> void:
 		offline_panel.visible = false
 		)
 		
+	restart_button.pressed.connect(restart)
+		
 	for id in advisor_buttons:
 		var btn = advisor_buttons[id]
 		btn.pressed.connect(func() -> void:
@@ -242,6 +254,7 @@ func _physics_process(delta: float) -> void:
 		Events.tree_stability_penalty()
 		Events.advisor_effect()
 		Events.tax_penalty()
+		check_winlose()
 		if ips > 0:
 			Events.treasury += ips
 			spawn_floating_income(ips)
@@ -348,54 +361,55 @@ func option_triggered(choice: int) -> void:
 	refresh_all_ui()
 		
 func refresh_all_ui() -> void:
-	treasury_label.text = "$" + Events.format_number(Events.treasury)
-	income_ps_label.text = "$" + Events.format_number(Events.get_ips()) + "/s"
-	rebirth_label_stats.text = "Prestige Points: " + str(Events.prestige_points)
-	cps_label.text = "Income per click: $" + Events.format_number(Events.get_cps())
-	rebirth_cost_label.text = "Cost: " + str(Events.prestige_cost) + " Stability >= 75%"
-	stability_label.text = "%.1f%%" % Events.stability
-	o_treasury_label.text = "Empire's Treasury: $" + Events.format_number(Events.treasury)
-	o_income_label.text = "Empire's Income: $" + Events.format_number(Events.get_ips())
-	o_stability_label.text = "Empire's Stability: %.1f%%" % Events.stability
-	tier_progress.value = Events.prestige
-	open_tier.text = "Tier: " + str(Events.prestige)
-	
-	for id in upgrade_ui:
-		var u: Dictionary = Events.upgrades[id]
-		var ui: Dictionary = upgrade_ui[id]
-		ui["qty"].text = "x" + str(u["qty"])
-		ui["cost"].text = "Cost: $" + str(int(u["cost"]))
+	if Events.game_running == true:
+		treasury_label.text = "$" + Events.format_number(Events.treasury)
+		income_ps_label.text = "$" + Events.format_number(Events.get_ips()) + "/s"
+		rebirth_label_stats.text = "Prestige Points: " + str(Events.prestige_points)
+		cps_label.text = "Income per click: $" + Events.format_number(Events.get_cps())
+		rebirth_cost_label.text = "Cost: " + str(Events.prestige_cost) + " Stability >= 75%"
+		stability_label.text = "%.1f%%" % Events.stability
+		o_treasury_label.text = "Empire's Treasury: $" + Events.format_number(Events.treasury)
+		o_income_label.text = "Empire's Income: $" + Events.format_number(Events.get_ips())
+		o_stability_label.text = "Empire's Stability: %.1f%%" % Events.stability
+		tier_progress.value = Events.prestige
+		open_tier.text = "Tier: " + str(Events.prestige)
 		
-	for id in p_upgrade_ui:
-		var u: Dictionary = Events.prestige_upgrades[id]
-		var ui: Dictionary = p_upgrade_ui[id]
-		ui["qty"].text = "x" + str(u["qty"])
-		ui["cost"].text = "Cost: " + str(int(u["cost"])) + " PP"
-	
-	for id in tree_buttons:
-		var btn: Button = tree_buttons[id]
-		if Events.unlocked_tree.has(id):
-			btn.text = "noo"
-			btn.disabled = true
-		else:
-			btn.text = "choose"
-			btn.disabled = false
+		for id in upgrade_ui:
+			var u: Dictionary = Events.upgrades[id]
+			var ui: Dictionary = upgrade_ui[id]
+			ui["qty"].text = "x" + str(u["qty"])
+			ui["cost"].text = "Cost: $" + str(int(u["cost"]))
 			
-	for id in advisor_buttons:
-		var btn: Button = advisor_buttons[id]
-		var data: Dictionary = Events.advisors[id]
-		if Events.has_advisor(id):
-			btn.text = "Hired"
+		for id in p_upgrade_ui:
+			var u: Dictionary = Events.prestige_upgrades[id]
+			var ui: Dictionary = p_upgrade_ui[id]
+			ui["qty"].text = "x" + str(u["qty"])
+			ui["cost"].text = "Cost: " + str(int(u["cost"])) + " PP"
 		
-	if Events.stability == 50:
-		stability_label.modulate = Color.GOLD
-	elif Events.stability >= 51:
-		stability_label.modulate = Color.GREEN
-	elif Events.stability <= 49:
-		stability_label.modulate = Color.RED
-		
-	sync_law_advisor_slot()
-	Savemanager.save_g()
+		for id in tree_buttons:
+			var btn: Button = tree_buttons[id]
+			if Events.unlocked_tree.has(id):
+				btn.text = "noo"
+				btn.disabled = true
+			else:
+				btn.text = "choose"
+				btn.disabled = false
+				
+		for id in advisor_buttons:
+			var btn: Button = advisor_buttons[id]
+			var data: Dictionary = Events.advisors[id]
+			if Events.has_advisor(id):
+				btn.text = "Hired"
+			
+		if Events.stability == 50:
+			stability_label.label_settings.font_color = Color.GOLD
+		elif Events.stability >= 51:
+			stability_label.label_settings.font_color = Color.GREEN
+		elif Events.stability <= 49:
+			stability_label.label_settings.font_color = Color.RED
+			
+		sync_law_advisor_slot()
+		Savemanager.save_g()
 		
 func stabilize() -> void:
 	if Events.stability < 50 and Events.treasury >= 100 and stabilize_cd <= 0.0:
@@ -435,12 +449,18 @@ func sync_tax_buttons() -> void:
 
 func sync_law_advisor_slot() -> void:
 	for a in range(law_advisor_slot.size()):
-		var slot := law_advisor_slot[a]
+		var slot = law_advisor_slot[a]
+		var info = advisor_info[a]
 		if a < Events.hired_advisors.size():
 			var ad_id: String = Events.hired_advisors[a]
+			var data: Dictionary = Events.advisors.get(ad_id, {})
+			var stab_ps = str(data.get("stab_ps", ad_id))
 			slot.text = str(Events.advisors.get(ad_id, {}).get("name", ad_id))
+			info.text = "stabiliy: +" + str(stab_ps) + "/s"
+			
 		else:
 			slot.text = "Empty"
+			info.text = ""
 			
 func check_milestones() -> void:
 	if Events.treasury >= 1000.0:
@@ -458,9 +478,23 @@ func check_milestones() -> void:
 func offline_popup() -> void:
 	if Events.pending_offline_gain <= 0:
 		return
-	var time = int(Events.pending_offline)
+	var time = int(Events.pending_offline / 60.0)
 	offline_panel.visible = true
-	time_offline_label.text = "not playing game for " + str(time) + " secs"
+	time_offline_label.text = "not playing game for " + str(time) + " mins"
 	acumulated_label.text = "you got $" + str(Events.pending_offline_gain)
 	Events.pending_offline = 0
 	Events.pending_offline_gain = 0
+
+func check_winlose() -> void:
+	if Events.stability <= 0.0:
+		Events.stability = 0.0
+		Events.game_running = false
+		game_lose = true
+		winlose_label.text = "You lose"
+		winlose_panel.visible = true
+		refresh_all_ui()
+
+func restart() -> void:
+	if game_lose == true:
+		Events.reset_the_whole_game()
+		get_tree().reload_current_scene()

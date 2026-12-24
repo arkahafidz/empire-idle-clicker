@@ -50,3 +50,6 @@ func load_g() -> void:
 	
 	Events.apply_offline_progress(last_saved)
 	Events.ui_changed.emit()
+	
+func delete_data() -> void:
+	DirAccess.remove_absolute("user://data.cfg")

@@ -88,15 +88,18 @@ var hired_advisors: Array[String] = []
 const advisors = {
 	"ad1": {
 		"name": "Mr. Prabs",
-		"cost": 150
+		"cost": 150,
+		"stab_ps": 0.1
 	},
 	"ad2": {
 		"name": "Mr. qepkui",
-		"cost": 300
+		"cost": 300,
+		"stab_ps": 0.3
 	},
 	"ad3": {
 		"name": "Uaawwaopop",
-		"cost": 500
+		"cost": 500,
+		"stab_ps": 0.6
 	}
 }
 
@@ -288,3 +291,7 @@ func apply_offline_progress(last_saved: float) -> void:
 	pending_offline_gain = gain
 	pending_offline = int(elapsed)
 	ui_changed.emit()
+	
+func reset_the_whole_game() -> void:
+	Savemanager.delete_data()
+	Events.set_script(preload("res://gd/fresh_events.gd"))
