@@ -70,6 +70,11 @@ const trees = {
 		"requires": ["open_market"],
 		"excludes": []
 	},
+	"give_absolute_freedom": {
+		"path": "A",
+		"requires": ["invest_economy"],
+		"excludes": []
+	},
 	
 	"empire_control": {
 		"path": "B",
@@ -79,6 +84,11 @@ const trees = {
 	"media_control": {
 		"path": "B",
 		"requires": ["empire_control"],
+		"excludes": []
+	},
+	"proclaim_military": {
+		"path": "B",
+		"requires": ["media_control"],
 		"excludes": []
 	}
 }
@@ -122,6 +132,8 @@ func get_ips() -> int:
 		tree_mult *= 1.1
 	if has_tree("invest_economy"):
 		tree_mult *= 1.2
+	if has_tree("give_absolute_freedom"):
+		tree_mult *= 1.4
 	return int(round(base * mult * tree_mult))
 	
 func buy_upgrade(id: String) -> bool:
@@ -241,15 +253,17 @@ func has_tree(id: String) -> bool:
 func tree_stability_penalty() -> void:
 	if has_tree("open_market"):
 		stability -= 0.4
-	
 	if has_tree("invest_economy"):
 		stability -= 0.6
+	if has_tree("give_absolute_freedom"):
+		stability -= 1.0
 		
 	if has_tree("empire_control"):
 		stability += 0.7
-	
 	if has_tree("media_control"):
 		stability += 0.4
+	if has_tree("proclaim_military"):
+		stability += 0.8
 
 func has_advisor(id: String) -> bool:
 	return hired_advisors.has(id)

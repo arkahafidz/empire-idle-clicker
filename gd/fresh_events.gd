@@ -4,7 +4,7 @@ signal ui_changed
 
 enum tax_level { low, medium, high}
 
-var treasury: int = 0
+var treasury: float = 0
 var stability: float = 50.0
 var prestige: int = 1
 var prestige_cost: float = 50000.0
@@ -70,6 +70,11 @@ const trees = {
 		"requires": ["open_market"],
 		"excludes": []
 	},
+	"give_absolute_freedom": {
+		"path": "A",
+		"requires": ["invest_economy"],
+		"excludes": []
+	},
 	
 	"empire_control": {
 		"path": "B",
@@ -80,6 +85,11 @@ const trees = {
 		"path": "B",
 		"requires": ["empire_control"],
 		"excludes": []
+	},
+	"proclaim_military": {
+		"path": "B",
+		"requires": ["media_control"],
+		"excludes": []
 	}
 }
 
@@ -88,15 +98,18 @@ var hired_advisors: Array[String] = []
 const advisors = {
 	"ad1": {
 		"name": "Mr. Prabs",
-		"cost": 150
+		"cost": 150,
+		"stab_ps": 0.1
 	},
 	"ad2": {
 		"name": "Mr. qepkui",
-		"cost": 300
+		"cost": 300,
+		"stab_ps": 0.3
 	},
 	"ad3": {
 		"name": "Uaawwaopop",
-		"cost": 500
+		"cost": 500,
+		"stab_ps": 0.6
 	}
 }
 
@@ -119,6 +132,8 @@ func get_ips() -> int:
 		tree_mult *= 1.1
 	if has_tree("invest_economy"):
 		tree_mult *= 1.2
+	if has_tree("give_absolute_freedom"):
+		tree_mult *= 1.4
 	return int(round(base * mult * tree_mult))
 	
 func buy_upgrade(id: String) -> bool:
@@ -145,7 +160,7 @@ func buy_prestige_upgrade(id: String) -> bool:
 	
 func trigger_rebirth() -> bool:
 	var cost = int(prestige_cost)
-	if treasury < cost and stability >= 75.0:
+	if treasury < cost and stability < 75.0:
 		return false
 	treasury -= cost
 	treasury = 0
@@ -164,13 +179,13 @@ func pick_indidents(number: int) -> Dictionary:
 	return incident_data[number]
 	
 func stability_penalty() -> float:
-	if Events.stability == 50:
+	if Events.stability >= 31:
 		print("none")
 		return 1.0
-	elif Events.stability >= 51:
+	elif Events.stability >= 70:
 		print("2x")
 		return 1.3
-	elif Events.stability <= 49:
+	elif Events.stability <= 30:
 		print("0.5x")
 		return 0.4
 	return 1.0
@@ -238,15 +253,17 @@ func has_tree(id: String) -> bool:
 func tree_stability_penalty() -> void:
 	if has_tree("open_market"):
 		stability -= 0.4
-	
 	if has_tree("invest_economy"):
 		stability -= 0.6
+	if has_tree("give_absolute_freedom"):
+		stability -= 1.0
 		
 	if has_tree("empire_control"):
 		stability += 0.7
-	
 	if has_tree("media_control"):
 		stability += 0.4
+	if has_tree("proclaim_military"):
+		stability += 0.8
 
 func has_advisor(id: String) -> bool:
 	return hired_advisors.has(id)
@@ -291,4 +308,4 @@ func apply_offline_progress(last_saved: float) -> void:
 	
 func reset_the_whole_game() -> void:
 	Savemanager.delete_data()
-	var fresh_events_file = load(get_script().res)
+	Events.set_script(preload("res://gd/fresh_events.gd"))

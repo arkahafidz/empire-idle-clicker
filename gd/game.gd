@@ -45,6 +45,7 @@ extends CanvasLayer
 @onready var tree_viewport: Control = $TreeUI/Control
 @onready var tree_canvas: Control = $TreeUI/Control/Control
 @onready var tree_lines: Control = $TreeUI/Control/Control/Lines
+@onready var pause_label: Label = $PauseLabel
 
 @onready var tier_empire1: Node2D = $Empire/Tier1
 @onready var tier_empire2: Node2D = $Empire/Tier2
@@ -118,8 +119,10 @@ extends CanvasLayer
 @onready var tree_buttons = {
 	"open_market": $TreeUI/Control/Control/AFocusTreeBtn1,
 	"invest_economy": $TreeUI/Control/Control/AFocusTreeBtn2,
+	"give_absolute_freedom": $TreeUI/Control/Control/AFocusTreeBtn3,
 	"empire_control": $TreeUI/Control/Control/BFocusTreeBtn1,
-	"media_control": $TreeUI/Control/Control/BFocusTreeBtn2
+	"media_control": $TreeUI/Control/Control/BFocusTreeBtn2,
+	"proclaim_military": $TreeUI/Control/Control/BFocusTreeBtn3,
 }
 
 @onready var advisor_buttons = {
@@ -338,11 +341,13 @@ func spawn_floating_income(type: int) -> void:
 	dup.queue_free()
 	
 func trigger_incident_ui() -> void:
-	if Events.game_running == false:
+	if Events.game_running == true:
 		pause_button.text = "⏸"
-	elif Events.game_running == true:
+		pause_label.text = ""
+	elif Events.game_running == false:
 		pause_button.text = "▶"
-	
+		pause_label.text = "paused"
+
 	var data = Events.pick_indidents(randi_range(1, 3))
 	incidents_label.text = str(data.get("text", ""))
 	var opts: Array = data.get("options", [])
@@ -400,7 +405,7 @@ func refresh_all_ui() -> void:
 		treasury_label.text = "$" + Events.format_number(Events.treasury)
 		income_ps_label.text = "$" + Events.format_number(Events.get_ips()) + "/s"
 		rebirth_label_stats.text = "Prestige Points: " + str(Events.prestige_points)
-		cps_label.text = "Income per click: $" + Events.format_number(Events.get_cps())
+		cps_label.text = "Income per click: $" + Events.format_number(Events.get_cps() * current_combo)
 		rebirth_cost_label.text = "Cost: $" + str(Events.prestige_cost) + " & Stability >= 75%"
 		stability_label.text = "%.1f%%" % Events.stability
 		o_treasury_label.text = "Empire's Treasury: $" + Events.format_number(Events.treasury)
@@ -430,7 +435,7 @@ func refresh_all_ui() -> void:
 		for id in tree_buttons:
 			var btn: Button = tree_buttons[id]
 			if Events.unlocked_tree.has(id):
-				btn.text = "noo"
+				btn.text = "chosen"
 				btn.disabled = true
 			else:
 				btn.text = "choose"
@@ -586,9 +591,11 @@ func play_pause() -> void:
 	if incidents_cd > 0.0:
 		if Events.game_running == true:
 			pause_button.text = "▶"
+			pause_label.text = "paused"
 			Events.game_running = false
 		elif Events.game_running == false:
 			pause_button.text = "⏸"
+			pause_label.text = ""
 			Events.game_running = true
 			
 func on_tree_input(event: InputEvent) -> void:
@@ -628,7 +635,8 @@ func build_tree_lines() -> void:
 			var parent_btn: Button = tree_buttons[req_id]
 			
 			var line = Line2D.new()
-			line.width = 4.0
+			line.width = 2.0
+			line.default_color = Color.BLACK
 			
 			var start = parent_btn.position + Vector2(parent_btn.size.x * 0.5, parent_btn.size.y)
 			var end = child_btn.position + Vector2(child_btn.size.x * 0.5, 0.0)

@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://mt3llxrko01e" path="res://gd/game.gd" id="1_ewaw7"]
 [ext_resource type="FontFile" uid="uid://bx46gj26eqvag" path="res://assets/Caveat-VariableFont_wght.ttf" id="2_a7rub"]
 [ext_resource type="StyleBox" uid="uid://bx7swoahiw5b5" path="res://assets/panel_flat_new.tres" id="3_8wxc5"]
+[ext_resource type="StyleBox" uid="uid://dsgn0opiswcop" path="res://assets/button.tres" id="3_a7rub"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jivgt"]
 bg_color = Color(0.712584, 0.82745093, 0.9128816, 1)
@@ -15,14 +16,25 @@ bg_color = Color(0.40789986, 0.6273634, 0.4371645, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ao1ln"]
 bg_color = Color(0.3311895, 0.3091861, 0.30212513, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0, 0, 1)
 corner_radius_top_left = 100
 corner_radius_top_right = 100
 corner_radius_bottom_right = 100
 corner_radius_bottom_left = 100
 
-[sub_resource type="LabelSettings" id="LabelSettings_agxn6"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_18iqq"]
+bg_color = Color(0.36697197, 0.24908525, 0.13780922, 1)
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+
+[sub_resource type="LabelSettings" id="LabelSettings_8kplt"]
 font = ExtResource("2_a7rub")
-font_size = 20
+font_size = 32
 font_color = Color(0, 0, 0, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d2uin"]
@@ -57,12 +69,10 @@ corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fcp2i"]
-bg_color = Color(0.9312739, 0.74201566, 0.507693, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
+[sub_resource type="LabelSettings" id="LabelSettings_ao1ln"]
+font = ExtResource("2_a7rub")
+font_size = 20
+font_color = Color(0, 0, 0, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_qtm2r"]
 font_size = 100
@@ -81,6 +91,11 @@ corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
+
+[sub_resource type="LabelSettings" id="LabelSettings_agxn6"]
+font = ExtResource("2_a7rub")
+font_size = 20
+font_color = Color(0, 0, 0, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8wxc5"]
 bg_color = Color(0.9809318, 0.90913033, 0.82690746, 1)
@@ -145,6 +160,13 @@ font_color = Color(0, 0, 0, 1)
 font = ExtResource("2_a7rub")
 font_size = 20
 font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y0fpc"]
+bg_color = Color(0.9760638, 0.89444196, 0.7983564, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k0c2n"]
 bg_color = Color(1, 1, 1, 1)
@@ -260,52 +282,76 @@ metadata/_edit_lock_ = true
 
 [node name="Panel2" type="Panel" parent="MainUI/Visuals" unique_id=1426917088]
 offset_left = -196.0
-offset_top = 477.0
+offset_top = 483.0
 offset_right = 1203.0
 offset_bottom = 795.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_8kplt")
-metadata/_edit_use_anchors_ = true
-metadata/_edit_lock_ = true
-
-[node name="Panel3" type="Panel" parent="MainUI/Visuals" unique_id=25943610]
-offset_left = 479.0
-offset_top = 498.0
-offset_right = 535.0
-offset_bottom = 555.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_ao1ln")
-metadata/_edit_use_anchors_ = true
-metadata/_edit_lock_ = true
-
-[node name="Panel4" type="Panel" parent="MainUI/Visuals" unique_id=1642003125]
-offset_left = 502.0
-offset_top = 516.0
-offset_right = 558.0
-offset_bottom = 573.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_ao1ln")
-metadata/_edit_use_anchors_ = true
 metadata/_edit_lock_ = true
 
 [node name="Panel5" type="Panel" parent="MainUI/Visuals" unique_id=1093626703]
-offset_left = 466.0
-offset_top = 521.0
-offset_right = 522.0
-offset_bottom = 578.0
+offset_left = 476.0
+offset_top = 534.4107
+offset_right = 509.0
+offset_bottom = 568.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_ao1ln")
-metadata/_edit_use_anchors_ = true
+metadata/_edit_lock_ = true
+
+[node name="Panel15" type="Panel" parent="MainUI/Visuals" unique_id=888077850]
+offset_left = 476.0
+offset_top = 503.0
+offset_right = 528.0
+offset_bottom = 555.9286
+theme_override_styles/panel = SubResource("StyleBoxFlat_ao1ln")
+metadata/_edit_lock_ = true
+
+[node name="Panel16" type="Panel" parent="MainUI/Visuals" unique_id=1293352972]
+offset_left = 490.0
+offset_top = 520.0
+offset_right = 538.0
+offset_bottom = 568.8572
+theme_override_styles/panel = SubResource("StyleBoxFlat_ao1ln")
+metadata/_edit_lock_ = true
+
+[node name="Panel18" type="Panel" parent="MainUI/Visuals" unique_id=1483886250]
+offset_left = 453.0
+offset_top = 520.0
+offset_right = 501.0
+offset_bottom = 568.8572
+theme_override_styles/panel = SubResource("StyleBoxFlat_ao1ln")
+metadata/_edit_lock_ = true
+
+[node name="Panel17" type="Panel" parent="MainUI/Visuals" unique_id=1833369971]
+offset_left = 474.0
+offset_top = 540.0
+offset_right = 506.0
+offset_bottom = 572.5715
+theme_override_styles/panel = SubResource("StyleBoxFlat_ao1ln")
+metadata/_edit_lock_ = true
+
+[node name="Panel19" type="Panel" parent="MainUI/Visuals" unique_id=1903791966]
+offset_left = 440.0
+offset_top = 545.0
+offset_right = 563.0
+offset_bottom = 573.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_18iqq")
 metadata/_edit_lock_ = true
 
 [node name="Empire" type="Node2D" parent="MainUI" unique_id=1036527595]
+metadata/_edit_lock_ = true
 
 [node name="TierLabel" type="Label" parent="MainUI/Empire" unique_id=1720894516]
-offset_left = 84.0
-offset_top = 240.0
-offset_right = 129.0
-offset_bottom = 266.0
+offset_left = 71.0
+offset_top = 223.0
+offset_right = 142.0
+offset_bottom = 264.0
 text = "Tier: 1"
-label_settings = SubResource("LabelSettings_agxn6")
+label_settings = SubResource("LabelSettings_8kplt")
+metadata/_edit_use_anchors_ = true
+metadata/_edit_lock_ = true
 
 [node name="Tier1" type="Node2D" parent="MainUI/Empire" unique_id=1240342254]
 visible = false
+metadata/_edit_lock_ = true
 
 [node name="Panel" type="Panel" parent="MainUI/Empire/Tier1" unique_id=489711409]
 offset_left = 33.0
@@ -358,6 +404,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_hegun")
 
 [node name="Tier2" type="Node2D" parent="MainUI/Empire" unique_id=293055474]
 visible = false
+metadata/_edit_lock_ = true
 
 [node name="Panel" type="Panel" parent="MainUI/Empire/Tier2" unique_id=2127637296]
 offset_left = 33.0
@@ -438,6 +485,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_hegun")
 
 [node name="Tier3" type="Node2D" parent="MainUI/Empire" unique_id=568370219]
 visible = false
+metadata/_edit_lock_ = true
 
 [node name="Panel" type="Panel" parent="MainUI/Empire/Tier3" unique_id=1051437467]
 offset_left = 33.0
@@ -546,6 +594,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_hegun")
 
 [node name="Tier4" type="Node2D" parent="MainUI/Empire" unique_id=1961462248]
 visible = false
+metadata/_edit_lock_ = true
 
 [node name="Panel" type="Panel" parent="MainUI/Empire/Tier4" unique_id=1220544155]
 offset_left = 33.0
@@ -702,6 +751,7 @@ offset_bottom = 5.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_d2uin")
 
 [node name="Tier5" type="Node2D" parent="MainUI/Empire" unique_id=509575709]
+metadata/_edit_lock_ = true
 
 [node name="Panel36" type="Panel" parent="MainUI/Empire/Tier5" unique_id=2028660910]
 offset_left = 321.0
@@ -992,7 +1042,7 @@ theme_override_fonts/font = ExtResource("2_a7rub")
 theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_863k2")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_y5plf")
-theme_override_styles/hover = SubResource("StyleBoxFlat_fcp2i")
+theme_override_styles/hover = ExtResource("3_a7rub")
 text = "Milestone"
 
 [node name="PauseButton" type="Button" parent="MainUI" unique_id=698038151]
@@ -1009,8 +1059,16 @@ theme_override_fonts/font = ExtResource("2_a7rub")
 theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_863k2")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_y5plf")
-theme_override_styles/hover = SubResource("StyleBoxFlat_fcp2i")
+theme_override_styles/hover = ExtResource("3_a7rub")
 text = "⏸"
+
+[node name="PauseLabel" type="Label" parent="MainUI" unique_id=797995790]
+z_index = 3
+offset_left = 682.0
+offset_top = 24.0
+offset_right = 728.0
+offset_bottom = 50.0
+label_settings = SubResource("LabelSettings_ao1ln")
 
 [node name="Pickaxe" type="Label" parent="MainUI" unique_id=1264743505]
 z_index = 3
@@ -1024,10 +1082,10 @@ label_settings = SubResource("LabelSettings_qtm2r")
 
 [node name="ComboProgress" type="ProgressBar" parent="MainUI" unique_id=1178592896]
 z_index = 3
-offset_left = 453.0
-offset_top = 590.0
-offset_right = 571.0
-offset_bottom = 601.0
+offset_left = 440.0
+offset_top = 577.0
+offset_right = 558.0
+offset_bottom = 588.0
 tooltip_text = "earn more CPS"
 theme_override_styles/background = SubResource("StyleBoxFlat_a7rub")
 theme_override_styles/fill = SubResource("StyleBoxFlat_g6ans")
@@ -1088,7 +1146,7 @@ theme_override_fonts/font = ExtResource("2_a7rub")
 theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_863k2")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_y5plf")
-theme_override_styles/hover = SubResource("StyleBoxFlat_fcp2i")
+theme_override_styles/hover = ExtResource("3_a7rub")
 text = "Prestige Now"
 
 [node name="RebirthLabel" type="Label" parent="MainUI/RebirthUI" unique_id=526548394]
@@ -1174,7 +1232,7 @@ theme_override_fonts/font = ExtResource("2_a7rub")
 theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_863k2")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_y5plf")
-theme_override_styles/hover = SubResource("StyleBoxFlat_fcp2i")
+theme_override_styles/hover = ExtResource("3_a7rub")
 text = "Upgrade"
 
 [node name="Upgrade2" type="Panel" parent="MainUI/RebirthUI/VBoxContainer" unique_id=191311873]
@@ -1223,7 +1281,7 @@ theme_override_fonts/font = ExtResource("2_a7rub")
 theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_863k2")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_y5plf")
-theme_override_styles/hover = SubResource("StyleBoxFlat_fcp2i")
+theme_override_styles/hover = ExtResource("3_a7rub")
 text = "Upgrade"
 
 [node name="UpgradeUI" type="Panel" parent="MainUI" unique_id=1773368516]
@@ -1296,7 +1354,7 @@ theme_override_fonts/font = ExtResource("2_a7rub")
 theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_863k2")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_y5plf")
-theme_override_styles/hover = SubResource("StyleBoxFlat_fcp2i")
+theme_override_styles/hover = ExtResource("3_a7rub")
 text = "Upgrade"
 
 [node name="Upgrade2" type="Panel" parent="MainUI/UpgradeUI/VBoxContainer" unique_id=452445250]
@@ -1345,11 +1403,10 @@ theme_override_fonts/font = ExtResource("2_a7rub")
 theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_863k2")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_y5plf")
-theme_override_styles/hover = SubResource("StyleBoxFlat_fcp2i")
+theme_override_styles/hover = ExtResource("3_a7rub")
 text = "Upgrade"
 
 [node name="WorkUI" type="Panel" parent="MainUI" unique_id=774302830]
-visible = false
 z_index = 3
 offset_left = 750.0
 offset_right = 1152.0
@@ -1377,7 +1434,7 @@ theme_override_fonts/font = ExtResource("2_a7rub")
 theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_863k2")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_y5plf")
-theme_override_styles/hover = SubResource("StyleBoxFlat_fcp2i")
+theme_override_styles/hover = ExtResource("3_a7rub")
 text = "Work"
 
 [node name="TitleLabel" type="Label" parent="MainUI/WorkUI" unique_id=294488526]
@@ -1456,7 +1513,7 @@ theme_override_fonts/font = ExtResource("2_a7rub")
 theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_863k2")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_y5plf")
-theme_override_styles/hover = SubResource("StyleBoxFlat_fcp2i")
+theme_override_styles/hover = ExtResource("3_a7rub")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_ap273")
 toggle_mode = true
 text = "Low"
@@ -1473,7 +1530,7 @@ theme_override_fonts/font = ExtResource("2_a7rub")
 theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_863k2")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_y5plf")
-theme_override_styles/hover = SubResource("StyleBoxFlat_fcp2i")
+theme_override_styles/hover = ExtResource("3_a7rub")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_ap273")
 toggle_mode = true
 button_pressed = true
@@ -1491,7 +1548,7 @@ theme_override_fonts/font = ExtResource("2_a7rub")
 theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_863k2")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_y5plf")
-theme_override_styles/hover = SubResource("StyleBoxFlat_fcp2i")
+theme_override_styles/hover = ExtResource("3_a7rub")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_ap273")
 toggle_mode = true
 text = "High"
@@ -1534,7 +1591,7 @@ theme_override_fonts/font = ExtResource("2_a7rub")
 theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_863k2")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_y5plf")
-theme_override_styles/hover = SubResource("StyleBoxFlat_fcp2i")
+theme_override_styles/hover = ExtResource("3_a7rub")
 text = "Empty"
 
 [node name="InfoLabel" type="Label" parent="MainUI/LawUI/HBoxContainer2/Panel" unique_id=153203522]
@@ -1565,7 +1622,7 @@ theme_override_fonts/font = ExtResource("2_a7rub")
 theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_863k2")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_y5plf")
-theme_override_styles/hover = SubResource("StyleBoxFlat_fcp2i")
+theme_override_styles/hover = ExtResource("3_a7rub")
 text = "Empty"
 
 [node name="InfoLabel" type="Label" parent="MainUI/LawUI/HBoxContainer2/Panel2" unique_id=1844679806]
@@ -1596,7 +1653,7 @@ theme_override_fonts/font = ExtResource("2_a7rub")
 theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_863k2")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_y5plf")
-theme_override_styles/hover = SubResource("StyleBoxFlat_fcp2i")
+theme_override_styles/hover = ExtResource("3_a7rub")
 text = "Empty"
 
 [node name="InfoLabel" type="Label" parent="MainUI/LawUI/HBoxContainer2/Panel3" unique_id=1175470120]
@@ -1621,10 +1678,11 @@ theme_override_fonts/font = ExtResource("2_a7rub")
 theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_863k2")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_y5plf")
-theme_override_styles/hover = SubResource("StyleBoxFlat_fcp2i")
+theme_override_styles/hover = ExtResource("3_a7rub")
 text = "Hire"
 
 [node name="OverviewUI" type="Panel" parent="MainUI" unique_id=127623685]
+visible = false
 z_index = 3
 offset_left = 750.0
 offset_right = 1152.0
@@ -1662,7 +1720,7 @@ theme_override_fonts/font = ExtResource("2_a7rub")
 theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_863k2")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_y5plf")
-theme_override_styles/hover = SubResource("StyleBoxFlat_fcp2i")
+theme_override_styles/hover = ExtResource("3_a7rub")
 text = "Stabilize at once! 
 (require < 50%)"
 
@@ -1688,7 +1746,7 @@ theme_override_fonts/font = ExtResource("2_a7rub")
 theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_863k2")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_y5plf")
-theme_override_styles/hover = SubResource("StyleBoxFlat_fcp2i")
+theme_override_styles/hover = ExtResource("3_a7rub")
 text = "Empire's Focus"
 
 [node name="TitleLabel" type="Label" parent="MainUI/OverviewUI" unique_id=1912528554]
@@ -1758,7 +1816,7 @@ theme_override_fonts/font = ExtResource("2_a7rub")
 theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_863k2")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_y5plf")
-theme_override_styles/hover = SubResource("StyleBoxFlat_fcp2i")
+theme_override_styles/hover = ExtResource("3_a7rub")
 text = "Overview
 "
 
@@ -1772,7 +1830,7 @@ theme_override_fonts/font = ExtResource("2_a7rub")
 theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_863k2")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_y5plf")
-theme_override_styles/hover = SubResource("StyleBoxFlat_fcp2i")
+theme_override_styles/hover = ExtResource("3_a7rub")
 text = "Law"
 
 [node name="WorkButton" type="Button" parent="MainUI/NavigationUI/HBoxContainer" unique_id=911124371]
@@ -1785,7 +1843,7 @@ theme_override_fonts/font = ExtResource("2_a7rub")
 theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_863k2")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_y5plf")
-theme_override_styles/hover = SubResource("StyleBoxFlat_fcp2i")
+theme_override_styles/hover = ExtResource("3_a7rub")
 text = "Work"
 
 [node name="UpgradeButton" type="Button" parent="MainUI/NavigationUI/HBoxContainer" unique_id=1070127499]
@@ -1798,7 +1856,7 @@ theme_override_fonts/font = ExtResource("2_a7rub")
 theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_863k2")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_y5plf")
-theme_override_styles/hover = SubResource("StyleBoxFlat_fcp2i")
+theme_override_styles/hover = ExtResource("3_a7rub")
 text = "Upgrade"
 
 [node name="RebirthButton" type="Button" parent="MainUI/NavigationUI/HBoxContainer" unique_id=1094503422]
@@ -1837,7 +1895,7 @@ theme_override_fonts/font = ExtResource("2_a7rub")
 theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_863k2")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_y5plf")
-theme_override_styles/hover = SubResource("StyleBoxFlat_fcp2i")
+theme_override_styles/hover = ExtResource("3_a7rub")
 text = "Tier: 1"
 
 [node name="Panel" type="Panel" parent="MainUI/StatsUI" unique_id=2017402255]
@@ -1926,6 +1984,7 @@ label_settings = SubResource("LabelSettings_8wxc5")
 horizontal_alignment = 1
 
 [node name="TreeUI" type="Panel" parent="MainUI" unique_id=920759205]
+visible = false
 z_index = 3
 offset_left = 102.0
 offset_top = 173.0
@@ -1937,32 +1996,30 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_8wxc5")
 clip_contents = true
 layout_mode = 1
 anchor_right = 1.0005764
-anchor_bottom = 1.0028819
+anchor_bottom = 1.0
 mouse_filter = 1
 metadata/_edit_use_anchors_ = true
 
 [node name="Control" type="Control" parent="MainUI/TreeUI/Control" unique_id=123473716]
 layout_mode = 1
 anchor_right = 1.0
-anchor_bottom = 0.99712646
+anchor_bottom = 1.0
 mouse_filter = 1
 metadata/_edit_use_anchors_ = true
 
 [node name="Lines" type="Control" parent="MainUI/TreeUI/Control/Control" unique_id=1456067158]
-anchors_preset = 0
-anchor_left = 0.47379032
-anchor_top = 0.37175792
-anchor_right = 0.5544355
-anchor_bottom = 0.4870317
+layout_mode = 1
+anchor_right = 0.04233871
+anchor_bottom = 0.06628242
 mouse_filter = 2
 metadata/_edit_use_anchors_ = true
 
 [node name="AFocusTree1" type="Label" parent="MainUI/TreeUI/Control/Control" unique_id=301933978]
 layout_mode = 0
-offset_left = 75.0
-offset_top = 50.0
-offset_right = 166.0
-offset_bottom = 105.0
+offset_left = 70.0
+offset_top = 53.0
+offset_right = 161.0
+offset_bottom = 108.0
 mouse_filter = 1
 text = "embrace open market"
 label_settings = SubResource("LabelSettings_agxn6")
@@ -1971,7 +2028,8 @@ autowrap_mode = 3
 
 [node name="AFocusTreeBtn1" type="Button" parent="MainUI/TreeUI/Control/Control" unique_id=847984861]
 custom_minimum_size = Vector2(0, 30)
-layout_mode = 0
+layout_mode = 1
+anchors_preset = -1
 anchor_left = 0.15524194
 anchor_top = 0.3054755
 anchor_right = 0.3125
@@ -1980,20 +2038,22 @@ mouse_filter = 1
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
 theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("2_a7rub")
 theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_863k2")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_y5plf")
-theme_override_styles/hover = SubResource("StyleBoxFlat_fcp2i")
+theme_override_styles/hover = ExtResource("3_a7rub")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_y0fpc")
 text = "choose"
 metadata/_edit_use_anchors_ = true
 
 [node name="AFocusTree2" type="Label" parent="MainUI/TreeUI/Control/Control" unique_id=1232347595]
 layout_mode = 0
-offset_left = 142.0
-offset_top = 187.0
-offset_right = 220.0
-offset_bottom = 242.0
+offset_left = 37.0
+offset_top = 175.0
+offset_right = 115.0
+offset_bottom = 230.0
 mouse_filter = 1
 text = "invest
 on economy"
@@ -2012,11 +2072,47 @@ mouse_filter = 1
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
 theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("2_a7rub")
 theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_863k2")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_y5plf")
-theme_override_styles/hover = SubResource("StyleBoxFlat_fcp2i")
+theme_override_styles/hover = ExtResource("3_a7rub")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_y0fpc")
+text = "choose"
+metadata/_edit_use_anchors_ = true
+
+[node name="AFocusTree3" type="Label" parent="MainUI/TreeUI/Control/Control" unique_id=1085968012]
+layout_mode = 0
+offset_left = 115.0
+offset_top = 355.0
+offset_right = 193.0
+offset_bottom = 468.0
+mouse_filter = 1
+text = "give absolute freedom for market"
+label_settings = SubResource("LabelSettings_agxn6")
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="AFocusTreeBtn3" type="Button" parent="MainUI/TreeUI/Control/Control" unique_id=1061158660]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.022177419
+anchor_top = 1.2334294
+anchor_right = 0.17943548
+anchor_bottom = 1.3198848
+mouse_filter = 1
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_a7rub")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_863k2")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_y5plf")
+theme_override_styles/hover = ExtResource("3_a7rub")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_y0fpc")
 text = "choose"
 metadata/_edit_use_anchors_ = true
 
@@ -2043,20 +2139,22 @@ mouse_filter = 1
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
 theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("2_a7rub")
 theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_863k2")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_y5plf")
-theme_override_styles/hover = SubResource("StyleBoxFlat_fcp2i")
+theme_override_styles/hover = ExtResource("3_a7rub")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_y0fpc")
 text = "choose"
 metadata/_edit_use_anchors_ = true
 
 [node name="BFocusTree2" type="Label" parent="MainUI/TreeUI/Control/Control" unique_id=815234352]
 layout_mode = 0
-offset_left = 271.0
-offset_top = 159.0
-offset_right = 349.0
-offset_bottom = 243.0
+offset_left = 364.0
+offset_top = 149.0
+offset_right = 442.0
+offset_bottom = 233.0
 mouse_filter = 1
 text = "pursue
 media
@@ -2077,11 +2175,51 @@ mouse_filter = 1
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
 theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("2_a7rub")
 theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_863k2")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_y5plf")
-theme_override_styles/hover = SubResource("StyleBoxFlat_fcp2i")
+theme_override_styles/hover = ExtResource("3_a7rub")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_y0fpc")
+text = "choose"
+metadata/_edit_use_anchors_ = true
+
+[node name="BFocusTree3" type="Label" parent="MainUI/TreeUI/Control/Control" unique_id=984176973]
+layout_mode = 0
+offset_left = 338.0
+offset_top = 392.0
+offset_right = 416.0
+offset_bottom = 476.0
+mouse_filter = 1
+text = "proclaim military state"
+label_settings = SubResource("LabelSettings_agxn6")
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="BFocusTreeBtn3" type="Button" parent="MainUI/TreeUI/Control/Control" unique_id=1578473775]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.8346774
+anchor_top = 0.71181554
+anchor_right = 0.9919355
+anchor_bottom = 0.7982709
+offset_left = 6.0
+offset_top = 181.0
+offset_right = 6.0
+offset_bottom = 181.0
+mouse_filter = 1
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_a7rub")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_863k2")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_y5plf")
+theme_override_styles/hover = ExtResource("3_a7rub")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_y0fpc")
 text = "choose"
 metadata/_edit_use_anchors_ = true
 
@@ -2099,7 +2237,7 @@ theme_override_fonts/font = ExtResource("2_a7rub")
 theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_863k2")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_y5plf")
-theme_override_styles/hover = SubResource("StyleBoxFlat_fcp2i")
+theme_override_styles/hover = ExtResource("3_a7rub")
 text = "X"
 
 [node name="TierUI" type="Panel" parent="MainUI" unique_id=961526660]
@@ -2136,7 +2274,7 @@ theme_override_fonts/font = ExtResource("2_a7rub")
 theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_863k2")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_y5plf")
-theme_override_styles/hover = SubResource("StyleBoxFlat_fcp2i")
+theme_override_styles/hover = ExtResource("3_a7rub")
 text = "X"
 
 [node name="TierLabel" type="Label" parent="MainUI/TierUI" unique_id=586221952]
@@ -2268,7 +2406,7 @@ theme_override_fonts/font = ExtResource("2_a7rub")
 theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_863k2")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_y5plf")
-theme_override_styles/hover = SubResource("StyleBoxFlat_fcp2i")
+theme_override_styles/hover = ExtResource("3_a7rub")
 text = "X"
 
 [node name="GridContainer" type="GridContainer" parent="MainUI/AdvisorUI" unique_id=1645907118]
@@ -2296,7 +2434,7 @@ theme_override_fonts/font = ExtResource("2_a7rub")
 theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_863k2")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_y5plf")
-theme_override_styles/hover = SubResource("StyleBoxFlat_fcp2i")
+theme_override_styles/hover = ExtResource("3_a7rub")
 text = "Mr. Prabs"
 
 [node name="InfoLabel" type="Label" parent="MainUI/AdvisorUI/GridContainer/Advisor1" unique_id=2008462695]
@@ -2325,7 +2463,7 @@ theme_override_fonts/font = ExtResource("2_a7rub")
 theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_863k2")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_y5plf")
-theme_override_styles/hover = SubResource("StyleBoxFlat_fcp2i")
+theme_override_styles/hover = ExtResource("3_a7rub")
 text = "Mr. qepkui"
 
 [node name="InfoLabel" type="Label" parent="MainUI/AdvisorUI/GridContainer/Advisor2" unique_id=1370563583]
@@ -2354,7 +2492,7 @@ theme_override_fonts/font = ExtResource("2_a7rub")
 theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_863k2")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_y5plf")
-theme_override_styles/hover = SubResource("StyleBoxFlat_fcp2i")
+theme_override_styles/hover = ExtResource("3_a7rub")
 text = "Uaawwaopop"
 
 [node name="InfoLabel" type="Label" parent="MainUI/AdvisorUI/GridContainer/Advisor3" unique_id=795039559]
@@ -2389,7 +2527,7 @@ theme_override_fonts/font = ExtResource("2_a7rub")
 theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_863k2")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_y5plf")
-theme_override_styles/hover = SubResource("StyleBoxFlat_fcp2i")
+theme_override_styles/hover = ExtResource("3_a7rub")
 text = "X"
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MainUI/MilestoneUI" unique_id=2004943427]
@@ -2437,7 +2575,7 @@ theme_override_fonts/font = ExtResource("2_a7rub")
 theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_863k2")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_y5plf")
-theme_override_styles/hover = SubResource("StyleBoxFlat_fcp2i")
+theme_override_styles/hover = ExtResource("3_a7rub")
 text = "X"
 
 [node name="TimeLabel" type="Label" parent="MainUI/OfflineUI" unique_id=1961754969]
@@ -2482,7 +2620,7 @@ theme_override_fonts/font = ExtResource("2_a7rub")
 theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_863k2")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_y5plf")
-theme_override_styles/hover = SubResource("StyleBoxFlat_fcp2i")
+theme_override_styles/hover = ExtResource("3_a7rub")
 text = "Restart"
 
 [node name="WinLoseLabel" type="Label" parent="MainUI/WinLoseUI" unique_id=1868150659]
@@ -2528,7 +2666,7 @@ theme_override_fonts/font = ExtResource("2_a7rub")
 theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_863k2")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_y5plf")
-theme_override_styles/hover = SubResource("StyleBoxFlat_fcp2i")
+theme_override_styles/hover = ExtResource("3_a7rub")
 text = "Option"
 
 [node name="Option2" type="Button" parent="MainUI/IncidentsUI/VBoxContainer" unique_id=1589190432]
@@ -2541,7 +2679,7 @@ theme_override_fonts/font = ExtResource("2_a7rub")
 theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_863k2")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_y5plf")
-theme_override_styles/hover = SubResource("StyleBoxFlat_fcp2i")
+theme_override_styles/hover = ExtResource("3_a7rub")
 text = "Option"
 
 [node name="Option3" type="Button" parent="MainUI/IncidentsUI/VBoxContainer" unique_id=1918797235]
@@ -2554,7 +2692,7 @@ theme_override_fonts/font = ExtResource("2_a7rub")
 theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_863k2")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_y5plf")
-theme_override_styles/hover = SubResource("StyleBoxFlat_fcp2i")
+theme_override_styles/hover = ExtResource("3_a7rub")
 text = "Option"
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=120755340]
