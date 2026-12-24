@@ -42,6 +42,8 @@ extends CanvasLayer
 @onready var infolabel_stab_one: Label = $OverviewUI/InfoLabel
 @onready var tier_empire_label: Label = $Empire/TierLabel
 @onready var pause_button: Button = $PauseButton
+@onready var tree_viewport: Control = $TreeUI/Control
+@onready var tree_canvas: Control = $TreeUI/Control/Control
 
 @onready var tier_empire1: Node2D = $Empire/Tier1
 @onready var tier_empire2: Node2D = $Empire/Tier2
@@ -113,10 +115,10 @@ extends CanvasLayer
 ]
 
 @onready var tree_buttons = {
-	"open_market": $TreeUI/AFocusTreeBtn1,
-	"invest_economy": $TreeUI/AFocusTreeBtn2,
-	"empire_control": $TreeUI/BFocusTreeBtn1,
-	"media_control": $TreeUI/BFocusTreeBtn2
+	"open_market": $TreeUI/Control/Control/AFocusTreeBtn1,
+	"invest_economy": $TreeUI/Control/Control/AFocusTreeBtn2,
+	"empire_control": $TreeUI/Control/Control/BFocusTreeBtn1,
+	"media_control": $TreeUI/Control/Control/BFocusTreeBtn2
 }
 
 @onready var advisor_buttons = {
@@ -146,6 +148,12 @@ var selfwork_space_cd: float = 0.0
 var game_lose: bool = false
 
 var stabilize_cost: int = int(Events.treasury * 0.75)
+
+const min_zoom: float = 0.5
+const max_zoom: float = 2.0
+var tree_zoom_level: float = 1.0
+var is_panning: bool = false
+var last_mouse_pos: Vector2 = Vector2.ZERO
 
 func _ready() -> void:
 	for key in nav_buttons:
@@ -183,6 +191,7 @@ func _ready() -> void:
 	close_tree.pressed.connect(func() -> void: 
 		tree_panel.visible = false
 		)
+	tree_viewport.gui_input.connect(on_tree_input)
 	for id in tree_buttons:
 		var btn: Button = tree_buttons[id]
 		btn.pressed.connect(func() -> void:
@@ -579,3 +588,25 @@ func play_pause() -> void:
 		elif Events.game_running == false:
 			pause_button.text = "⏸"
 			Events.game_running = true
+			
+func on_tree_input(event: InputEvent) -> void:
+	print(event)
+	if event is InputEventMouseButton:
+		if event.button_index == MOUSE_BUTTON_WHEEL_UP and event.pressed:
+			zoom_at(1.1, event.position)
+		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN and event.pressed:
+			zoom_at(1.0 / 1.1, event.position)
+		elif event.button_index == MOUSE_BUTTON_MIDDLE or event.button_index == MOUSE_BUTTON_RIGHT:
+			is_panning = event.pressed
+			last_mouse_pos = event.position
+	elif event is InputEventMouseMotion and is_panning:
+		tree_canvas.position += event.position - last_mouse_pos
+		last_mouse_pos = event.position
+			
+func zoom_at(fr: float, anchor: Vector2) -> void:
+	var old = tree_zoom_level
+	tree_zoom_level = clampf(tree_zoom_level * fr, min_zoom, max_zoom)
+	var ratio = tree_zoom_level / old
+	tree_canvas.scale = Vector2.ONE * tree_zoom_level
+	tree_canvas.position = anchor - (anchor - tree_canvas.position) * ratio
+	
