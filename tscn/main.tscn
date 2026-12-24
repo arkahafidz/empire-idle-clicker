@@ -146,9 +146,6 @@ font = ExtResource("2_a7rub")
 font_size = 20
 font_color = Color(0, 0, 0, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_04yqd"]
-bg_color = Color(0, 0, 0, 1)
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k0c2n"]
 bg_color = Color(1, 1, 1, 1)
 
@@ -1936,60 +1933,29 @@ offset_right = 597.7143
 offset_bottom = 520.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_8wxc5")
 
-[node name="CloseButton" type="Button" parent="MainUI/TreeUI" unique_id=1186318028]
-custom_minimum_size = Vector2(0, 30)
-layout_mode = 0
-offset_left = 454.0
-offset_top = 9.0
-offset_right = 482.0
-offset_bottom = 39.0
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
-theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
-theme_override_fonts/font = ExtResource("2_a7rub")
-theme_override_font_sizes/font_size = 20
-theme_override_styles/normal = SubResource("StyleBoxFlat_863k2")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_y5plf")
-theme_override_styles/hover = SubResource("StyleBoxFlat_fcp2i")
-text = "X"
-
 [node name="Control" type="Control" parent="MainUI/TreeUI" unique_id=720758541]
-custom_minimum_size = Vector2(100, 100)
 clip_contents = true
 layout_mode = 1
-anchor_top = 0.13256484
 anchor_right = 1.0005764
 anchor_bottom = 1.0028819
 mouse_filter = 1
 metadata/_edit_use_anchors_ = true
 
 [node name="Control" type="Control" parent="MainUI/TreeUI/Control" unique_id=123473716]
-custom_minimum_size = Vector2(100, 100)
-anchors_preset = 0
+layout_mode = 1
 anchor_right = 1.0
-anchor_bottom = 1.1523179
+anchor_bottom = 0.99712646
 mouse_filter = 1
 metadata/_edit_use_anchors_ = true
 
-[node name="Line" type="Panel" parent="MainUI/TreeUI/Control/Control" unique_id=438493428]
-layout_mode = 0
-offset_left = 134.0
-offset_top = 131.0
-offset_right = 137.0
-offset_bottom = 264.0
-scale = Vector2(0.6677005, 0.88106036)
-mouse_filter = 1
-theme_override_styles/panel = SubResource("StyleBoxFlat_04yqd")
-
-[node name="Line2" type="Panel" parent="MainUI/TreeUI/Control/Control" unique_id=1955426692]
-layout_mode = 0
-offset_left = 346.0
-offset_top = 133.0
-offset_right = 349.0
-offset_bottom = 266.0
-scale = Vector2(0.6677005, 0.88106036)
-mouse_filter = 1
-theme_override_styles/panel = SubResource("StyleBoxFlat_04yqd")
+[node name="Lines" type="Control" parent="MainUI/TreeUI/Control/Control" unique_id=1456067158]
+anchors_preset = 0
+anchor_left = 0.47379032
+anchor_top = 0.37175792
+anchor_right = 0.5544355
+anchor_bottom = 0.4870317
+mouse_filter = 2
+metadata/_edit_use_anchors_ = true
 
 [node name="AFocusTree1" type="Label" parent="MainUI/TreeUI/Control/Control" unique_id=301933978]
 layout_mode = 0
@@ -2006,10 +1972,10 @@ autowrap_mode = 3
 [node name="AFocusTreeBtn1" type="Button" parent="MainUI/TreeUI/Control/Control" unique_id=847984861]
 custom_minimum_size = Vector2(0, 30)
 layout_mode = 0
-offset_left = 77.0
-offset_top = 106.0
-offset_right = 155.0
-offset_bottom = 136.0
+anchor_left = 0.15524194
+anchor_top = 0.3054755
+anchor_right = 0.3125
+anchor_bottom = 0.39193085
 mouse_filter = 1
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
@@ -2020,6 +1986,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_863k2")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_y5plf")
 theme_override_styles/hover = SubResource("StyleBoxFlat_fcp2i")
 text = "choose"
+metadata/_edit_use_anchors_ = true
 
 [node name="AFocusTree2" type="Label" parent="MainUI/TreeUI/Control/Control" unique_id=1232347595]
 layout_mode = 0
@@ -2037,10 +2004,10 @@ autowrap_mode = 3
 [node name="AFocusTreeBtn2" type="Button" parent="MainUI/TreeUI/Control/Control" unique_id=1268707701]
 custom_minimum_size = Vector2(0, 30)
 layout_mode = 0
-offset_left = 114.0
-offset_top = 246.0
-offset_right = 192.0
-offset_bottom = 276.0
+anchor_left = 0.22983871
+anchor_top = 0.7089337
+anchor_right = 0.38709676
+anchor_bottom = 0.79538906
 mouse_filter = 1
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
@@ -2051,6 +2018,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_863k2")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_y5plf")
 theme_override_styles/hover = SubResource("StyleBoxFlat_fcp2i")
 text = "choose"
+metadata/_edit_use_anchors_ = true
 
 [node name="BFocusTree1" type="Label" parent="MainUI/TreeUI/Control/Control" unique_id=1122224225]
 layout_mode = 0
@@ -2067,10 +2035,10 @@ autowrap_mode = 3
 [node name="BFocusTreeBtn1" type="Button" parent="MainUI/TreeUI/Control/Control" unique_id=776976719]
 custom_minimum_size = Vector2(0, 30)
 layout_mode = 0
-offset_left = 321.0
-offset_top = 106.0
-offset_right = 399.0
-offset_bottom = 136.0
+anchor_left = 0.6471774
+anchor_top = 0.3054755
+anchor_right = 0.8044355
+anchor_bottom = 0.39193085
 mouse_filter = 1
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
@@ -2081,6 +2049,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_863k2")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_y5plf")
 theme_override_styles/hover = SubResource("StyleBoxFlat_fcp2i")
 text = "choose"
+metadata/_edit_use_anchors_ = true
 
 [node name="BFocusTree2" type="Label" parent="MainUI/TreeUI/Control/Control" unique_id=815234352]
 layout_mode = 0
@@ -2098,11 +2067,12 @@ autowrap_mode = 3
 
 [node name="BFocusTreeBtn2" type="Button" parent="MainUI/TreeUI/Control/Control" unique_id=1870052916]
 custom_minimum_size = Vector2(0, 30)
-layout_mode = 0
-offset_left = 296.0
-offset_top = 246.0
-offset_right = 374.0
-offset_bottom = 276.0
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5967742
+anchor_top = 0.7089337
+anchor_right = 0.75403225
+anchor_bottom = 0.79538906
 mouse_filter = 1
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
@@ -2113,6 +2083,24 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_863k2")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_y5plf")
 theme_override_styles/hover = SubResource("StyleBoxFlat_fcp2i")
 text = "choose"
+metadata/_edit_use_anchors_ = true
+
+[node name="CloseButton" type="Button" parent="MainUI/TreeUI" unique_id=1186318028]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 0
+offset_left = 454.0
+offset_top = 9.0
+offset_right = 482.0
+offset_bottom = 39.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_a7rub")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_863k2")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_y5plf")
+theme_override_styles/hover = SubResource("StyleBoxFlat_fcp2i")
+text = "X"
 
 [node name="TierUI" type="Panel" parent="MainUI" unique_id=961526660]
 visible = false

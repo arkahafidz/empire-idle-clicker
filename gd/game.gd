@@ -44,6 +44,7 @@ extends CanvasLayer
 @onready var pause_button: Button = $PauseButton
 @onready var tree_viewport: Control = $TreeUI/Control
 @onready var tree_canvas: Control = $TreeUI/Control/Control
+@onready var tree_lines: Control = $TreeUI/Control/Control/Lines
 
 @onready var tier_empire1: Node2D = $Empire/Tier1
 @onready var tier_empire2: Node2D = $Empire/Tier2
@@ -185,6 +186,7 @@ func _ready() -> void:
 		option_buttons[a].pressed.connect(option_triggered.bind(a + 1))
 		
 		
+	build_tree_lines()
 	open_tree.pressed.connect(func() -> void: 
 		tree_panel.visible = true
 		)
@@ -610,3 +612,31 @@ func zoom_at(fr: float, anchor: Vector2) -> void:
 	tree_canvas.scale = Vector2.ONE * tree_zoom_level
 	tree_canvas.position = anchor - (anchor - tree_canvas.position) * ratio
 	
+func build_tree_lines() -> void:
+	for a in tree_lines.get_children():
+		a.queue_free()
+		
+	for id in Events.trees:
+		if not tree_buttons.has(id):
+			continue
+		var child_btn: Button = tree_buttons[id]
+		var req: Array = Events.trees[id].get("requires", [])
+		
+		for req_id in req:
+			if not tree_buttons.has(req_id):
+				continue
+			var parent_btn: Button = tree_buttons[req_id]
+			
+			var line = Line2D.new()
+			line.width = 4.0
+			
+			var start = parent_btn.position + Vector2(parent_btn.size.x * 0.5, parent_btn.size.y)
+			var end = child_btn.position + Vector2(child_btn.size.x * 0.5, 0.0)
+			var mid = (start.y + end.y) * 0.5
+			
+			line.add_point(start)
+			line.add_point(Vector2(start.x, mid))
+			line.add_point(Vector2(end.x, mid))
+			line.add_point(end)
+			
+			tree_lines.add_child(line)
