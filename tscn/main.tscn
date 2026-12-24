@@ -230,6 +230,7 @@ offset_left = 21.0
 offset_top = 72.0
 offset_right = 106.0
 offset_bottom = 162.0
+tooltip_text = "get rewards for completing milestones"
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
 theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
@@ -256,9 +257,10 @@ offset_left = 268.0
 offset_top = 610.0
 offset_right = 386.0
 offset_bottom = 621.0
+tooltip_text = "earn more CPS"
 theme_override_styles/background = SubResource("StyleBoxFlat_a7rub")
 theme_override_styles/fill = SubResource("StyleBoxFlat_g6ans")
-max_value = 1.0
+max_value = 0.5
 show_percentage = false
 
 [node name="ComboLabel" type="Label" parent="MainUI" unique_id=1302136440]
@@ -659,6 +661,7 @@ offset_left = 165.0
 offset_top = 164.0
 offset_right = 223.0
 offset_bottom = 190.0
+tooltip_text = "your tax level which is affects your stability"
 text = "Taxation"
 label_settings = SubResource("LabelSettings_agxn6")
 
@@ -668,10 +671,12 @@ offset_left = 40.0
 offset_top = 196.0
 offset_right = 348.0
 offset_bottom = 233.0
+tooltip_text = "your tax level which is affects your stability"
 
 [node name="Taxation1" type="Button" parent="MainUI/LawUI/HBoxContainer" unique_id=850435041]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
+tooltip_text = "your tax level which is affects your stability"
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
 theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
@@ -688,6 +693,7 @@ text = "Low"
 [node name="Taxation2" type="Button" parent="MainUI/LawUI/HBoxContainer" unique_id=553445919]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
+tooltip_text = "your tax level which is affects your stability"
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
 theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
@@ -705,6 +711,7 @@ text = "Medium"
 [node name="Taxation3" type="Button" parent="MainUI/LawUI/HBoxContainer" unique_id=228696715]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
+tooltip_text = "your tax level which is affects your stability"
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
 theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
@@ -724,6 +731,7 @@ offset_left = 165.0
 offset_top = 306.0
 offset_right = 215.0
 offset_bottom = 332.0
+tooltip_text = "empire's advisor that benefits the empire"
 text = "Advisor"
 label_settings = SubResource("LabelSettings_agxn6")
 
@@ -733,10 +741,12 @@ offset_left = 40.0
 offset_top = 338.0
 offset_right = 348.0
 offset_bottom = 458.0
+tooltip_text = "empire's advisor that benefits the empire"
 
 [node name="Panel" type="Panel" parent="MainUI/LawUI/HBoxContainer2" unique_id=853011007]
 custom_minimum_size = Vector2(100, 120)
 layout_mode = 2
+tooltip_text = "empire's advisor that benefits the empire"
 theme_override_styles/panel = ExtResource("3_8wxc5")
 
 [node name="Button" type="Button" parent="MainUI/LawUI/HBoxContainer2/Panel" unique_id=542262885]
@@ -745,6 +755,7 @@ layout_mode = 0
 offset_top = 82.0
 offset_right = 100.0
 offset_bottom = 119.0
+tooltip_text = "empire's advisor that benefits the empire"
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
 theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
@@ -760,11 +771,13 @@ layout_mode = 0
 offset_top = 5.0
 offset_right = 100.0
 offset_bottom = 81.0
+tooltip_text = "empire's advisor that benefits the empire"
 label_settings = SubResource("LabelSettings_agxn6")
 
 [node name="Panel2" type="Panel" parent="MainUI/LawUI/HBoxContainer2" unique_id=1409243302]
 custom_minimum_size = Vector2(100, 120)
 layout_mode = 2
+tooltip_text = "empire's advisor that benefits the empire"
 theme_override_styles/panel = ExtResource("3_8wxc5")
 
 [node name="Button" type="Button" parent="MainUI/LawUI/HBoxContainer2/Panel2" unique_id=1326765679]
@@ -773,6 +786,7 @@ layout_mode = 0
 offset_top = 82.0
 offset_right = 100.0
 offset_bottom = 119.0
+tooltip_text = "empire's advisor that benefits the empire"
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
 theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
@@ -788,11 +802,13 @@ layout_mode = 0
 offset_top = 5.0
 offset_right = 100.0
 offset_bottom = 81.0
+tooltip_text = "empire's advisor that benefits the empire"
 label_settings = SubResource("LabelSettings_agxn6")
 
 [node name="Panel3" type="Panel" parent="MainUI/LawUI/HBoxContainer2" unique_id=22067532]
 custom_minimum_size = Vector2(100, 120)
 layout_mode = 2
+tooltip_text = "empire's advisor that benefits the empire"
 theme_override_styles/panel = ExtResource("3_8wxc5")
 
 [node name="Button" type="Button" parent="MainUI/LawUI/HBoxContainer2/Panel3" unique_id=690249411]
@@ -801,6 +817,7 @@ layout_mode = 0
 offset_top = 82.0
 offset_right = 100.0
 offset_bottom = 119.0
+tooltip_text = "empire's advisor that benefits the empire"
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
 theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
@@ -816,6 +833,7 @@ layout_mode = 0
 offset_top = 5.0
 offset_right = 100.0
 offset_bottom = 81.0
+tooltip_text = "empire's advisor that benefits the empire"
 label_settings = SubResource("LabelSettings_agxn6")
 
 [node name="HireAdvisor" type="Button" parent="MainUI/LawUI" unique_id=1962328856]
@@ -848,6 +866,7 @@ offset_left = 30.0
 offset_top = 244.0
 offset_right = 377.0
 offset_bottom = 400.0
+tooltip_text = "your empire's quick stats"
 theme_override_styles/panel = ExtResource("3_8wxc5")
 
 [node name="StabilizeButton" type="Button" parent="MainUI/OverviewUI" unique_id=107288618]
@@ -864,6 +883,7 @@ offset_bottom = 5.2559814
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(32, 31)
+tooltip_text = "stabilize your current empire state, the cost is 75% of your treasruy"
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
 theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
@@ -889,6 +909,7 @@ offset_bottom = -248.74402
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(32, 31)
+tooltip_text = "use this to focus on the economy or the stability"
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
 theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
@@ -924,6 +945,7 @@ offset_left = 40.0
 offset_top = 244.0
 offset_right = 367.0
 offset_bottom = 399.0
+tooltip_text = "your empire's quick stats"
 
 [node name="TreasuryLabel" type="Label" parent="MainUI/OverviewUI/VBoxContainer" unique_id=912202199]
 layout_mode = 2
@@ -1036,6 +1058,7 @@ offset_left = 12.0
 offset_top = 7.0
 offset_right = 94.0
 offset_bottom = 43.0
+tooltip_text = "click to open your empire's tier stats, reach to the end of tier to win"
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
 theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
@@ -1052,6 +1075,7 @@ offset_left = 231.0
 offset_top = 7.0
 offset_right = 308.0
 offset_bottom = 44.0
+tooltip_text = "your treasury"
 theme_override_styles/panel = SubResource("StyleBoxFlat_qtm2r")
 
 [node name="Panel2" type="Panel" parent="MainUI/StatsUI" unique_id=1104719258]
@@ -1060,6 +1084,7 @@ offset_left = 314.0
 offset_top = 7.0
 offset_right = 391.0
 offset_bottom = 44.0
+tooltip_text = "your income per second"
 theme_override_styles/panel = SubResource("StyleBoxFlat_qtm2r")
 
 [node name="Panel3" type="Panel" parent="MainUI/StatsUI" unique_id=928889884]
@@ -1068,6 +1093,7 @@ offset_left = 398.0
 offset_top = 7.0
 offset_right = 550.0
 offset_bottom = 44.0
+tooltip_text = "your prestige points, earn from prestige"
 theme_override_styles/panel = SubResource("StyleBoxFlat_qtm2r")
 
 [node name="Panel4" type="Panel" parent="MainUI/StatsUI" unique_id=196080033]
@@ -1076,6 +1102,7 @@ offset_left = 564.0
 offset_top = 7.0
 offset_right = 607.0
 offset_bottom = 44.0
+tooltip_text = "your empire's stability, each level has a penalty keep it above 1% else you will lose"
 theme_override_styles/panel = SubResource("StyleBoxFlat_qtm2r")
 
 [node name="TreasuryLabel" type="Label" parent="MainUI/StatsUI" unique_id=762053530]

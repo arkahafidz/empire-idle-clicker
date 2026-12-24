@@ -429,7 +429,7 @@ func stabilize() -> void:
 		refresh_all_ui()
 		
 func combo_selfwork() -> void:
-	combo_selfwork_cd = 1.0
+	combo_selfwork_cd = 0.5
 	current_combo += +1
 	if current_combo > 4:
 		current_combo = 4

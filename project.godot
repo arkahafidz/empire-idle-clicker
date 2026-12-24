@@ -29,6 +29,10 @@ window/stretch/aspect="keep_width"
 
 enabled=PackedStringArray("res://addons/godot_super-wakatime/plugin.cfg")
 
+[gui]
+
+theme/custom="uid://cm75kcklkurli"
+
 [input]
 
 work={

@@ -1,0 +1,22 @@
+[gd_resource type="Theme" format=3 uid="uid://cm75kcklkurli"]
+
+[ext_resource type="FontFile" uid="uid://bx46gj26eqvag" path="res://assets/Caveat-VariableFont_wght.ttf" id="1_g68kr"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g68kr"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(0.9494781, 0.78684515, 0.5907885, 1)
+border_color = Color(0.8, 0.8, 0.8, 0)
+border_blend = true
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[resource]
+default_font = ExtResource("1_g68kr")
+TooltipLabel/colors/font_color = Color(0, 0, 0, 1)
+TooltipLabel/font_sizes/font_size = 20
+TooltipPanel/styles/panel = SubResource("StyleBoxFlat_g68kr")
