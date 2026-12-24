@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://mt3llxrko01e" path="res://gd/game.gd" id="1_ewaw7"]
 [ext_resource type="FontFile" uid="uid://bx46gj26eqvag" path="res://assets/Caveat-VariableFont_wght.ttf" id="2_a7rub"]
-[ext_resource type="StyleBox" uid="uid://bx7swoahiw5b5" path="res://panel_flat_new.tres" id="3_8wxc5"]
+[ext_resource type="StyleBox" uid="uid://bx7swoahiw5b5" path="res://assets/panel_flat_new.tres" id="3_8wxc5"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jivgt"]
 bg_color = Color(0.712584, 0.82745093, 0.9128816, 1)
@@ -103,6 +103,27 @@ corner_radius_bottom_left = 10
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8d387"]
 bg_color = Color(0.9557298, 0.80724794, 0.62953866, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k3nvp"]
+bg_color = Color(0.9647059, 0.84313726, 0.69803923, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b7fts"]
+bg_color = Color(0.904888, 0.6937726, 0.4261191, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fco5v"]
+bg_color = Color(0.9312739, 0.74201566, 0.507693, 1)
 corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_right = 10
@@ -977,6 +998,23 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_y5plf")
 theme_override_styles/hover = SubResource("StyleBoxFlat_fcp2i")
 text = "Milestone"
 
+[node name="PauseButton" type="Button" parent="MainUI" unique_id=698038151]
+z_index = 3
+offset_left = 638.0
+offset_top = 20.0
+offset_right = 673.0
+offset_bottom = 57.058826
+tooltip_text = "get rewards for completing milestones"
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_a7rub")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_863k2")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_y5plf")
+theme_override_styles/hover = SubResource("StyleBoxFlat_fcp2i")
+text = "⏸"
+
 [node name="Pickaxe" type="Label" parent="MainUI" unique_id=1264743505]
 z_index = 3
 offset_left = 479.0
@@ -1774,9 +1812,9 @@ theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
 theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("2_a7rub")
 theme_override_font_sizes/font_size = 20
-theme_override_styles/normal = SubResource("StyleBoxFlat_863k2")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_y5plf")
-theme_override_styles/hover = SubResource("StyleBoxFlat_fcp2i")
+theme_override_styles/normal = SubResource("StyleBoxFlat_k3nvp")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_b7fts")
+theme_override_styles/hover = SubResource("StyleBoxFlat_fco5v")
 text = "Prestige"
 
 [node name="StatsUI" type="Panel" parent="MainUI" unique_id=1173437360]

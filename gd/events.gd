@@ -4,7 +4,7 @@ signal ui_changed
 
 enum tax_level { low, medium, high}
 
-var treasury: int = 0
+var treasury: float = 0
 var stability: float = 50.0
 var prestige: int = 1
 var prestige_cost: float = 50000.0
@@ -148,7 +148,7 @@ func buy_prestige_upgrade(id: String) -> bool:
 	
 func trigger_rebirth() -> bool:
 	var cost = int(prestige_cost)
-	if treasury < cost and stability >= 75.0:
+	if treasury < cost and stability < 75.0:
 		return false
 	treasury -= cost
 	treasury = 0

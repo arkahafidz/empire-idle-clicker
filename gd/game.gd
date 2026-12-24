@@ -41,6 +41,7 @@ extends CanvasLayer
 @onready var winlose_label: Label = $WinLoseUI/WinLoseLabel
 @onready var infolabel_stab_one: Label = $OverviewUI/InfoLabel
 @onready var tier_empire_label: Label = $Empire/TierLabel
+@onready var pause_button: Button = $PauseButton
 
 @onready var tier_empire1: Node2D = $Empire/Tier1
 @onready var tier_empire2: Node2D = $Empire/Tier2
@@ -214,6 +215,8 @@ func _ready() -> void:
 		)
 		
 	restart_button.pressed.connect(restart)
+	
+	pause_button.pressed.connect(play_pause)
 		
 	for id in advisor_buttons:
 		var btn = advisor_buttons[id]
@@ -324,6 +327,11 @@ func spawn_floating_income(type: int) -> void:
 	dup.queue_free()
 	
 func trigger_incident_ui() -> void:
+	if Events.game_running == false:
+		pause_button.text = "⏸"
+	elif Events.game_running == true:
+		pause_button.text = "▶"
+	
 	var data = Events.pick_indidents(randi_range(1, 3))
 	incidents_label.text = str(data.get("text", ""))
 	var opts: Array = data.get("options", [])
@@ -364,7 +372,12 @@ func option_triggered(choice: int) -> void:
 				print("money")
 				Events.treasury -= (Events.treasury * 0.1)
 				Events.stability -= 5
-			
+				
+	if Events.game_running == false:
+		pause_button.text = "⏸"
+	elif Events.game_running == true:
+		pause_button.text = "▶"
+	
 	Events.current_event_id = 0
 	incidents_ui.visible = false
 	incidents_cd = 0.0
@@ -414,7 +427,6 @@ func refresh_all_ui() -> void:
 				
 		for id in advisor_buttons:
 			var btn: Button = advisor_buttons[id]
-			var data: Dictionary = Events.advisors[id]
 			if Events.has_advisor(id):
 				btn.text = "Hired"
 			
@@ -455,6 +467,18 @@ func refresh_all_ui() -> void:
 			tier_empire3.visible = false
 			tier_empire4.visible = false
 			tier_empire5.visible = true
+			
+		if Events.treasury >= Events.prestige_cost and Events.stability >= 75:
+			var button = nav_buttons["prestige"]
+			var style = button.get_theme_stylebox("normal")
+			var style2 = button.get_theme_stylebox("pressed")
+			var style3 = button.get_theme_stylebox("hover")
+			style.set_border_width_all(3)
+			style.border_color = Color(1.0, 0.347, 0.28, 1.0)
+			style2.set_border_width_all(3)
+			style2.border_color = Color(1.0, 0.347, 0.28, 1.0)
+			style3.set_border_width_all(3)
+			style3.border_color = Color(1.0, 0.347, 0.28, 1.0)
 			
 		sync_law_advisor_slot()
 		Savemanager.save_g()
@@ -546,3 +570,12 @@ func restart() -> void:
 	if game_lose == true:
 		Events.reset_the_whole_game()
 		get_tree().reload_current_scene()
+		
+func play_pause() -> void:
+	if incidents_cd > 0.0:
+		if Events.game_running == true:
+			pause_button.text = "▶"
+			Events.game_running = false
+		elif Events.game_running == false:
+			pause_button.text = "⏸"
+			Events.game_running = true
