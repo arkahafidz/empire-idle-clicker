@@ -14,6 +14,12 @@ bg_color = Color(1, 1, 1, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8kplt"]
 bg_color = Color(0.40789986, 0.6273634, 0.4371645, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mcx0q"]
+bg_color = Color(0.40617582, 0.20046324, 9.62615e-08, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6sltt"]
+bg_color = Color(9.3854965e-07, 0.31685427, 0.2048432, 1)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ao1ln"]
 bg_color = Color(0.3311895, 0.3091861, 0.30212513, 1)
 border_width_left = 1
@@ -188,7 +194,6 @@ font_size = 50
 script = ExtResource("1_ewaw7")
 
 [node name="Visuals" type="Node2D" parent="MainUI" unique_id=439831248]
-metadata/_edit_lock_ = true
 
 [node name="Panel" type="Panel" parent="MainUI/Visuals" unique_id=1051204846]
 offset_left = -196.0
@@ -197,7 +202,6 @@ offset_right = 1203.0
 offset_bottom = 794.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_jivgt")
 metadata/_edit_use_anchors_ = true
-metadata/_edit_lock_ = true
 
 [node name="Panel6" type="Panel" parent="MainUI/Visuals" unique_id=71770582]
 offset_left = 91.0
@@ -206,7 +210,6 @@ offset_right = 134.0
 offset_bottom = 133.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_q8ief")
 metadata/_edit_use_anchors_ = true
-metadata/_edit_lock_ = true
 
 [node name="Panel7" type="Panel" parent="MainUI/Visuals" unique_id=1238502571]
 offset_left = 113.0
@@ -215,7 +218,6 @@ offset_right = 156.0
 offset_bottom = 119.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_q8ief")
 metadata/_edit_use_anchors_ = true
-metadata/_edit_lock_ = true
 
 [node name="Panel8" type="Panel" parent="MainUI/Visuals" unique_id=687847006]
 offset_left = 134.0
@@ -224,7 +226,6 @@ offset_right = 177.0
 offset_bottom = 133.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_q8ief")
 metadata/_edit_use_anchors_ = true
-metadata/_edit_lock_ = true
 
 [node name="Panel9" type="Panel" parent="MainUI/Visuals" unique_id=409689653]
 offset_left = 316.0
@@ -233,7 +234,6 @@ offset_right = 359.0
 offset_bottom = 176.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_q8ief")
 metadata/_edit_use_anchors_ = true
-metadata/_edit_lock_ = true
 
 [node name="Panel10" type="Panel" parent="MainUI/Visuals" unique_id=896341920]
 offset_left = 337.0
@@ -242,7 +242,6 @@ offset_right = 380.0
 offset_bottom = 165.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_q8ief")
 metadata/_edit_use_anchors_ = true
-metadata/_edit_lock_ = true
 
 [node name="Panel11" type="Panel" parent="MainUI/Visuals" unique_id=896420102]
 offset_left = 350.0
@@ -251,7 +250,6 @@ offset_right = 393.0
 offset_bottom = 176.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_q8ief")
 metadata/_edit_use_anchors_ = true
-metadata/_edit_lock_ = true
 
 [node name="Panel12" type="Panel" parent="MainUI/Visuals" unique_id=1931689174]
 offset_left = 613.0
@@ -259,7 +257,6 @@ offset_top = 101.0
 offset_right = 656.0
 offset_bottom = 115.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_q8ief")
-metadata/_edit_use_anchors_ = true
 metadata/_edit_lock_ = true
 
 [node name="Panel13" type="Panel" parent="MainUI/Visuals" unique_id=1201068701]
@@ -268,7 +265,6 @@ offset_top = 101.0
 offset_right = 699.0
 offset_bottom = 115.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_q8ief")
-metadata/_edit_use_anchors_ = true
 metadata/_edit_lock_ = true
 
 [node name="Panel14" type="Panel" parent="MainUI/Visuals" unique_id=1183749451]
@@ -277,7 +273,6 @@ offset_top = 90.0
 offset_right = 676.0
 offset_bottom = 104.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_q8ief")
-metadata/_edit_use_anchors_ = true
 metadata/_edit_lock_ = true
 
 [node name="Panel2" type="Panel" parent="MainUI/Visuals" unique_id=1426917088]
@@ -286,6 +281,86 @@ offset_top = 483.0
 offset_right = 1203.0
 offset_bottom = 795.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_8kplt")
+metadata/_edit_lock_ = true
+
+[node name="Panel3" type="Panel" parent="MainUI/Visuals" unique_id=525138379]
+offset_left = 555.0
+offset_top = 441.0
+offset_right = 565.0
+offset_bottom = 483.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_mcx0q")
+metadata/_edit_lock_ = true
+
+[node name="Panel4" type="Panel" parent="MainUI/Visuals" unique_id=51528318]
+offset_left = 544.0
+offset_top = 417.0
+offset_right = 577.0
+offset_bottom = 459.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_6sltt")
+metadata/_edit_lock_ = true
+
+[node name="Panel20" type="Panel" parent="MainUI/Visuals" unique_id=1185126605]
+offset_left = 611.0
+offset_top = 441.0
+offset_right = 621.0
+offset_bottom = 483.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_mcx0q")
+metadata/_edit_lock_ = true
+
+[node name="Panel21" type="Panel" parent="MainUI/Visuals" unique_id=1447218251]
+offset_left = 600.0
+offset_top = 417.0
+offset_right = 633.0
+offset_bottom = 459.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_6sltt")
+metadata/_edit_lock_ = true
+
+[node name="Panel22" type="Panel" parent="MainUI/Visuals" unique_id=247968566]
+offset_left = 656.0
+offset_top = 441.0
+offset_right = 666.0
+offset_bottom = 483.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_mcx0q")
+metadata/_edit_lock_ = true
+
+[node name="Panel23" type="Panel" parent="MainUI/Visuals" unique_id=1398521289]
+offset_left = 645.0
+offset_top = 417.0
+offset_right = 678.0
+offset_bottom = 459.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_6sltt")
+metadata/_edit_lock_ = true
+
+[node name="Panel24" type="Panel" parent="MainUI/Visuals" unique_id=204109258]
+offset_left = 520.0
+offset_top = 441.0
+offset_right = 530.0
+offset_bottom = 483.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_mcx0q")
+metadata/_edit_lock_ = true
+
+[node name="Panel25" type="Panel" parent="MainUI/Visuals" unique_id=1427879537]
+offset_left = 509.0
+offset_top = 417.0
+offset_right = 542.0
+offset_bottom = 459.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_6sltt")
+metadata/_edit_lock_ = true
+
+[node name="Panel26" type="Panel" parent="MainUI/Visuals" unique_id=870727978]
+offset_left = 434.0
+offset_top = 441.0
+offset_right = 444.0
+offset_bottom = 483.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_mcx0q")
+metadata/_edit_lock_ = true
+
+[node name="Panel27" type="Panel" parent="MainUI/Visuals" unique_id=257300073]
+offset_left = 423.0
+offset_top = 417.0
+offset_right = 456.0
+offset_bottom = 459.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_6sltt")
 metadata/_edit_lock_ = true
 
 [node name="Panel5" type="Panel" parent="MainUI/Visuals" unique_id=1093626703]
@@ -350,7 +425,6 @@ metadata/_edit_use_anchors_ = true
 metadata/_edit_lock_ = true
 
 [node name="Tier1" type="Node2D" parent="MainUI/Empire" unique_id=1240342254]
-visible = false
 metadata/_edit_lock_ = true
 
 [node name="Panel" type="Panel" parent="MainUI/Empire/Tier1" unique_id=489711409]
@@ -751,6 +825,7 @@ offset_bottom = 5.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_d2uin")
 
 [node name="Tier5" type="Node2D" parent="MainUI/Empire" unique_id=509575709]
+visible = false
 metadata/_edit_lock_ = true
 
 [node name="Panel36" type="Panel" parent="MainUI/Empire/Tier5" unique_id=2028660910]
@@ -1072,10 +1147,10 @@ label_settings = SubResource("LabelSettings_ao1ln")
 
 [node name="Pickaxe" type="Label" parent="MainUI" unique_id=1264743505]
 z_index = 3
-offset_left = 479.0
-offset_top = 338.0
-offset_right = 604.0
-offset_bottom = 475.0
+offset_left = 453.0
+offset_top = 359.0
+offset_right = 578.0
+offset_bottom = 496.0
 pivot_offset = Vector2(90, 103)
 text = "⛏️"
 label_settings = SubResource("LabelSettings_qtm2r")
@@ -1407,6 +1482,7 @@ theme_override_styles/hover = ExtResource("3_a7rub")
 text = "Upgrade"
 
 [node name="WorkUI" type="Panel" parent="MainUI" unique_id=774302830]
+visible = false
 z_index = 3
 offset_left = 750.0
 offset_right = 1152.0
@@ -1682,7 +1758,6 @@ theme_override_styles/hover = ExtResource("3_a7rub")
 text = "Hire"
 
 [node name="OverviewUI" type="Panel" parent="MainUI" unique_id=127623685]
-visible = false
 z_index = 3
 offset_left = 750.0
 offset_right = 1152.0
@@ -2002,6 +2077,7 @@ metadata/_edit_use_anchors_ = true
 
 [node name="Control" type="Control" parent="MainUI/TreeUI/Control" unique_id=123473716]
 layout_mode = 1
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 1
@@ -2034,6 +2110,7 @@ anchor_left = 0.15524194
 anchor_top = 0.3054755
 anchor_right = 0.3125
 anchor_bottom = 0.39193085
+tooltip_text = "your empire focuses on the economy growth"
 mouse_filter = 1
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
@@ -2135,6 +2212,7 @@ anchor_left = 0.6471774
 anchor_top = 0.3054755
 anchor_right = 0.8044355
 anchor_bottom = 0.39193085
+tooltip_text = "your empire focuses on the stability"
 mouse_filter = 1
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
