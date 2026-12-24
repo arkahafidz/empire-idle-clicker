@@ -40,6 +40,13 @@ extends CanvasLayer
 @onready var restart_button: Button = $WinLoseUI/RestartButton
 @onready var winlose_label: Label = $WinLoseUI/WinLoseLabel
 @onready var infolabel_stab_one: Label = $OverviewUI/InfoLabel
+@onready var tier_empire_label: Label = $Empire/TierLabel
+
+@onready var tier_empire1: Node2D = $Empire/Tier1
+@onready var tier_empire2: Node2D = $Empire/Tier2
+@onready var tier_empire3: Node2D = $Empire/Tier3
+@onready var tier_empire4: Node2D = $Empire/Tier4
+@onready var tier_empire5: Node2D = $Empire/Tier5
 
 @onready var milestone_label1: Label = $MilestoneUI/VBoxContainer/MilestoneLabel1
 @onready var milestone_label2: Label = $MilestoneUI/VBoxContainer/MilestoneLabel2
@@ -377,6 +384,7 @@ func refresh_all_ui() -> void:
 		o_stability_label.text = "Empire's Stability: %.1f%%" % Events.stability
 		tier_progress.value = Events.prestige
 		open_tier.text = "Tier: " + str(Events.prestige)
+		tier_empire_label.text = "Tier: " + str(Events.prestige)
 		
 		if Events.treasury >= 3.0:
 			infolabel_stab_one.text = "Cost: $" + str(stabilize_cost)
@@ -416,6 +424,37 @@ func refresh_all_ui() -> void:
 			stability_label.label_settings.font_color = Color(0.0, 0.413, 0.0, 1.0)
 		elif Events.stability <= 30:
 			stability_label.label_settings.font_color = Color(0.606, 0.0, 0.0, 1.0)
+			
+		if Events.prestige == 1:
+			tier_empire1.visible = true
+			tier_empire2.visible = false
+			tier_empire3.visible = false
+			tier_empire4.visible = false
+			tier_empire5.visible = false
+		elif Events.prestige == 2:
+			tier_empire1.visible = false
+			tier_empire2.visible = true
+			tier_empire3.visible = false
+			tier_empire4.visible = false
+			tier_empire5.visible = false
+		elif Events.prestige == 3:
+			tier_empire1.visible = false
+			tier_empire2.visible = false
+			tier_empire3.visible = true
+			tier_empire4.visible = false
+			tier_empire5.visible = false
+		elif Events.prestige == 4:
+			tier_empire1.visible = false
+			tier_empire2.visible = false
+			tier_empire3.visible = false
+			tier_empire4.visible = true
+			tier_empire5.visible = false
+		elif Events.prestige >= 5:
+			tier_empire1.visible = false
+			tier_empire2.visible = false
+			tier_empire3.visible = false
+			tier_empire4.visible = false
+			tier_empire5.visible = true
 			
 		sync_law_advisor_slot()
 		Savemanager.save_g()
