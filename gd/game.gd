@@ -39,6 +39,7 @@ extends CanvasLayer
 @onready var winlose_panel: Panel = $WinLoseUI
 @onready var restart_button: Button = $WinLoseUI/RestartButton
 @onready var winlose_label: Label = $WinLoseUI/WinLoseLabel
+@onready var infolabel_stab_one: Label = $OverviewUI/InfoLabel
 
 @onready var milestone_label1: Label = $MilestoneUI/VBoxContainer/MilestoneLabel1
 @onready var milestone_label2: Label = $MilestoneUI/VBoxContainer/MilestoneLabel2
@@ -135,6 +136,8 @@ var combo_selfwork_cd: float = 0.0
 var current_combo: int = 0
 var selfwork_space_cd: float = 0.0
 var game_lose: bool = false
+
+var stabilize_cost: int = int(Events.treasury * 0.75)
 
 func _ready() -> void:
 	for key in nav_buttons:
@@ -249,6 +252,7 @@ func _physics_process(delta: float) -> void:
 	tick_cd += delta
 	if tick_cd >= 1.0:
 		tick_cd = 0.0
+		stabilize_cost = int(Events.treasury * 0.75)
 		check_milestones()
 		var ips = Events.get_ips()
 		Events.tree_stability_penalty()
@@ -307,8 +311,8 @@ func spawn_floating_income(type: int) -> void:
 	dup.text = "+$" + str(type)
 	var tween = create_tween()
 	var tween_opa = create_tween()
-	tween.tween_property(dup, "position:y", 100, 1.0)
-	tween_opa.tween_property(dup, "modulate:a", 0.0, 1.0)
+	tween.tween_property(dup, "position:y", 200, 3.0)
+	tween_opa.tween_property(dup, "modulate:a", 0.0, 3.0)
 	await tween.finished
 	dup.queue_free()
 	
@@ -366,13 +370,18 @@ func refresh_all_ui() -> void:
 		income_ps_label.text = "$" + Events.format_number(Events.get_ips()) + "/s"
 		rebirth_label_stats.text = "Prestige Points: " + str(Events.prestige_points)
 		cps_label.text = "Income per click: $" + Events.format_number(Events.get_cps())
-		rebirth_cost_label.text = "Cost: " + str(Events.prestige_cost) + " Stability >= 75%"
+		rebirth_cost_label.text = "Cost: $" + str(Events.prestige_cost) + " & Stability >= 75%"
 		stability_label.text = "%.1f%%" % Events.stability
 		o_treasury_label.text = "Empire's Treasury: $" + Events.format_number(Events.treasury)
 		o_income_label.text = "Empire's Income: $" + Events.format_number(Events.get_ips())
 		o_stability_label.text = "Empire's Stability: %.1f%%" % Events.stability
 		tier_progress.value = Events.prestige
 		open_tier.text = "Tier: " + str(Events.prestige)
+		
+		if Events.treasury >= 3.0:
+			infolabel_stab_one.text = "Cost: $" + str(stabilize_cost)
+		else:
+			infolabel_stab_one.text = "Cost: not enough"
 		
 		for id in upgrade_ui:
 			var u: Dictionary = Events.upgrades[id]
@@ -401,21 +410,21 @@ func refresh_all_ui() -> void:
 			if Events.has_advisor(id):
 				btn.text = "Hired"
 			
-		if Events.stability == 50:
-			stability_label.label_settings.font_color = Color.GOLD
-		elif Events.stability >= 51:
-			stability_label.label_settings.font_color = Color.GREEN
-		elif Events.stability <= 49:
-			stability_label.label_settings.font_color = Color.RED
+		if Events.stability >= 31:
+			stability_label.label_settings.font_color = Color(0.746, 0.339, 0.0, 1.0)
+		elif Events.stability >= 70:
+			stability_label.label_settings.font_color = Color(0.0, 0.413, 0.0, 1.0)
+		elif Events.stability <= 30:
+			stability_label.label_settings.font_color = Color(0.606, 0.0, 0.0, 1.0)
 			
 		sync_law_advisor_slot()
 		Savemanager.save_g()
 		
 func stabilize() -> void:
-	if Events.stability < 50 and Events.treasury >= 100 and stabilize_cd <= 0.0:
+	if Events.stability < 50 and Events.treasury >= stabilize_cost and stabilize_cd <= 0.0 and Events.treasury >= 5.0:
 		stabilize_cd = 10.0
 		stabilize_button.disabled = true
-		Events.treasury -= 100
+		Events.treasury -= stabilize_cost
 		Events.stability = 51
 		refresh_all_ui()
 		

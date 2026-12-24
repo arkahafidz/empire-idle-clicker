@@ -167,13 +167,13 @@ func pick_indidents(number: int) -> Dictionary:
 	return incident_data[number]
 	
 func stability_penalty() -> float:
-	if Events.stability == 50:
+	if Events.stability >= 31:
 		print("none")
 		return 1.0
-	elif Events.stability >= 51:
+	elif Events.stability >= 70:
 		print("2x")
 		return 1.3
-	elif Events.stability <= 49:
+	elif Events.stability <= 30:
 		print("0.5x")
 		return 0.4
 	return 1.0
