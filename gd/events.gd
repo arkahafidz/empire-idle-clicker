@@ -18,6 +18,10 @@ var pending_offline = 0
 var game_running: bool = true
 var current_event_id: int = 0
 
+var selfwork_chance: float = 0.2
+var selfwork_pickaxe_damage: float = 1.0
+var selfwork_stone_durability: float = 10.0
+
 var upgrades: Dictionary = {
 	"ui1": {"type": "cps", "effect": 1, "cost": 15.0, "qty": 0, "costx": 1.6},
 	"ui2": {"type": "ips", "effect": 1, "cost": 50.0, "qty": 0, "costx": 1.6}

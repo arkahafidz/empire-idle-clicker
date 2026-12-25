@@ -162,6 +162,7 @@ var is_panning: bool = false
 var last_mouse_pos: Vector2 = Vector2.ZERO
 
 func _ready() -> void:
+	asp.play()
 	for key in nav_buttons:
 		nav_buttons[key].pressed.connect(show_panel.bind(key))
 		
@@ -292,6 +293,8 @@ func _physics_process(delta: float) -> void:
 			Events.treasury += ips
 			spawn_floating_income(ips)
 			refresh_all_ui()
+		if Events.stability > 100:
+			Events.stability = 100
 			
 	if Events.tree_research_started == true:
 		Events.tick_research(delta)
@@ -303,27 +306,32 @@ func _physics_process(delta: float) -> void:
 		trigger_incident_ui()
 	
 func play_sfx(sfx: AudioStream) -> void:
-	asp.stream = sfx
-	asp.play()
+	var playback = asp.get_stream_playback() as AudioStreamPlaybackPolyphonic
+	if playback:
+		playback.play_stream(sfx)
 	
 func show_panel(active_key: String) -> void:
 	for key in panels:
 		panels[key].visible = (key == active_key)
-
+		
 func selfwork() -> void:
-	combo_selfwork()
-	var cps = Events.get_cps() * current_combo
-	Events.treasury += cps
-	play_sfx(pickaxe_sfx)
-	
-	var tween = create_tween()
-	tween.tween_property(work_button, "scale", Vector2(1.5, 1.5), 0.05)
-	tween.tween_property(work_button, "scale", Vector2(1., 1), 0.1)
-	
-	spawn_floating_income(cps)
-	swing_pickaxe()
-	spawn_pickaxe_particles()
-	refresh_all_ui()
+	if Events.game_running == true:
+		combo_selfwork()
+		play_sfx(pickaxe_sfx)
+		swing_pickaxe()
+		spawn_pickaxe_particles()
+		
+		var tween = create_tween()
+		tween.tween_property(work_button, "scale", Vector2(1.5, 1.5), 0.05)
+		tween.tween_property(work_button, "scale", Vector2(1., 1), 0.1)
+		
+		var total_gained = 0
+		if randf() <= Events.selfwork_chance:
+			total_gained = Events.get_cps() * current_combo
+			Events.treasury += total_gained
+			spawn_floating_income(total_gained)
+		
+		refresh_all_ui()
 
 func swing_pickaxe() -> void:
 	var tween = create_tween()
