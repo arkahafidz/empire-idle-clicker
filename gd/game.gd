@@ -48,6 +48,10 @@ extends CanvasLayer
 @onready var pause_label: Label = $PauseLabel
 @onready var tree_progress_ov: ProgressBar = $OverviewUI/TreeProgress
 @onready var cancel_tree_research: Button = $TreeUI/CancelButton
+@onready var stone_dur: ProgressBar = $StoneProgres
+@onready var stone_label: Label = $StoneLabel
+@onready var chance_work_label: Label = $WorkUI/VBoxContainer/ChanceLabel
+@onready var efficiency_work_label: Label = $WorkUI/VBoxContainer/EfficiencyLabel
 
 @onready var tier_empire1: Node2D = $Empire/Tier1
 @onready var tier_empire2: Node2D = $Empire/Tier2
@@ -326,11 +330,20 @@ func selfwork() -> void:
 		tween.tween_property(work_button, "scale", Vector2(1., 1), 0.1)
 		
 		var total_gained = 0
-		if randf() <= Events.selfwork_chance:
-			total_gained = Events.get_cps() * current_combo
-			Events.treasury += total_gained
-			spawn_floating_income(total_gained)
-		
+		Events.selfwork_stone_durability -= Events.selfwork_pickaxe_damage
+		stone_dur.value = Events.selfwork_stone_durability
+		if Events.selfwork_stone_durability <= 0.0:
+			Events.selfwork_stone_durability = 5.0
+			if randf() <= Events.selfwork_chance:
+				total_gained = Events.get_cps() * current_combo
+				Events.treasury += total_gained
+				spawn_floating_income(total_gained)
+				Events.selfwork_hit = true
+				spawn_floating_label()
+			else:
+				Events.selfwork_hit = false
+				spawn_floating_label()
+		Events.selfwork_hit = false
 		refresh_all_ui()
 
 func swing_pickaxe() -> void:
@@ -355,6 +368,16 @@ func spawn_floating_income(type: int) -> void:
 	tween.tween_property(dup, "position:y", 200, 3.0)
 	tween_opa.tween_property(dup, "modulate:a", 0.0, 3.0)
 	await tween.finished
+	dup.queue_free()
+	
+func spawn_floating_label() -> void:
+	var dup = stone_label.duplicate()
+	stone_label.get_parent().add_child(dup)
+	if Events.selfwork_hit == true:
+		dup.text = "hit"
+	elif Events.selfwork_hit == false:
+		dup.text = "miss"
+	await get_tree().create_timer(1.0).timeout
 	dup.queue_free()
 	
 func trigger_incident_ui() -> void:
@@ -431,6 +454,8 @@ func refresh_all_ui() -> void:
 		tier_progress.value = Events.prestige
 		open_tier.text = "Tier: " + str(Events.prestige)
 		tier_empire_label.text = "Tier: " + str(Events.prestige)
+		chance_work_label.text = "pickaxe chance hit: %" + str(Events.selfwork_chance * 100.0)
+		efficiency_work_label.text = "pickaxe efficiency: " + str(Events.selfwork_pickaxe_damage)
 		
 		if Events.treasury >= 3.0:
 			infolabel_stab_one.text = "Cost: $" + str(stabilize_cost)
