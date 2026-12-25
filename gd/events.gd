@@ -144,6 +144,21 @@ const advisors = {
 	}
 }
 
+var claimed_milestones: Array[String] = []
+
+const milestones = {
+	"m1": {
+		"type": "treasury",
+		"target": 1000.0,
+		"rewards": 525.0
+	},
+	"m2": {
+		"type": "treasury",
+		"target": 10000.0,
+		"rewards": 4999.0
+	}
+}
+
 func get_cps() -> int:
 	var base: int = 1 + upgrades["ui1"]["qty"] * upgrades["ui1"]["effect"]
 	var mult: float = float(prestige) * pow(prestige_upgrades["p1"]["effect"], prestige_upgrades["p1"]["qty"])
@@ -382,6 +397,34 @@ func apply_offline_progress(last_saved: float) -> void:
 	pending_offline_gain = gain
 	pending_offline = int(elapsed)
 	ui_changed.emit()
+	
+func is_milestone_unlocked(id: String) -> bool:
+	var m: Dictionary = milestones.get(id, {})
+	match str(m.get("type", "")):
+		"treasury":
+			return treasury >= float(m.get("target", 0.0))
+	return false
+	
+func is_milestone_claimed(id: String) -> bool:
+	return claimed_milestones.has(id)
+	
+func can_claim_milestone(id: String) -> bool:
+	return is_milestone_unlocked(id) and not is_milestone_claimed(id)
+	
+func get_claimable_notification() -> int:
+	var count = 0
+	for id in milestones:
+		if can_claim_milestone(id):
+			count += 1
+	return count
+
+func claim_milestone(id: String) -> bool:
+	if not can_claim_milestone(id):
+		return false
+	claimed_milestones.append(id)
+	treasury += float(milestones[id].get("rewards", 0.0))
+	ui_changed.emit()
+	return true
 	
 func reset_the_whole_game() -> void:
 	Savemanager.delete_data()

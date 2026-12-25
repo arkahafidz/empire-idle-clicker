@@ -52,16 +52,14 @@ extends CanvasLayer
 @onready var stone_label: Label = $StoneLabel
 @onready var chance_work_label: Label = $WorkUI/VBoxContainer/ChanceLabel
 @onready var efficiency_work_label: Label = $WorkUI/VBoxContainer/EfficiencyLabel
+@onready var milestone_circle: Panel = $MilestoneCircle
+@onready var milestone_circle_label: Label = $MilestoneCircle/MilestoneLabel
 
 @onready var tier_empire1: Node2D = $Empire/Tier1
 @onready var tier_empire2: Node2D = $Empire/Tier2
 @onready var tier_empire3: Node2D = $Empire/Tier3
 @onready var tier_empire4: Node2D = $Empire/Tier4
 @onready var tier_empire5: Node2D = $Empire/Tier5
-
-@onready var milestone_label1: Label = $MilestoneUI/VBoxContainer/MilestoneLabel1
-@onready var milestone_label2: Label = $MilestoneUI/VBoxContainer/MilestoneLabel2
-@onready var milestone_label3: Label = $MilestoneUI/VBoxContainer/MilestoneLabel3
 
 @onready var asp: AudioStreamPlayer = $"../AudioStreamPlayer"
 @onready var pickaxe_sfx = preload("res://sfx/floraphonic-metal-hit-73-193332.mp3")
@@ -117,6 +115,15 @@ extends CanvasLayer
 		"btn": $RebirthUI/VBoxContainer/Upgrade2/UpgradeButton,
 		"qty": $RebirthUI/VBoxContainer/Upgrade2/QuantityLabel,
 		"cost": $RebirthUI/VBoxContainer/Upgrade2/CostLabel
+	}
+}
+
+@onready var milestone_cards = {
+	"m1": {
+		"btn": $MilestoneUI/VBoxContainer/Milestone1/ClaimButton
+	},
+	"m2": {
+		"btn": $MilestoneUI/VBoxContainer/Milestone1/ClaimButton
 	}
 }
 
@@ -206,6 +213,12 @@ func _ready() -> void:
 		btn.pressed.connect(func() -> void:
 			if Events.buy_prestige_upgrade(id):
 				play_sfx(upgrade_sfx)
+			)
+		
+	for id in milestone_cards:
+		var btn = milestone_cards[id]["btn"]
+		btn.pressed.connect(func() -> void:
+			Events.claim_milestone(id)
 			)
 		
 	for a in range(option_buttons.size()):
@@ -583,6 +596,7 @@ func refresh_all_ui() -> void:
 				
 		cancel_tree_research.visible = Events.tree_research_started
 			
+		check_milestones()
 		sync_law_advisor_slot()
 		Savemanager.save_g()
 		
@@ -658,17 +672,23 @@ func sync_law_advisor_slot() -> void:
 			info.text = ""
 			
 func check_milestones() -> void:
-	if Events.treasury >= 1000.0:
-		Events.treasury += 500.0
-		milestone_label1.text = "Reach $1K Treasruy (Rewards: $500) (Complted)"
-	if Events.treasury >= 10000.0:
-		Events.treasury += 5000.0
-		milestone_label1.text = "Reach $10K Treasruy (Rewards: $5000) (Complted)"
-	var ips = Events.get_ips()
-	if ips >= 500.0:
-		Events.treasury += 1000.0
-		milestone_label1.text = "Reach $500/s Income (Rewards: $1000) (Completed)"
-	refresh_all_ui()
+	var count = Events.get_claimable_notification()
+	milestone_circle.visible = count > 0
+	milestone_circle_label.text = str(count)
+	
+	for id in milestone_cards:
+		var card: Dictionary = milestone_cards[id]
+		
+		var btn = card["btn"]
+		if Events.is_milestone_claimed(id):
+			btn.text = "claimed"
+			btn.disabled = true
+		elif Events.can_claim_milestone(id):
+			btn.text = "claim"
+			btn.disabled = false
+		else:
+			btn.text = "not yet"
+			btn.disabled = true
 
 func offline_popup() -> void:
 	if Events.pending_offline_gain <= 0:
