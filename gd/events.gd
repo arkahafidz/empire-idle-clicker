@@ -59,6 +59,9 @@ const tax_conf = {
 
 var unlocked_tree: Array[String] = []
 
+var tree_research_time: float = 0.0
+var tree_research_started: bool = false
+
 const trees = {
 	"open_market": {
 		"path": "A",
@@ -243,9 +246,14 @@ func can_choose_tree(id: String) -> bool:
 func choose_tree(id: String) -> bool:
 	if not can_choose_tree(id):
 		return false
-	unlocked_tree.append(id)
-	ui_changed.emit()
-	return true
+	tree_research_started = true
+	tree_research_time = 0.0
+	if tree_research_time >= 10.0:
+		unlocked_tree.append(id)
+		ui_changed.emit()
+		return true
+	else:
+		return false
 	
 func has_tree(id: String) -> bool:
 	return unlocked_tree.has((id))

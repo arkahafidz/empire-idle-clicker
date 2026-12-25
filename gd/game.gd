@@ -46,6 +46,7 @@ extends CanvasLayer
 @onready var tree_canvas: Control = $TreeUI/Control/Control
 @onready var tree_lines: Control = $TreeUI/Control/Control/Lines
 @onready var pause_label: Label = $PauseLabel
+@onready var tree_progress_ov: ProgressBar = $OverviewUI/TreeProgress
 
 @onready var tier_empire1: Node2D = $Empire/Tier1
 @onready var tier_empire2: Node2D = $Empire/Tier2
@@ -188,7 +189,6 @@ func _ready() -> void:
 	for a in range(option_buttons.size()):
 		option_buttons[a].pressed.connect(option_triggered.bind(a + 1))
 		
-		
 	build_tree_lines()
 	open_tree.pressed.connect(func() -> void: 
 		tree_panel.visible = true
@@ -287,6 +287,12 @@ func _physics_process(delta: float) -> void:
 			Events.treasury += ips
 			spawn_floating_income(ips)
 			refresh_all_ui()
+			
+	if Events.tree_research_started == true:
+		Events.tree_research_time += delta
+	if Events.tree_research_time >= 11.0 and Events.tree_research_started == true:
+		Events.tree_research_started = false
+		Events.tree_research_time = 0.0
 	
 	incidents_cd += delta
 	if incidents_cd >= randi_range(20, 35):
@@ -495,6 +501,9 @@ func refresh_all_ui() -> void:
 			style2.border_color = Color(1.0, 0.347, 0.28, 1.0)
 			style3.set_border_width_all(3)
 			style3.border_color = Color(1.0, 0.347, 0.28, 1.0)
+			
+		if Events.tree_research_started == true:
+			tree_progress_ov.value = Events.tree_research_time
 			
 		sync_law_advisor_slot()
 		Savemanager.save_g()

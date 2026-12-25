@@ -1773,32 +1773,6 @@ offset_bottom = 400.0
 tooltip_text = "your empire's quick stats"
 theme_override_styles/panel = ExtResource("3_8wxc5")
 
-[node name="StabilizeButton" type="Button" parent="MainUI/OverviewUI" unique_id=107288618]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.48800004
-anchor_top = 0.72800004
-anchor_right = 0.48800004
-anchor_bottom = 0.72800004
-offset_left = -72.67601
-offset_top = -58.74402
-offset_right = 66.32399
-offset_bottom = 5.2559814
-grow_horizontal = 2
-grow_vertical = 2
-pivot_offset = Vector2(32, 31)
-tooltip_text = "stabilize your current empire state, the cost is 75% of your treasruy"
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
-theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
-theme_override_fonts/font = ExtResource("2_a7rub")
-theme_override_font_sizes/font_size = 20
-theme_override_styles/normal = SubResource("StyleBoxFlat_863k2")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_y5plf")
-theme_override_styles/hover = ExtResource("3_a7rub")
-text = "Stabilize at once! 
-(require < 50%)"
-
 [node name="OpenTreeButton" type="Button" parent="MainUI/OverviewUI" unique_id=1667609459]
 layout_mode = 1
 anchors_preset = -1
@@ -1824,6 +1798,19 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_y5plf")
 theme_override_styles/hover = ExtResource("3_a7rub")
 text = "Empire's Focus"
 
+[node name="TreeProgress" type="ProgressBar" parent="MainUI/OverviewUI" unique_id=1526263461]
+z_index = 3
+layout_mode = 0
+offset_left = 134.0
+offset_top = 227.0
+offset_right = 252.0
+offset_bottom = 238.0
+tooltip_text = "earn more CPS"
+theme_override_styles/background = SubResource("StyleBoxFlat_a7rub")
+theme_override_styles/fill = SubResource("StyleBoxFlat_g6ans")
+max_value = 10.0
+show_percentage = false
+
 [node name="TitleLabel" type="Label" parent="MainUI/OverviewUI" unique_id=1912528554]
 layout_mode = 0
 offset_left = 100.0
@@ -1832,6 +1819,32 @@ offset_right = 286.0
 offset_bottom = 53.0
 text = "empire idle clicker"
 label_settings = SubResource("LabelSettings_a7rub")
+
+[node name="StabilizeButton" type="Button" parent="MainUI/OverviewUI" unique_id=107288618]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.48800004
+anchor_top = 0.72800004
+anchor_right = 0.48800004
+anchor_bottom = 0.72800004
+offset_left = -72.67601
+offset_top = -58.74402
+offset_right = 66.32399
+offset_bottom = 5.2559814
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(32, 31)
+tooltip_text = "stabilize your current empire state, the cost is 75% of your treasruy"
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_a7rub")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_863k2")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_y5plf")
+theme_override_styles/hover = ExtResource("3_a7rub")
+text = "Stabilize at once! 
+(require < 50%)"
 
 [node name="InfoLabel" type="Label" parent="MainUI/OverviewUI" unique_id=137311009]
 layout_mode = 0
@@ -2080,6 +2093,8 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 1
 metadata/_edit_use_anchors_ = true
 
