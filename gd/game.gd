@@ -54,6 +54,11 @@ extends CanvasLayer
 @onready var efficiency_work_label: Label = $WorkUI/VBoxContainer/EfficiencyLabel
 @onready var milestone_circle: Panel = $MilestoneCircle
 @onready var milestone_circle_label: Label = $MilestoneCircle/MilestoneLabel
+@onready var open_settings: Button = $SettingsButton
+@onready var close_settings: Button = $SettingsUI/CloseButton
+@onready var settings_panel: Panel = $SettingsUI
+@onready var sfx_slider: HSlider = $SettingsUI/SFXSlider
+@onready var bgm_slider: HSlider = $SettingsUI/BGMSlider
 
 @onready var tier_empire1: Node2D = $Empire/Tier1
 @onready var tier_empire2: Node2D = $Empire/Tier2
@@ -105,7 +110,7 @@ extends CanvasLayer
 		"btn": $UpgradeUI/VBoxContainer/Upgrade4/UpgradeButton,
 		"qty": $UpgradeUI/VBoxContainer/Upgrade4/QuantityLabel,
 		"cost": $UpgradeUI/VBoxContainer/Upgrade4/CostLabel,
-		"bulk": $UpgradeUI/VBoxContainer/Upgrade34/BulkEdit
+		"bulk": $UpgradeUI/VBoxContainer/Upgrade4/BulkEdit
 	}
 }
 
@@ -272,6 +277,14 @@ func _ready() -> void:
 		offline_panel.visible = false
 		)
 		
+	open_settings.pressed.connect(func() -> void: 
+		settings_panel.visible = true
+		)
+		
+	close_settings.pressed.connect(func() -> void: 
+		settings_panel.visible = false
+		)
+		
 	restart_button.pressed.connect(restart)
 	
 	pause_button.pressed.connect(play_pause)
@@ -370,6 +383,7 @@ func selfwork() -> void:
 		stone_dur.value = Events.selfwork_stone_durability
 		if Events.selfwork_stone_durability <= 0.0:
 			Events.selfwork_stone_durability = 5.0
+			stone_dur.value = Events.selfwork_stone_durability
 			if randf() <= Events.get_hitchance():
 				total_gained = Events.get_cps() * current_combo
 				Events.treasury += total_gained
@@ -789,8 +803,6 @@ func get_bulk_amount(id: String) -> int:
 	if bulk == null:
 		return 1
 	var raw = bulk.text.strip_edges().to_lower()
-	if raw == "" or raw == "max":
-		return -1
 	if not raw.is_valid_int():
 		return 1
 	var val = raw.to_int()

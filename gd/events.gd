@@ -434,22 +434,20 @@ func get_bulk_cost(base: float, mult: float, count: int) -> float:
 	return base * (pow(mult, count) - 1.0)  / (mult - 1.0)
 	
 func buy_upgrade_bulk(id: String, amount: int) -> int:
-	if not upgrades.has(id):
+	if amount <= 0:
 		return 0
 	var u: Dictionary = upgrades[id]
 	var base = float(u["cost"])
 	var mult = float(u["costx"])
 	
-	var qty = amount
-	
-	var total_cost = get_bulk_cost(base, mult, qty)
+	var total_cost = get_bulk_cost(base, mult, amount)
 	if treasury < total_cost:
 		return 0
 	treasury -= total_cost
-	u["qty"] += qty
-	u["cost"] = base * pow(mult, qty)
+	u["qty"] += amount
+	u["cost"] = base * pow(mult, amount)
 	ui_changed.emit()
-	return qty
+	return amount
 	
 func reset_the_whole_game() -> void:
 	Savemanager.delete_data()
