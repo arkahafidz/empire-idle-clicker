@@ -61,35 +61,42 @@ var unlocked_tree: Array[String] = []
 
 var tree_research_time: float = 0.0
 var tree_research_started: bool = false
+var researching_tree_id: String = ""
 
 const trees = {
 	"open_market": {
+		"name": "embrace open market",
 		"path": "A",
 		"requires": [],
 		"excludes": []
 	},	
 	"invest_economy": {
+		"name": "invest on economy",
 		"path": "A",
 		"requires": ["open_market"],
 		"excludes": []
 	},
 	"give_absolute_freedom": {
+		"name": "give absolute freedom for market",
 		"path": "A",
 		"requires": ["invest_economy"],
 		"excludes": []
 	},
 	
 	"empire_control": {
+		"name": "tightens empire control",
 		"path": "B",
 		"requires": [],
 		"excludes": ["open_market"]
 	},
 	"media_control": {
+		"name": "pursue media control",
 		"path": "B",
 		"requires": ["empire_control"],
 		"excludes": []
 	},
 	"proclaim_military": {
+		"name": "proclaim military state",
 		"path": "B",
 		"requires": ["media_control"],
 		"excludes": []
@@ -244,17 +251,33 @@ func can_choose_tree(id: String) -> bool:
 	return true
 
 func choose_tree(id: String) -> bool:
+	if unlocked_tree.has(id):
+		return false
 	if not can_choose_tree(id):
 		return false
-	tree_research_started = true
+	researching_tree_id = id
 	tree_research_time = 0.0
+	tree_research_started = true
+	ui_changed.emit()
+	return true
+		
+func tick_research(delta: float) -> void:
+	tree_research_time += delta
 	if tree_research_time >= 10.0:
-		unlocked_tree.append(id)
+		var done = researching_tree_id
+		tree_research_started = false
+		tree_research_time = 0.0
+		researching_tree_id = ""
+		if done != "" and not unlocked_tree.has(done):
+			unlocked_tree.append(done)
 		ui_changed.emit()
-		return true
-	else:
-		return false
-	
+
+func cancel_tree_research() -> void:
+	tree_research_started = false
+	tree_research_time = 0.0
+	researching_tree_id = ""
+	ui_changed.emit()
+
 func has_tree(id: String) -> bool:
 	return unlocked_tree.has((id))
 	

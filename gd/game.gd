@@ -47,6 +47,7 @@ extends CanvasLayer
 @onready var tree_lines: Control = $TreeUI/Control/Control/Lines
 @onready var pause_label: Label = $PauseLabel
 @onready var tree_progress_ov: ProgressBar = $OverviewUI/TreeProgress
+@onready var cancel_tree_research: Button = $TreeUI/CancelButton
 
 @onready var tier_empire1: Node2D = $Empire/Tier1
 @onready var tier_empire2: Node2D = $Empire/Tier2
@@ -200,9 +201,13 @@ func _ready() -> void:
 	for id in tree_buttons:
 		var btn: Button = tree_buttons[id]
 		btn.pressed.connect(func() -> void:
-			Events.choose_tree(id)
-			)
-			
+			if Events.tree_research_started == false:
+				Events.choose_tree(id)
+				)
+	
+	cancel_tree_research.pressed.connect(func() -> void: 
+		Events.cancel_tree_research()
+		)
 	open_tier.pressed.connect(func() -> void: 
 		tier_panel.visible = true
 		)
@@ -289,10 +294,8 @@ func _physics_process(delta: float) -> void:
 			refresh_all_ui()
 			
 	if Events.tree_research_started == true:
-		Events.tree_research_time += delta
-	if Events.tree_research_time >= 11.0 and Events.tree_research_started == true:
-		Events.tree_research_started = false
-		Events.tree_research_time = 0.0
+		Events.tick_research(delta)
+		tree_progress_ov.value = Events.tree_research_time
 	
 	incidents_cd += delta
 	if incidents_cd >= randi_range(20, 35):
@@ -441,10 +444,10 @@ func refresh_all_ui() -> void:
 		for id in tree_buttons:
 			var btn: Button = tree_buttons[id]
 			if Events.unlocked_tree.has(id):
-				btn.text = "chosen"
+				btn.text = "researched"
 				btn.disabled = true
 			else:
-				btn.text = "choose"
+				btn.text = "research"
 				btn.disabled = false
 				
 		for id in advisor_buttons:
@@ -502,8 +505,27 @@ func refresh_all_ui() -> void:
 			style3.set_border_width_all(3)
 			style3.border_color = Color(1.0, 0.347, 0.28, 1.0)
 			
+		if Events.tree_research_started == false:
+			tree_progress_ov.value = 0.0
+			
+		for id in tree_buttons:
+			var btn: Button = tree_buttons[id]
+			if Events.unlocked_tree.has(id):
+				btn.text = "researched"
+				btn.disabled = true
+			elif Events.tree_research_started == true and Events.researching_tree_id == id:
+				btn.text = "researching..."
+				btn.disabled = true
+			else:
+				btn.text = "research"
+				
 		if Events.tree_research_started == true:
-			tree_progress_ov.value = Events.tree_research_time
+			var data: Dictionary = Events.trees.get(Events.researching_tree_id, {})
+			open_tree.text = str(data.get("name", Events.researching_tree_id))
+		else:
+			open_tree.text = "empire's focus"
+				
+		cancel_tree_research.visible = Events.tree_research_started
 			
 		sync_law_advisor_slot()
 		Savemanager.save_g()
