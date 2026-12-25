@@ -1385,6 +1385,7 @@ theme_override_styles/hover = ExtResource("3_a7rub")
 text = "Upgrade"
 
 [node name="UpgradeUI" type="Panel" parent="MainUI" unique_id=1773368516]
+visible = false
 z_index = 3
 offset_left = 750.0
 offset_right = 1152.0
@@ -1406,55 +1407,6 @@ offset_left = 9.0
 offset_top = 129.0
 offset_right = 393.0
 offset_bottom = 577.0
-
-[node name="Upgrade1" type="Panel" parent="MainUI/UpgradeUI/VBoxContainer" unique_id=1308600142]
-custom_minimum_size = Vector2(384, 77)
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_styles/panel = ExtResource("3_8wxc5")
-
-[node name="UpgradeLabel" type="Label" parent="MainUI/UpgradeUI/VBoxContainer/Upgrade1" unique_id=36950977]
-layout_mode = 0
-offset_left = 21.0
-offset_top = 12.0
-offset_right = 105.0
-offset_bottom = 35.0
-text = "Upgrade Pickaxe"
-label_settings = SubResource("LabelSettings_agxn6")
-
-[node name="CostLabel" type="Label" parent="MainUI/UpgradeUI/VBoxContainer/Upgrade1" unique_id=514910670]
-layout_mode = 0
-offset_left = 21.0
-offset_top = 41.0
-offset_right = 82.0
-offset_bottom = 64.0
-text = "Cost: 5$"
-label_settings = SubResource("LabelSettings_agxn6")
-
-[node name="QuantityLabel" type="Label" parent="MainUI/UpgradeUI/VBoxContainer/Upgrade1" unique_id=1959301369]
-layout_mode = 0
-offset_left = 192.0
-offset_top = 12.0
-offset_right = 210.0
-offset_bottom = 35.0
-text = "0x"
-label_settings = SubResource("LabelSettings_agxn6")
-
-[node name="UpgradeButton" type="Button" parent="MainUI/UpgradeUI/VBoxContainer/Upgrade1" unique_id=1028380582]
-layout_mode = 0
-offset_left = 272.0
-offset_top = 22.0
-offset_right = 368.0
-offset_bottom = 53.0
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
-theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
-theme_override_fonts/font = ExtResource("2_a7rub")
-theme_override_font_sizes/font_size = 20
-theme_override_styles/normal = SubResource("StyleBoxFlat_863k2")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_y5plf")
-theme_override_styles/hover = ExtResource("3_a7rub")
-text = "Upgrade"
 
 [node name="Upgrade3" type="Panel" parent="MainUI/UpgradeUI/VBoxContainer" unique_id=1227182850]
 custom_minimum_size = Vector2(384, 77)
@@ -1539,6 +1491,55 @@ text = "0x"
 label_settings = SubResource("LabelSettings_agxn6")
 
 [node name="UpgradeButton" type="Button" parent="MainUI/UpgradeUI/VBoxContainer/Upgrade4" unique_id=861601362]
+layout_mode = 0
+offset_left = 272.0
+offset_top = 22.0
+offset_right = 368.0
+offset_bottom = 53.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_a7rub")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_863k2")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_y5plf")
+theme_override_styles/hover = ExtResource("3_a7rub")
+text = "Upgrade"
+
+[node name="Upgrade1" type="Panel" parent="MainUI/UpgradeUI/VBoxContainer" unique_id=1308600142]
+custom_minimum_size = Vector2(384, 77)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = ExtResource("3_8wxc5")
+
+[node name="UpgradeLabel" type="Label" parent="MainUI/UpgradeUI/VBoxContainer/Upgrade1" unique_id=36950977]
+layout_mode = 0
+offset_left = 21.0
+offset_top = 12.0
+offset_right = 105.0
+offset_bottom = 35.0
+text = "Upgrade Pickaxe"
+label_settings = SubResource("LabelSettings_agxn6")
+
+[node name="CostLabel" type="Label" parent="MainUI/UpgradeUI/VBoxContainer/Upgrade1" unique_id=514910670]
+layout_mode = 0
+offset_left = 21.0
+offset_top = 41.0
+offset_right = 82.0
+offset_bottom = 64.0
+text = "Cost: 5$"
+label_settings = SubResource("LabelSettings_agxn6")
+
+[node name="QuantityLabel" type="Label" parent="MainUI/UpgradeUI/VBoxContainer/Upgrade1" unique_id=1959301369]
+layout_mode = 0
+offset_left = 192.0
+offset_top = 12.0
+offset_right = 210.0
+offset_bottom = 35.0
+text = "0x"
+label_settings = SubResource("LabelSettings_agxn6")
+
+[node name="UpgradeButton" type="Button" parent="MainUI/UpgradeUI/VBoxContainer/Upgrade1" unique_id=1028380582]
 layout_mode = 0
 offset_left = 272.0
 offset_top = 22.0
@@ -1692,7 +1693,6 @@ text = "pickaxe efficiency: 1p"
 label_settings = SubResource("LabelSettings_agxn6")
 
 [node name="LawUI" type="Panel" parent="MainUI" unique_id=1317705041]
-visible = false
 z_index = 3
 offset_left = 750.0
 offset_right = 1152.0
@@ -1710,20 +1710,20 @@ label_settings = SubResource("LabelSettings_a7rub")
 
 [node name="TaxLabel" type="Label" parent="MainUI/LawUI" unique_id=1948641619]
 layout_mode = 0
-offset_left = 165.0
-offset_top = 164.0
-offset_right = 223.0
-offset_bottom = 190.0
+offset_left = 161.0
+offset_top = 105.0
+offset_right = 219.0
+offset_bottom = 131.0
 tooltip_text = "your tax level which is affects your stability"
 text = "Taxation"
 label_settings = SubResource("LabelSettings_agxn6")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MainUI/LawUI" unique_id=1463778294]
 layout_mode = 0
-offset_left = 40.0
-offset_top = 196.0
-offset_right = 348.0
-offset_bottom = 233.0
+offset_left = 36.0
+offset_top = 137.0
+offset_right = 344.0
+offset_bottom = 174.0
 tooltip_text = "your tax level which is affects your stability"
 
 [node name="Taxation1" type="Button" parent="MainUI/LawUI/HBoxContainer" unique_id=850435041]
@@ -1762,6 +1762,76 @@ button_pressed = true
 text = "Medium"
 
 [node name="Taxation3" type="Button" parent="MainUI/LawUI/HBoxContainer" unique_id=228696715]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+tooltip_text = "your tax level which is affects your stability"
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_a7rub")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_863k2")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_y5plf")
+theme_override_styles/hover = ExtResource("3_a7rub")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_ap273")
+toggle_mode = true
+text = "High"
+
+[node name="MilitaryLabel" type="Label" parent="MainUI/LawUI" unique_id=1943502740]
+layout_mode = 0
+offset_left = 135.0
+offset_top = 214.0
+offset_right = 242.0
+offset_bottom = 240.0
+tooltip_text = "your tax level which is affects your stability"
+text = "Military control"
+label_settings = SubResource("LabelSettings_agxn6")
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="MainUI/LawUI" unique_id=797616602]
+layout_mode = 0
+offset_left = 36.0
+offset_top = 245.0
+offset_right = 344.0
+offset_bottom = 282.0
+tooltip_text = "your tax level which is affects your stability"
+
+[node name="Military1" type="Button" parent="MainUI/LawUI/HBoxContainer3" unique_id=2008791526]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+tooltip_text = "your tax level which is affects your stability"
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_a7rub")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_863k2")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_y5plf")
+theme_override_styles/hover = ExtResource("3_a7rub")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_ap273")
+toggle_mode = true
+text = "Low"
+
+[node name="Military2" type="Button" parent="MainUI/LawUI/HBoxContainer3" unique_id=354914061]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+tooltip_text = "your tax level which is affects your stability"
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_a7rub")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_863k2")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_y5plf")
+theme_override_styles/hover = ExtResource("3_a7rub")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_ap273")
+disabled = true
+toggle_mode = true
+text = "Medium"
+
+[node name="Military3" type="Button" parent="MainUI/LawUI/HBoxContainer3" unique_id=2071164473]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 tooltip_text = "your tax level which is affects your stability"

@@ -3,6 +3,7 @@ extends Node
 signal ui_changed
 
 enum tax_level { low, medium, high}
+enum military_level {low, medium, high}
 
 var treasury: float = 0
 var stability: float = 50.0
@@ -26,8 +27,8 @@ var selfwork_hit: bool = false
 var upgrades: Dictionary = {
 	"ui1": {"type": "cps", "effect": 1, "cost": 15.0, "qty": 0, "costx": 1.6},
 	"ui2": {"type": "ips", "effect": 1, "cost": 50.0, "qty": 0, "costx": 1.6},
-	"ui3": {"type": "hitchance", "effect": 1, "cost": 5.0, "qty": 0, "costx": 1.6},
-	"ui4": {"type": "efficieny", "effect": 1, "cost": 11.0, "qty": 0, "costx": 1.6}
+	"ui3": {"type": "hitchance", "effect": 0.02, "cost": 5.0, "qty": 0, "costx": 1.6},
+	"ui4": {"type": "efficieny", "effect": 0.5, "cost": 11.0, "qty": 0, "costx": 1.6}
 }
 
 var prestige_upgrades: Dictionary = {
@@ -51,6 +52,7 @@ var incident_data: Dictionary = {
 }
 
 var current_tax: tax_level = tax_level.medium
+var current_military: military_level = military_level.medium
 
 const tax_conf = {
 	tax_level.low: {
@@ -61,6 +63,18 @@ const tax_conf = {
 	},
 	tax_level.high: {
 		"ips_mult": 1.2
+	}
+}
+
+const military_conf = {
+	military_level.low: {
+		"ips_mult": 1.0
+	},
+	military_level.medium: {
+		"ips_mult": 0.3
+	},
+	military_level.high: {
+		"ips_mult": 0.1
 	}
 }
 
@@ -142,7 +156,7 @@ func get_ips() -> int:
 	if upgrades["ui2"]["qty"] <= 0:
 		return 0
 	var base: int = upgrades["ui2"]["qty"] * upgrades["ui2"]["effect"]
-	var mult: float = float(prestige) * pow(prestige_upgrades["p2"]["effect"], prestige_upgrades["p2"]["qty"]) * stability_penalty() * get_tax_mult()
+	var mult: float = float(prestige) * pow(prestige_upgrades["p2"]["effect"], prestige_upgrades["p2"]["qty"]) * stability_penalty() * get_tax_mult() * get_military_mult()
 	var tree_mult: float = 1.0
 	if has_tree("open_market"):
 		print("yess")
@@ -152,6 +166,14 @@ func get_ips() -> int:
 	if has_tree("give_absolute_freedom"):
 		tree_mult *= 1.4
 	return int(round(base * mult * tree_mult))
+	
+func get_hitchance() -> float:
+	var base: float = 0.4 + upgrades["ui3"]["qty"] * upgrades["ui3"]["effect"]
+	return base
+	
+func get_efficiency() -> float:
+	var base: float = 1.0 + upgrades["ui4"]["qty"] * upgrades["ui4"]["effect"]
+	return base
 	
 func buy_upgrade(id: String) -> bool:
 	var u: Dictionary = upgrades[id]
@@ -243,6 +265,23 @@ func tax_penalty() -> void:
 		Events.stability -= 0.6
 	elif Events.current_tax == Events.tax_level.high:
 		Events.stability -= 1.2
+		
+func set_military_level(lvl: military_level) -> void:
+	if current_military == lvl:
+		return
+	current_military = lvl
+	ui_changed.emit()
+		
+func get_military_mult() -> float:
+	return float(military_conf[current_military]["ips_mult"])
+	
+func military_penalty() -> void:
+	if Events.current_military == Events.military_level.low:
+		Events.stability += 0.2
+	elif Events.current_military == Events.military_level.medium:
+		Events.stability += 0.6
+	elif Events.current_military == Events.military_level.high:
+		Events.stability += 1.2
 	
 func can_choose_tree(id: String) -> bool:
 	var data: Dictionary = trees[id]

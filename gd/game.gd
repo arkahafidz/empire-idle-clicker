@@ -94,6 +94,16 @@ extends CanvasLayer
 		"btn": $UpgradeUI/VBoxContainer/Upgrade2/UpgradeButton,
 		"qty": $UpgradeUI/VBoxContainer/Upgrade2/QuantityLabel,
 		"cost": $UpgradeUI/VBoxContainer/Upgrade2/CostLabel
+	},
+	"ui3": {
+		"btn": $UpgradeUI/VBoxContainer/Upgrade3/UpgradeButton,
+		"qty": $UpgradeUI/VBoxContainer/Upgrade3/QuantityLabel,
+		"cost": $UpgradeUI/VBoxContainer/Upgrade3/CostLabel
+	},
+	"ui4": {
+		"btn": $UpgradeUI/VBoxContainer/Upgrade4/UpgradeButton,
+		"qty": $UpgradeUI/VBoxContainer/Upgrade4/QuantityLabel,
+		"cost": $UpgradeUI/VBoxContainer/Upgrade4/CostLabel
 	}
 }
 
@@ -120,6 +130,12 @@ extends CanvasLayer
 	$LawUI/HBoxContainer/Taxation1,
 	$LawUI/HBoxContainer/Taxation2,
 	$LawUI/HBoxContainer/Taxation3
+]
+
+@onready var military_buttons: Array[Button] = [
+	$LawUI/HBoxContainer3/Military1,
+	$LawUI/HBoxContainer3/Military2,
+	$LawUI/HBoxContainer3/Military3
 ]
 
 @onready var tree_buttons = {
@@ -250,6 +266,7 @@ func _ready() -> void:
 		
 	Events.ui_changed.connect(refresh_all_ui)
 	setup_tax_buttos()
+	setup_military_buttons()
 	refresh_all_ui()
 	
 	await get_tree().create_timer(2.0).timeout
@@ -292,6 +309,7 @@ func _physics_process(delta: float) -> void:
 		Events.tree_stability_penalty()
 		Events.advisor_effect()
 		Events.tax_penalty()
+		Events.military_penalty()
 		check_winlose()
 		if ips > 0:
 			Events.treasury += ips
@@ -330,11 +348,11 @@ func selfwork() -> void:
 		tween.tween_property(work_button, "scale", Vector2(1., 1), 0.1)
 		
 		var total_gained = 0
-		Events.selfwork_stone_durability -= Events.selfwork_pickaxe_damage
+		Events.selfwork_stone_durability -= Events.get_efficiency()
 		stone_dur.value = Events.selfwork_stone_durability
 		if Events.selfwork_stone_durability <= 0.0:
 			Events.selfwork_stone_durability = 5.0
-			if randf() <= Events.selfwork_chance:
+			if randf() <= Events.get_hitchance():
 				total_gained = Events.get_cps() * current_combo
 				Events.treasury += total_gained
 				spawn_floating_income(total_gained)
@@ -369,15 +387,20 @@ func spawn_floating_income(type: int) -> void:
 	tween_opa.tween_property(dup, "modulate:a", 0.0, 3.0)
 	await tween.finished
 	dup.queue_free()
-	
+		
 func spawn_floating_label() -> void:
 	var dup = stone_label.duplicate()
 	stone_label.get_parent().add_child(dup)
+	dup.position = Vector2(randi_range(400, 450), randi_range(500, 550))
 	if Events.selfwork_hit == true:
 		dup.text = "hit"
 	elif Events.selfwork_hit == false:
 		dup.text = "miss"
-	await get_tree().create_timer(1.0).timeout
+	var tween = create_tween()
+	var tween_opa = create_tween()
+	tween.tween_property(dup, "position:y", 300, 3.0)
+	tween_opa.tween_property(dup, "modulate:a", 0.0, 3.0)
+	await tween.finished
 	dup.queue_free()
 	
 func trigger_incident_ui() -> void:
@@ -454,8 +477,8 @@ func refresh_all_ui() -> void:
 		tier_progress.value = Events.prestige
 		open_tier.text = "Tier: " + str(Events.prestige)
 		tier_empire_label.text = "Tier: " + str(Events.prestige)
-		chance_work_label.text = "pickaxe chance hit: %" + str(Events.selfwork_chance * 100.0)
-		efficiency_work_label.text = "pickaxe efficiency: " + str(Events.selfwork_pickaxe_damage)
+		chance_work_label.text = "pickaxe chance hit: %" + str(Events.get_hitchance() * 100.0)
+		efficiency_work_label.text = "pickaxe efficiency: " + str(Events.get_efficiency())
 		
 		if Events.treasury >= 3.0:
 			infolabel_stab_one.text = "Cost: $" + str(stabilize_cost)
@@ -596,6 +619,26 @@ func sync_tax_buttons() -> void:
 	for a in range(tax_buttons.size()):
 		var btn = tax_buttons[a]
 		var is_active = (lvls[a] == Events.current_tax)
+		btn.set_pressed_no_signal(is_active)
+		btn.disabled = is_active
+		
+func setup_military_buttons() -> void:
+	var lvls = [Events.military_level.low, Events.military_level.medium, Events.military_level.high]
+	for a in range(military_buttons.size()):
+		var btn = military_buttons[a]
+		var lvl: Events.military_level = lvls[a]
+		btn.toggle_mode = true
+		btn.pressed.connect(func() -> void:
+			Events.set_military_level(lvl)
+			sync_military_buttons()
+			)
+	sync_military_buttons()
+
+func sync_military_buttons() -> void:
+	var lvls = [Events.military_level.low, Events.military_level.medium, Events.military_level.high]
+	for a in range(military_buttons.size()):
+		var btn = military_buttons[a]
+		var is_active = (lvls[a] == Events.current_military)
 		btn.set_pressed_no_signal(is_active)
 		btn.disabled = is_active
 
