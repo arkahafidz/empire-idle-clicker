@@ -149,12 +149,12 @@ var claimed_milestones: Array[String] = []
 const milestones = {
 	"m1": {
 		"type": "treasury",
-		"target": 1000.0,
+		"target": 10.0,
 		"rewards": 525.0
 	},
 	"m2": {
 		"type": "treasury",
-		"target": 10000.0,
+		"target": 100.0,
 		"rewards": 4999.0
 	}
 }
@@ -425,6 +425,31 @@ func claim_milestone(id: String) -> bool:
 	treasury += float(milestones[id].get("rewards", 0.0))
 	ui_changed.emit()
 	return true
+	
+func get_bulk_cost(base: float, mult: float, count: int) -> float:
+	if count <= 0:
+		return 0.0
+	if is_equal_approx(mult, 1.0):
+		return base * float(count)
+	return base * (pow(mult, count) - 1.0)  / (mult - 1.0)
+	
+func buy_upgrade_bulk(id: String, amount: int) -> int:
+	if not upgrades.has(id):
+		return 0
+	var u: Dictionary = upgrades[id]
+	var base = float(u["cost"])
+	var mult = float(u["costx"])
+	
+	var qty = amount
+	
+	var total_cost = get_bulk_cost(base, mult, qty)
+	if treasury < total_cost:
+		return 0
+	treasury -= total_cost
+	u["qty"] += qty
+	u["cost"] = base * pow(mult, qty)
+	ui_changed.emit()
+	return qty
 	
 func reset_the_whole_game() -> void:
 	Savemanager.delete_data()

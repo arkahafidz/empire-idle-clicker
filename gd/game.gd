@@ -86,22 +86,26 @@ extends CanvasLayer
 	"ui1": {
 		"btn": $UpgradeUI/VBoxContainer/Upgrade1/UpgradeButton,
 		"qty": $UpgradeUI/VBoxContainer/Upgrade1/QuantityLabel,
-		"cost": $UpgradeUI/VBoxContainer/Upgrade1/CostLabel
+		"cost": $UpgradeUI/VBoxContainer/Upgrade1/CostLabel,
+		"bulk": $UpgradeUI/VBoxContainer/Upgrade1/BulkEdit
 	},
 	"ui2": {
 		"btn": $UpgradeUI/VBoxContainer/Upgrade2/UpgradeButton,
 		"qty": $UpgradeUI/VBoxContainer/Upgrade2/QuantityLabel,
-		"cost": $UpgradeUI/VBoxContainer/Upgrade2/CostLabel
+		"cost": $UpgradeUI/VBoxContainer/Upgrade2/CostLabel,
+		"bulk": $UpgradeUI/VBoxContainer/Upgrade2/BulkEdit
 	},
 	"ui3": {
 		"btn": $UpgradeUI/VBoxContainer/Upgrade3/UpgradeButton,
 		"qty": $UpgradeUI/VBoxContainer/Upgrade3/QuantityLabel,
-		"cost": $UpgradeUI/VBoxContainer/Upgrade3/CostLabel
+		"cost": $UpgradeUI/VBoxContainer/Upgrade3/CostLabel,
+		"bulk": $UpgradeUI/VBoxContainer/Upgrade3/BulkEdit
 	},
 	"ui4": {
 		"btn": $UpgradeUI/VBoxContainer/Upgrade4/UpgradeButton,
 		"qty": $UpgradeUI/VBoxContainer/Upgrade4/QuantityLabel,
-		"cost": $UpgradeUI/VBoxContainer/Upgrade4/CostLabel
+		"cost": $UpgradeUI/VBoxContainer/Upgrade4/CostLabel,
+		"bulk": $UpgradeUI/VBoxContainer/Upgrade34/BulkEdit
 	}
 }
 
@@ -123,7 +127,7 @@ extends CanvasLayer
 		"btn": $MilestoneUI/VBoxContainer/Milestone1/ClaimButton
 	},
 	"m2": {
-		"btn": $MilestoneUI/VBoxContainer/Milestone1/ClaimButton
+		"btn": $MilestoneUI/VBoxContainer/Milestone2/ClaimButton
 	}
 }
 
@@ -204,7 +208,8 @@ func _ready() -> void:
 	for id in upgrade_ui:
 		var btn = upgrade_ui[id]["btn"]
 		btn.pressed.connect(func() -> void:
-			if Events.buy_upgrade(id):
+			var amt = get_bulk_amount(id)
+			if Events.buy_upgrade_bulk(id, amt):
 				play_sfx(upgrade_sfx)
 			)
 			
@@ -501,8 +506,11 @@ func refresh_all_ui() -> void:
 		for id in upgrade_ui:
 			var u: Dictionary = Events.upgrades[id]
 			var ui: Dictionary = upgrade_ui[id]
+			var amt = get_bulk_amount(id)
+			var qty = amt
+			var cost = Events.get_bulk_cost(float(u["cost"]), float(u["costx"]), qty)
 			ui["qty"].text = "x" + str(u["qty"])
-			ui["cost"].text = "Cost: $" + str(int(u["cost"]))
+			ui["cost"].text = "Cost: $" + str(cost)
 			
 		for id in p_upgrade_ui:
 			var u: Dictionary = Events.prestige_upgrades[id]
@@ -775,3 +783,15 @@ func build_tree_lines() -> void:
 			line.add_point(end)
 			
 			tree_lines.add_child(line)
+			
+func get_bulk_amount(id: String) -> int:
+	var bulk = upgrade_ui[id].get("bulk")
+	if bulk == null:
+		return 1
+	var raw = bulk.text.strip_edges().to_lower()
+	if raw == "" or raw == "max":
+		return -1
+	if not raw.is_valid_int():
+		return 1
+	var val = raw.to_int()
+	return 1 if val <= 0 else val
