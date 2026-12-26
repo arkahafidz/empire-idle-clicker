@@ -14,9 +14,6 @@ extends CanvasLayer
 @onready var incidents_label: Label = $IncidentsUI/IncidentsUI
 @onready var stability_label: Label = $StatsUI/StabilityLabel
 @onready var stabilize_button: Button = $OverviewUI/StabilizeButton
-@onready var o_treasury_label: Label = $OverviewUI/VBoxContainer/TreasuryLabel
-@onready var o_income_label: Label = $OverviewUI/VBoxContainer/IncomeLabel
-@onready var o_stability_label: Label = $OverviewUI/VBoxContainer/StabilityLabel
 @onready var combo_label: Label = $ComboLabel
 @onready var combo_progress: ProgressBar = $ComboProgress
 @onready var open_tree: Button = $OverviewUI/OpenTreeButton
@@ -62,6 +59,11 @@ extends CanvasLayer
 @onready var gi_label: Label = $OverviewUI/GIPanel/Label
 @onready var expenses_label: Label = $OverviewUI/ExpensesPanel/Label
 @onready var ni_label: Label = $OverviewUI/NIPanel/Label
+@onready var tree_confirm_panel: Panel = $TreeUI/TreeConfirmUI
+@onready var tree_confirm_close: Button = $TreeUI/TreeConfirmUI/CancelButton
+@onready var tree_confirm_research: Button = $TreeUI/TreeConfirmUI/ResearchButton
+@onready var tree_confirm_title: Label = $TreeUI/TreeConfirmUI/TitleLabel
+@onready var tree_confirm_desc: Label = $TreeUI/TreeConfirmUI/InfoLabel
 
 @onready var tier_empire1: Node2D = $Empire/Tier1
 @onready var tier_empire2: Node2D = $Empire/Tier2
@@ -203,6 +205,8 @@ var last_mouse_pos: Vector2 = Vector2.ZERO
 var sfx_bus: int
 var bgm_bus: int
 
+var selected_tree_id: String = ""
+
 func _ready() -> void:
 	sfx_bus = AudioServer.get_bus_index("SFX")
 	bgm_bus = AudioServer.get_bus_index("BGM")
@@ -254,12 +258,11 @@ func _ready() -> void:
 		tree_panel.visible = false
 		)
 	tree_viewport.gui_input.connect(on_tree_input)
+	tree_confirm_close.pressed.connect(close_tree_confirm)
+	tree_confirm_research.pressed.connect(confirm_tree_research)
 	for id in tree_buttons:
 		var btn: Button = tree_buttons[id]
-		btn.pressed.connect(func() -> void:
-			if Events.tree_research_started == false:
-				Events.choose_tree(id)
-				)
+		btn.pressed.connect(open_tree_confirm.bind(id))
 	
 	cancel_tree_research.pressed.connect(func() -> void: 
 		Events.cancel_tree_research()
@@ -840,4 +843,26 @@ func set_sfx_volume(value: float) -> void:
 	
 func set_bgm_volume(value: float) -> void:
 	AudioServer.set_bus_volume_db(bgm_bus, linear_to_db(value))
+	
+func open_tree_confirm(id: String) -> void:
+	if Events.tree_research_started or Events.unlocked_tree.has(id):
+		return
+	var data: Dictionary = Events.trees.get(id, {})
+	
+	selected_tree_id = id
+	tree_confirm_title.text = str(data.get("name", id))
+	tree_confirm_desc.text = str(data.get("desc", ""))
+	
+	var can_pick = Events.can_choose_tree(id)
+	tree_confirm_research.disabled = can_pick == false
+	tree_confirm_panel.visible = true
+	
+func close_tree_confirm() -> void:
+	selected_tree_id = ""
+	tree_confirm_panel.visible = false
+	
+func confirm_tree_research() -> void:
+	if Events.choose_tree(selected_tree_id):
+		close_tree_confirm()
+		refresh_all_ui()
 	

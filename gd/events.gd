@@ -87,18 +87,21 @@ var researching_tree_id: String = ""
 const trees = {
 	"open_market": {
 		"name": "embrace open market",
+		"desc": "the power of market, we believe it will brings the good for our empire's future",
 		"path": "A",
 		"requires": [],
 		"excludes": []
 	},	
 	"invest_economy": {
 		"name": "invest on economy",
+		"desc": "the power of market, we believe it will brings the good for our empire's future",
 		"path": "A",
 		"requires": ["open_market"],
 		"excludes": []
 	},
 	"give_absolute_freedom": {
 		"name": "give absolute freedom for market",
+		"desc": "the power of market, we believe it will brings the good for our empire's future",
 		"path": "A",
 		"requires": ["invest_economy"],
 		"excludes": []
@@ -106,18 +109,21 @@ const trees = {
 	
 	"empire_control": {
 		"name": "tightens empire control",
+		"desc": "the power of market, we believe it will brings the good for our empire's future",
 		"path": "B",
 		"requires": [],
 		"excludes": ["open_market"]
 	},
 	"media_control": {
 		"name": "pursue media control",
+		"desc": "the power of market, we believe it will brings the good for our empire's future",
 		"path": "B",
 		"requires": ["empire_control"],
 		"excludes": []
 	},
 	"proclaim_military": {
 		"name": "proclaim military state",
+		"desc": "the power of market, we believe it will brings the good for our empire's future",
 		"path": "B",
 		"requires": ["media_control"],
 		"excludes": []

@@ -199,6 +199,22 @@ corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ydd80"]
+bg_color = Color(0.86743283, 0.64337033, 0.3577951, 1)
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xxyn0"]
+bg_color = Color(0.9129633, 0.702116, 0.44040745, 1)
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k0c2n"]
 bg_color = Color(0, 0, 0, 1)
 
@@ -2535,7 +2551,6 @@ label_settings = SubResource("LabelSettings_8wxc5")
 horizontal_alignment = 1
 
 [node name="TreeUI" type="Panel" parent="MainUI" unique_id=920759205]
-visible = false
 z_index = 3
 offset_left = 102.0
 offset_top = 173.0
@@ -2546,8 +2561,9 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_8wxc5")
 [node name="Control" type="Control" parent="MainUI/TreeUI" unique_id=720758541]
 clip_contents = true
 layout_mode = 1
+anchor_top = -0.0028818436
 anchor_right = 1.0005764
-anchor_bottom = 1.0
+anchor_bottom = 0.9971182
 mouse_filter = 1
 metadata/_edit_use_anchors_ = true
 
@@ -2777,6 +2793,94 @@ theme_override_styles/hover = ExtResource("3_a7rub")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_y0fpc")
 text = "research"
 metadata/_edit_use_anchors_ = true
+
+[node name="TreeConfirmUI" type="Panel" parent="MainUI/TreeUI" unique_id=1656874498]
+visible = false
+z_index = 3
+layout_mode = 0
+offset_left = 64.0
+offset_top = 60.0
+offset_right = 431.7143
+offset_bottom = 287.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_ydd80")
+
+[node name="Panel" type="Panel" parent="MainUI/TreeUI/TreeConfirmUI" unique_id=206894003]
+z_index = 3
+layout_mode = 0
+offset_left = 32.0
+offset_top = 36.0
+offset_right = 331.0
+offset_bottom = 153.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_xxyn0")
+
+[node name="CancelButton" type="Button" parent="MainUI/TreeUI/TreeConfirmUI" unique_id=310879444]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 0
+offset_left = 200.0
+offset_top = 184.0
+offset_right = 272.0
+offset_bottom = 214.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_a7rub")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_863k2")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_y5plf")
+theme_override_styles/hover = ExtResource("3_a7rub")
+theme_override_styles/disabled = ExtResource("5_8kplt")
+text = "cancel"
+
+[node name="ResearchButton" type="Button" parent="MainUI/TreeUI/TreeConfirmUI" unique_id=1200452738]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 0
+offset_left = 99.0
+offset_top = 184.0
+offset_right = 171.0
+offset_bottom = 214.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_a7rub")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_863k2")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_y5plf")
+theme_override_styles/hover = ExtResource("3_a7rub")
+theme_override_styles/disabled = ExtResource("5_8kplt")
+text = "research"
+
+[node name="TitleLabel" type="Label" parent="MainUI/TreeUI/TreeConfirmUI" unique_id=916093136]
+z_index = 3
+layout_mode = 0
+offset_left = 47.0
+offset_top = 7.0
+offset_right = 324.0
+offset_bottom = 33.0
+text = "embrace open market"
+label_settings = SubResource("LabelSettings_ao1ln")
+
+[node name="InfoLabel" type="Label" parent="MainUI/TreeUI/TreeConfirmUI" unique_id=78392357]
+z_index = 3
+layout_mode = 0
+offset_left = 37.0
+offset_top = 43.0
+offset_right = 324.0
+offset_bottom = 140.0
+text = "the power of market, we believe it will brings the good for our empire's future"
+label_settings = SubResource("LabelSettings_ao1ln")
+autowrap_mode = 3
+
+[node name="CostLabel" type="Label" parent="MainUI/TreeUI/TreeConfirmUI" unique_id=151589442]
+z_index = 3
+layout_mode = 0
+offset_left = 117.0
+offset_top = 153.0
+offset_right = 149.0
+offset_bottom = 179.0
+text = "$1/s"
+label_settings = SubResource("LabelSettings_ao1ln")
 
 [node name="CloseButton" type="Button" parent="MainUI/TreeUI" unique_id=1186318028]
 custom_minimum_size = Vector2(0, 30)
