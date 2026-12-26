@@ -159,7 +159,7 @@ const milestones = {
 	}
 }
 
-func get_cps() -> int:
+func get_cps() -> float:
 	var base: int = 1 + upgrades["ui1"]["qty"] * upgrades["ui1"]["effect"]
 	var mult: float = float(prestige) * pow(prestige_upgrades["p1"]["effect"], prestige_upgrades["p1"]["qty"])
 	var tree_mult: float = 1.0
@@ -167,20 +167,27 @@ func get_cps() -> int:
 		tree_mult *= 1.5
 	return int(round(base * mult * tree_mult))
 	
-func get_ips() -> int:
-	if upgrades["ui2"]["qty"] <= 0:
-		return 0
+func get_gross_income() -> float:
 	var base: int = upgrades["ui2"]["qty"] * upgrades["ui2"]["effect"]
-	var mult: float = float(prestige) * pow(prestige_upgrades["p2"]["effect"], prestige_upgrades["p2"]["qty"]) * stability_penalty() * get_tax_mult() * get_military_mult()
-	var tree_mult: float = 1.0
+	var p_mult: float = float(prestige) * pow(prestige_upgrades["p2"]["effect"], prestige_upgrades["p2"]["qty"])
+	return round(base * p_mult)
+	
+func get_income_mult() -> float:
+	var mult: float = stability_penalty() * get_tax_mult() * get_military_mult()
 	if has_tree("open_market"):
 		print("yess")
-		tree_mult *= 1.1
+		mult *= 1.1
 	if has_tree("invest_economy"):
-		tree_mult *= 1.2
+		mult *= 1.2
 	if has_tree("give_absolute_freedom"):
-		tree_mult *= 1.4
-	return int(round(base * mult * tree_mult))
+		mult *= 1.4
+	return mult
+	
+func get_ips() -> float:
+	return round(get_gross_income() * get_income_mult())
+	
+func get_expenses() -> float:
+	return get_gross_income() - get_ips()
 	
 func get_hitchance() -> float:
 	var base: float = 0.4 + upgrades["ui3"]["qty"] * upgrades["ui3"]["effect"]

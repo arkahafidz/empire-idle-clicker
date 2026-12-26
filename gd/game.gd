@@ -59,6 +59,9 @@ extends CanvasLayer
 @onready var settings_panel: Panel = $SettingsUI
 @onready var sfx_slider: HSlider = $SettingsUI/SFXSlider
 @onready var bgm_slider: HSlider = $SettingsUI/BGMSlider
+@onready var gi_label: Label = $OverviewUI/GIPanel/Label
+@onready var expenses_label: Label = $OverviewUI/ExpensesPanel/Label
+@onready var ni_label: Label = $OverviewUI/NIPanel/Label
 
 @onready var tier_empire1: Node2D = $Empire/Tier1
 @onready var tier_empire2: Node2D = $Empire/Tier2
@@ -512,14 +515,14 @@ func refresh_all_ui() -> void:
 		cps_label.text = "Income per click: $" + Events.format_number(Events.get_cps() * current_combo)
 		rebirth_cost_label.text = "Cost: $" + str(Events.prestige_cost) + " & Stability >= 75%"
 		stability_label.text = "%.1f%%" % Events.stability
-		o_treasury_label.text = "Empire's Treasury: $" + Events.format_number(Events.treasury)
-		o_income_label.text = "Empire's Income: $" + Events.format_number(Events.get_ips())
-		o_stability_label.text = "Empire's Stability: %.1f%%" % Events.stability
 		tier_progress.value = Events.prestige
 		open_tier.text = "Tier: " + str(Events.prestige)
 		tier_empire_label.text = "Tier: " + str(Events.prestige)
 		chance_work_label.text = "pickaxe chance hit: %" + str(Events.get_hitchance() * 100.0)
 		efficiency_work_label.text = "pickaxe efficiency: " + str(Events.get_efficiency())
+		gi_label.text = "$" + str(Events.get_gross_income())
+		expenses_label.text = "$" + str(Events.get_expenses())
+		ni_label.text = "$" + str(Events.get_ips())
 		
 		if Events.treasury >= 3.0:
 			infolabel_stab_one.text = "Cost: $" + str(stabilize_cost)
