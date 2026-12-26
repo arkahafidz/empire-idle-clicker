@@ -197,7 +197,16 @@ var tree_zoom_level: float = 1.0
 var is_panning: bool = false
 var last_mouse_pos: Vector2 = Vector2.ZERO
 
+var sfx_bus: int
+var bgm_bus: int
+
 func _ready() -> void:
+	sfx_bus = AudioServer.get_bus_index("SFX")
+	bgm_bus = AudioServer.get_bus_index("BGM")
+	sfx_slider.value = db_to_linear(AudioServer.get_bus_volume_db(sfx_bus))
+	bgm_slider.value = db_to_linear(AudioServer.get_bus_volume_db(bgm_bus))
+	sfx_slider.value_changed.connect(set_sfx_volume)
+	bgm_slider.value_changed.connect(set_bgm_volume)
 	asp.play()
 	for key in nav_buttons:
 		nav_buttons[key].pressed.connect(show_panel.bind(key))
@@ -523,14 +532,29 @@ func refresh_all_ui() -> void:
 			var amt = get_bulk_amount(id)
 			var qty = amt
 			var cost = Events.get_bulk_cost(float(u["cost"]), float(u["costx"]), qty)
+			var can_afford = Events.treasury >= cost
 			ui["qty"].text = "x" + str(u["qty"])
-			ui["cost"].text = "Cost: $" + str(cost)
+			ui["btn"].disabled = not can_afford
+			if can_afford == true:
+				ui["cost"].text = "Cost: $" + Events.format_number(cost)
+				ui["btn"].text = "Upgrade"
+			else:
+				ui["cost"].text = "Cost: $" + Events.format_number(cost)
+				ui["btn"].text = "not enough"
 			
 		for id in p_upgrade_ui:
 			var u: Dictionary = Events.prestige_upgrades[id]
 			var ui: Dictionary = p_upgrade_ui[id]
+			var cost = int(u["cost"])
+			var can_afford = Events.prestige_points >= cost
 			ui["qty"].text = "x" + str(u["qty"])
-			ui["cost"].text = "Cost: " + str(int(u["cost"])) + " PP"
+			ui["btn"].disabled = not can_afford
+			if can_afford == true:
+				ui["cost"].text = "Cost: " + Events.format_number(cost) + " PP"
+				ui["btn"].text = "Upgrade"
+			else:
+				ui["cost"].text = "Cost: " + Events.format_number(cost) + " PP"
+				ui["btn"].text = "not enough"
 		
 		for id in tree_buttons:
 			var btn: Button = tree_buttons[id]
@@ -807,3 +831,10 @@ func get_bulk_amount(id: String) -> int:
 		return 1
 	var val = raw.to_int()
 	return 1 if val <= 0 else val
+
+func set_sfx_volume(value: float) -> void:
+	AudioServer.set_bus_volume_db(sfx_bus, linear_to_db(value))
+	
+func set_bgm_volume(value: float) -> void:
+	AudioServer.set_bus_volume_db(bgm_bus, linear_to_db(value))
+	
