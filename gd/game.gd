@@ -68,6 +68,7 @@ extends CanvasLayer
 @onready var s_milestone_label: Label = $SMilestoneUI/MilestoneLabel
 @onready var s_progress: ProgressBar = $SMilestoneUI/ProgressBar
 @onready var population_label: Label = $StatsUI/PopulationLabel
+@onready var food_label: Label = $StatsUI/FoodLabel
 
 @onready var people: Node2D = $People
 @onready var person: Node2D = $People/Person
@@ -371,6 +372,7 @@ func _physics_process(delta: float) -> void:
 		Events.advisor_effect()
 		Events.tax_penalty()
 		Events.military_penalty()
+		Events.res_food_penalty()
 		check_winlose()
 		if ips > 0:
 			Events.treasury += ips
@@ -378,6 +380,7 @@ func _physics_process(delta: float) -> void:
 			refresh_all_ui()
 		if Events.stability > 100:
 			Events.stability = 100
+		Events.res_food += Events.get_res_food()
 			
 	if Events.tree_research_started == true:
 		Events.tick_research(delta)
@@ -547,7 +550,7 @@ func refresh_all_ui() -> void:
 	if Events.game_running == true:
 		treasury_label.text = "$" + Events.format_number(Events.treasury)
 		income_ps_label.text = "$" + Events.format_number(Events.get_ips()) + "/s"
-		rebirth_label_stats.text = "Prestige Points: " + str(Events.prestige_points)
+		rebirth_label_stats.text = "PP: " + str(Events.prestige_points)
 		cps_label.text = "Income per click: $" + Events.format_number(Events.get_cps() * current_combo)
 		rebirth_cost_label.text = "Cost: $" + str(Events.prestige_cost) + " & Stability >= 75%"
 		stability_label.text = "%.1f%%" % Events.stability
@@ -560,6 +563,7 @@ func refresh_all_ui() -> void:
 		expenses_label.text = "$" + str(Events.get_expenses())
 		ni_label.text = "$" + str(Events.get_ips())
 		population_label.text = "👥" + Events.format_number(Events.population)
+		food_label.text = Events.format_number(Events.res_food)
 		
 		if Events.treasury >= 3.0:
 			infolabel_stab_one.text = "Cost: $" + str(stabilize_cost)
@@ -935,13 +939,15 @@ func confirm_tree_research() -> void:
 		refresh_all_ui()
 	
 func spawn_person() -> void:
-	var dup = person.duplicate()
-	people.get_parent().add_child(dup)
-	dup.visible = true
-	dup.position.x = randi_range(-50, 450)
-	var tween = create_tween()
-	var tween_opa = create_tween()
-	tween_opa.tween_property(dup, "modulate:a", 1.0, 1.0)
-	tween.tween_property(dup, "position:x", randi_range(-50, 450), 10.0)
-	await tween.finished
-	dup.queue_free()
+	var g = people.get_child_count()
+	if g < Events.population * 0.1:
+		var dup = person.duplicate()
+		people.get_parent().add_child(dup)
+		dup.visible = true
+		dup.position.x = randi_range(-50, 450)
+		var tween = create_tween()
+		var tween_opa = create_tween()
+		tween_opa.tween_property(dup, "modulate:a", 1.0, 1.0)
+		tween.tween_property(dup, "position:x", randi_range(-50, 450), 10.0)
+		await tween.finished
+		dup.queue_free()

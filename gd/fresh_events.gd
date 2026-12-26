@@ -3,12 +3,16 @@ extends Node
 signal ui_changed
 
 enum tax_level { low, medium, high}
+enum military_level {low, medium, high}
 
 var treasury: float = 0
 var stability: float = 50.0
 var prestige: int = 1
 var prestige_cost: float = 50000.0
 var prestige_points: int = 0
+var population: int = 100
+
+var res_food: float = 0
 
 const offline_min = 60.0
 const offline_max = 14400
@@ -18,9 +22,16 @@ var pending_offline = 0
 var game_running: bool = true
 var current_event_id: int = 0
 
+var selfwork_chance: float = 0.2
+var selfwork_pickaxe_damage: float = 1.0
+var selfwork_stone_durability: float = 5.0
+var selfwork_hit: bool = false
+
 var upgrades: Dictionary = {
 	"ui1": {"type": "cps", "effect": 1, "cost": 15.0, "qty": 0, "costx": 1.6},
-	"ui2": {"type": "ips", "effect": 1, "cost": 50.0, "qty": 0, "costx": 1.6}
+	"ui2": {"type": "ips", "effect": 1, "cost": 50.0, "qty": 0, "costx": 1.6},
+	"ui3": {"type": "hitchance", "effect": 0.02, "cost": 5.0, "qty": 0, "costx": 1.6},
+	"ui4": {"type": "efficieny", "effect": 0.5, "cost": 11.0, "qty": 0, "costx": 1.6}
 }
 
 var prestige_upgrades: Dictionary = {
@@ -44,6 +55,7 @@ var incident_data: Dictionary = {
 }
 
 var current_tax: tax_level = tax_level.medium
+var current_military: military_level = military_level.medium
 
 const tax_conf = {
 	tax_level.low: {
@@ -57,6 +69,18 @@ const tax_conf = {
 	}
 }
 
+const military_conf = {
+	military_level.low: {
+		"ips_mult": 1.0
+	},
+	military_level.medium: {
+		"ips_mult": 0.3
+	},
+	military_level.high: {
+		"ips_mult": 0.1
+	}
+}
+
 var unlocked_tree: Array[String] = []
 
 var tree_research_time: float = 0.0
@@ -66,18 +90,27 @@ var researching_tree_id: String = ""
 const trees = {
 	"open_market": {
 		"name": "embrace open market",
+		"desc": "the power of market, we believe it will brings the good for our empire's future",
+		"effect": "stability +0.1s
+		",
 		"path": "A",
 		"requires": [],
 		"excludes": []
 	},	
 	"invest_economy": {
 		"name": "invest on economy",
+		"desc": "the power of market, we believe it will brings the good for our empire's future",
+		"effect": "stability +0.1s
+		",
 		"path": "A",
 		"requires": ["open_market"],
 		"excludes": []
 	},
 	"give_absolute_freedom": {
 		"name": "give absolute freedom for market",
+		"desc": "the power of market, we believe it will brings the good for our empire's future",
+		"effect": "stability +0.1s
+		",
 		"path": "A",
 		"requires": ["invest_economy"],
 		"excludes": []
@@ -85,18 +118,27 @@ const trees = {
 	
 	"empire_control": {
 		"name": "tightens empire control",
+		"desc": "the power of market, we believe it will brings the good for our empire's future",
+		"effect": "stability +0.1s
+		",
 		"path": "B",
 		"requires": [],
 		"excludes": ["open_market"]
 	},
 	"media_control": {
 		"name": "pursue media control",
+		"desc": "the power of market, we believe it will brings the good for our empire's future",
+		"effect": "stability +0.2s
+		",
 		"path": "B",
 		"requires": ["empire_control"],
 		"excludes": []
 	},
 	"proclaim_military": {
 		"name": "proclaim military state",
+		"desc": "the power of market, we believe it will brings the good for our empire's future",
+		"effect": "stability +0.1s
+		",
 		"path": "B",
 		"requires": ["media_control"],
 		"excludes": []
@@ -123,7 +165,24 @@ const advisors = {
 	}
 }
 
-func get_cps() -> int:
+var claimed_milestones: Array[String] = []
+
+const milestones = {
+	"m1": {
+		"title": "First $1K!",
+		"type": "treasury",
+		"target": 10.0,
+		"rewards": 525.0
+	},
+	"m2": {
+		"title": "First $10K!",
+		"type": "treasury",
+		"target": 20000.0,
+		"rewards": 4999.0
+	}
+}
+
+func get_cps() -> float:
 	var base: int = 1 + upgrades["ui1"]["qty"] * upgrades["ui1"]["effect"]
 	var mult: float = float(prestige) * pow(prestige_upgrades["p1"]["effect"], prestige_upgrades["p1"]["qty"])
 	var tree_mult: float = 1.0
@@ -131,20 +190,39 @@ func get_cps() -> int:
 		tree_mult *= 1.5
 	return int(round(base * mult * tree_mult))
 	
-func get_ips() -> int:
-	if upgrades["ui2"]["qty"] <= 0:
-		return 0
+func get_gross_income() -> float:
 	var base: int = upgrades["ui2"]["qty"] * upgrades["ui2"]["effect"]
-	var mult: float = float(prestige) * pow(prestige_upgrades["p2"]["effect"], prestige_upgrades["p2"]["qty"]) * stability_penalty() * get_tax_mult()
-	var tree_mult: float = 1.0
+	var p_mult: float = float(prestige) * pow(prestige_upgrades["p2"]["effect"], prestige_upgrades["p2"]["qty"])
+	return round(base * p_mult)
+	
+func get_income_mult() -> float:
+	var mult: float = stability_penalty() * get_tax_mult() * get_military_mult()
 	if has_tree("open_market"):
 		print("yess")
-		tree_mult *= 1.1
+		mult *= 1.1
 	if has_tree("invest_economy"):
-		tree_mult *= 1.2
+		mult *= 1.2
 	if has_tree("give_absolute_freedom"):
-		tree_mult *= 1.4
-	return int(round(base * mult * tree_mult))
+		mult *= 1.4
+	return mult
+	
+func get_ips() -> float:
+	return round(get_gross_income() * get_income_mult())
+	
+func get_expenses() -> float:
+	return get_gross_income() - get_ips()
+	
+func get_hitchance() -> float:
+	var base: float = 0.4 + upgrades["ui3"]["qty"] * upgrades["ui3"]["effect"]
+	return base
+	
+func get_efficiency() -> float:
+	var base: float = 1.0 + upgrades["ui4"]["qty"] * upgrades["ui4"]["effect"]
+	return base
+	
+func get_res_food() -> float:
+	var base: int = upgrades["ui2"]["qty"] * upgrades["ui2"]["effect"] * 10
+	return round(base)
 	
 func buy_upgrade(id: String) -> bool:
 	var u: Dictionary = upgrades[id]
@@ -236,6 +314,27 @@ func tax_penalty() -> void:
 		Events.stability -= 0.6
 	elif Events.current_tax == Events.tax_level.high:
 		Events.stability -= 1.2
+		
+func set_military_level(lvl: military_level) -> void:
+	if current_military == lvl:
+		return
+	current_military = lvl
+	ui_changed.emit()
+		
+func get_military_mult() -> float:
+	return float(military_conf[current_military]["ips_mult"])
+	
+func military_penalty() -> void:
+	if Events.current_military == Events.military_level.low:
+		Events.stability += 0.2
+	elif Events.current_military == Events.military_level.medium:
+		Events.stability += 0.6
+	elif Events.current_military == Events.military_level.high:
+		stability += 1.2
+
+func res_food_penalty() -> void:
+	if res_food < population * 0.1:
+		stability -= 0.5
 	
 func can_choose_tree(id: String) -> bool:
 	var data: Dictionary = trees[id]
@@ -336,6 +435,57 @@ func apply_offline_progress(last_saved: float) -> void:
 	pending_offline_gain = gain
 	pending_offline = int(elapsed)
 	ui_changed.emit()
+	
+func is_milestone_unlocked(id: String) -> bool:
+	var m: Dictionary = milestones.get(id, {})
+	match str(m.get("type", "")):
+		"treasury":
+			return treasury >= float(m.get("target", 0.0))
+	return false
+	
+func is_milestone_claimed(id: String) -> bool:
+	return claimed_milestones.has(id)
+	
+func can_claim_milestone(id: String) -> bool:
+	return is_milestone_unlocked(id) and not is_milestone_claimed(id)
+	
+func get_claimable_notification() -> int:
+	var count = 0
+	for id in milestones:
+		if can_claim_milestone(id):
+			count += 1
+	return count
+
+func claim_milestone(id: String) -> bool:
+	if not can_claim_milestone(id):
+		return false
+	claimed_milestones.append(id)
+	treasury += float(milestones[id].get("rewards", 0.0))
+	ui_changed.emit()
+	return true
+	
+func get_bulk_cost(base: float, mult: float, count: int) -> float:
+	if count <= 0:
+		return 0.0
+	if is_equal_approx(mult, 1.0):
+		return base * float(count)
+	return base * (pow(mult, count) - 1.0)  / (mult - 1.0)
+	
+func buy_upgrade_bulk(id: String, amount: int) -> int:
+	if amount <= 0:
+		return 0
+	var u: Dictionary = upgrades[id]
+	var base = float(u["cost"])
+	var mult = float(u["costx"])
+	
+	var total_cost = get_bulk_cost(base, mult, amount)
+	if treasury < total_cost:
+		return 0
+	treasury -= total_cost
+	u["qty"] += amount
+	u["cost"] = base * pow(mult, amount)
+	ui_changed.emit()
+	return amount
 	
 func reset_the_whole_game() -> void:
 	Savemanager.delete_data()

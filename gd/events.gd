@@ -12,6 +12,8 @@ var prestige_cost: float = 50000.0
 var prestige_points: int = 0
 var population: int = 100
 
+var res_food: float = 0
+
 const offline_min = 60.0
 const offline_max = 14400
 var pending_offline_gain = 0
@@ -218,6 +220,10 @@ func get_efficiency() -> float:
 	var base: float = 1.0 + upgrades["ui4"]["qty"] * upgrades["ui4"]["effect"]
 	return base
 	
+func get_res_food() -> float:
+	var base: int = upgrades["ui2"]["qty"] * upgrades["ui2"]["effect"] * 10
+	return round(base)
+	
 func buy_upgrade(id: String) -> bool:
 	var u: Dictionary = upgrades[id]
 	var cost = int(u["cost"])
@@ -324,7 +330,11 @@ func military_penalty() -> void:
 	elif Events.current_military == Events.military_level.medium:
 		Events.stability += 0.6
 	elif Events.current_military == Events.military_level.high:
-		Events.stability += 1.2
+		stability += 1.2
+
+func res_food_penalty() -> void:
+	if res_food < population * 0.1:
+		stability -= 0.5
 	
 func can_choose_tree(id: String) -> bool:
 	var data: Dictionary = trees[id]
