@@ -64,6 +64,10 @@ extends CanvasLayer
 @onready var tree_confirm_research: Button = $TreeUI/TreeConfirmUI/ResearchButton
 @onready var tree_confirm_title: Label = $TreeUI/TreeConfirmUI/TitleLabel
 @onready var tree_confirm_desc: Label = $TreeUI/TreeConfirmUI/InfoLabel
+@onready var tree_confirm_effect: Label = $TreeUI/TreeConfirmUI/EffectLabel
+
+@onready var people: Node2D = $People
+@onready var person: Node2D = $People/Person
 
 @onready var tier_empire1: Node2D = $Empire/Tier1
 @onready var tier_empire2: Node2D = $Empire/Tier2
@@ -350,6 +354,7 @@ func _physics_process(delta: float) -> void:
 	if tick_cd >= 1.0:
 		tick_cd = 0.0
 		stabilize_cost = int(Events.treasury * 0.75)
+		spawn_person()
 		check_milestones()
 		var ips = Events.get_ips()
 		Events.tree_stability_penalty()
@@ -852,6 +857,7 @@ func open_tree_confirm(id: String) -> void:
 	selected_tree_id = id
 	tree_confirm_title.text = str(data.get("name", id))
 	tree_confirm_desc.text = str(data.get("desc", ""))
+	tree_confirm_effect.text = str(data.get("effect", ""))
 	
 	var can_pick = Events.can_choose_tree(id)
 	tree_confirm_research.disabled = can_pick == false
@@ -866,3 +872,12 @@ func confirm_tree_research() -> void:
 		close_tree_confirm()
 		refresh_all_ui()
 	
+func spawn_person() -> void:
+	var dup = person.duplicate()
+	people.get_parent().add_child(dup)
+	dup.visible = true
+	dup.position.x = randi_range(-50, 450)
+	var tween = create_tween()
+	tween.tween_property(dup, "position:x", randi_range(-50, 450), 10.0)
+	await tween.finished
+	dup.queue_free()
