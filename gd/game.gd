@@ -210,6 +210,7 @@ var sfx_bus: int
 var bgm_bus: int
 
 var selected_tree_id: String = ""
+var active_panel: String = ""
 
 func _ready() -> void:
 	sfx_bus = AudioServer.get_bus_index("SFX")
@@ -219,8 +220,7 @@ func _ready() -> void:
 	sfx_slider.value_changed.connect(set_sfx_volume)
 	bgm_slider.value_changed.connect(set_bgm_volume)
 	asp.play()
-	for key in nav_buttons:
-		nav_buttons[key].pressed.connect(show_panel.bind(key))
+	setup_nav_buttons()
 		
 	stabilize_button.pressed.connect(stabilize)
 	work_button.pressed.connect(selfwork)
@@ -387,6 +387,28 @@ func show_panel(active_key: String) -> void:
 	for key in panels:
 		panels[key].visible = (key == active_key)
 		
+func setup_nav_buttons() -> void:
+	for key in nav_buttons:
+		var btn = nav_buttons[key]
+		btn.toggle_mode = true
+		btn.pressed.connect(toggle_panel.bind(key))
+	sync_nav_buttons()
+	
+func toggle_panel(key: String) -> void:
+	if active_panel == key:
+		active_panel = ""
+	else:
+		active_panel = key
+		
+	for k in panels:
+		panels[k].visible = (k == active_panel)
+	sync_nav_buttons()
+	
+func sync_nav_buttons() -> void:
+	for key in nav_buttons:
+		var btn = nav_buttons[key]
+		btn.set_pressed_no_signal(key == active_panel)
+		
 func selfwork() -> void:
 	if Events.game_running == true:
 		combo_selfwork()
@@ -443,7 +465,7 @@ func spawn_floating_income(type: int) -> void:
 func spawn_floating_label() -> void:
 	var dup = stone_label.duplicate()
 	stone_label.get_parent().add_child(dup)
-	dup.position = Vector2(randi_range(400, 450), randi_range(500, 550))
+	dup.position = Vector2(randi_range(250, 300), randi_range(540, 580))
 	if Events.selfwork_hit == true:
 		dup.text = "hit"
 	elif Events.selfwork_hit == false:
@@ -878,6 +900,8 @@ func spawn_person() -> void:
 	dup.visible = true
 	dup.position.x = randi_range(-50, 450)
 	var tween = create_tween()
+	var tween_opa = create_tween()
+	tween_opa.tween_property(dup, "modulate:a", 1.0, 1.0)
 	tween.tween_property(dup, "position:x", randi_range(-50, 450), 10.0)
 	await tween.finished
 	dup.queue_free()
