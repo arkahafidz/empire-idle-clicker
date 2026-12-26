@@ -10,6 +10,7 @@ var stability: float = 50.0
 var prestige: int = 1
 var prestige_cost: float = 50000.0
 var prestige_points: int = 0
+var population: int = 100
 
 const offline_min = 60.0
 const offline_max = 14400
@@ -166,13 +167,15 @@ var claimed_milestones: Array[String] = []
 
 const milestones = {
 	"m1": {
+		"title": "First $1K!",
 		"type": "treasury",
 		"target": 10.0,
 		"rewards": 525.0
 	},
 	"m2": {
+		"title": "First $10K!",
 		"type": "treasury",
-		"target": 100.0,
+		"target": 20000.0,
 		"rewards": 4999.0
 	}
 }

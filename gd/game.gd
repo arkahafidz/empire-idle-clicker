@@ -67,6 +67,7 @@ extends CanvasLayer
 @onready var tree_confirm_effect: Label = $TreeUI/TreeConfirmUI/EffectLabel
 @onready var s_milestone_label: Label = $SMilestoneUI/MilestoneLabel
 @onready var s_progress: ProgressBar = $SMilestoneUI/ProgressBar
+@onready var population_label: Label = $StatsUI/PopulationLabel
 
 @onready var people: Node2D = $People
 @onready var person: Node2D = $People/Person
@@ -145,7 +146,7 @@ extends CanvasLayer
 	},
 	"m2": {
 		"btn": $MilestoneUI/VBoxContainer/Milestone2/ClaimButton,
-		"focus": $MilestoneUI/VBoxContainer/Milestone1/FocusButton
+		"focus": $MilestoneUI/VBoxContainer/Milestone2/FocusButton
 	}
 }
 
@@ -198,7 +199,7 @@ var tick_cd: float = 0.0
 var incidents_cd: float = 0.0
 var stabilize_cd: float = 0.0
 var combo_selfwork_cd: float = 0.0
-var current_combo: int = 0
+var current_combo: int = 1
 var selfwork_space_cd: float = 0.0
 var game_lose: bool = false
 
@@ -353,7 +354,7 @@ func _physics_process(delta: float) -> void:
 	combo_selfwork_cd -= delta
 	combo_progress.value -= delta
 	if combo_selfwork_cd <= 0.0:
-		current_combo = 0
+		current_combo = 1
 		combo_progress.value = 0.0
 		combo_selfwork_cd = 0.0
 		combo_label.text = ""
@@ -361,6 +362,7 @@ func _physics_process(delta: float) -> void:
 	tick_cd += delta
 	if tick_cd >= 1.0:
 		tick_cd = 0.0
+		Events.population += 1
 		stabilize_cost = int(Events.treasury * 0.75)
 		spawn_person()
 		check_milestones()
@@ -390,10 +392,6 @@ func play_sfx(sfx: AudioStream) -> void:
 	var playback = asp.get_stream_playback() as AudioStreamPlaybackPolyphonic
 	if playback:
 		playback.play_stream(sfx)
-	
-func show_panel(active_key: String) -> void:
-	for key in panels:
-		panels[key].visible = (key == active_key)
 		
 func setup_nav_buttons() -> void:
 	for key in nav_buttons:
@@ -561,6 +559,7 @@ func refresh_all_ui() -> void:
 		gi_label.text = "$" + str(Events.get_gross_income())
 		expenses_label.text = "$" + str(Events.get_expenses())
 		ni_label.text = "$" + str(Events.get_ips())
+		population_label.text = "👥" + Events.format_number(Events.population)
 		
 		if Events.treasury >= 3.0:
 			infolabel_stab_one.text = "Cost: $" + str(stabilize_cost)
@@ -684,6 +683,7 @@ func refresh_all_ui() -> void:
 		cancel_tree_research.visible = Events.tree_research_started
 			
 		check_milestones()
+		sync_focused_milestone()
 		sync_law_advisor_slot()
 		Savemanager.save_g()
 		
@@ -780,9 +780,10 @@ func check_milestones() -> void:
 			
 func set_focused_milestone(id: String) -> void:
 	current_focus = id
+	sync_focused_milestone()
 		
 func get_milestone_progress(id: String) -> float:
-	var m: Dictionary = milestone_cards.get(id, {})
+	var m: Dictionary = Events.milestones.get(id, {})
 	var target = float(m.get("target", 0.0))
 	if target <= 0.0:
 		return 0.0
@@ -797,7 +798,16 @@ func sync_focused_milestone() -> void:
 		s_milestone_label.text = "no focus yet"
 		s_progress.value = 0.0
 	else:
-		
+		var m: Dictionary = Events.milestones[id]
+		var target = float(m.get("target", 0.0))
+		s_milestone_label.text = str(m.get("title", id))
+		s_progress.max_value = target
+		s_progress.value = minf(Events.treasury, target)
+	for m_id in milestone_cards:
+		var fbtn = milestone_cards[m_id]["focus"]
+		var is_focused = (m_id == id)
+		fbtn.text = "focused" if is_focused else "focus"
+		fbtn.disabled = Events.is_milestone_claimed(m_id)
 	
 func offline_popup() -> void:
 	if Events.pending_offline_gain <= 0:
