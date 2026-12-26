@@ -65,6 +65,8 @@ extends CanvasLayer
 @onready var tree_confirm_title: Label = $TreeUI/TreeConfirmUI/TitleLabel
 @onready var tree_confirm_desc: Label = $TreeUI/TreeConfirmUI/InfoLabel
 @onready var tree_confirm_effect: Label = $TreeUI/TreeConfirmUI/EffectLabel
+@onready var s_milestone_label: Label = $SMilestoneUI/MilestoneLabel
+@onready var s_progress: ProgressBar = $SMilestoneUI/ProgressBar
 
 @onready var people: Node2D = $People
 @onready var person: Node2D = $People/Person
@@ -138,10 +140,12 @@ extends CanvasLayer
 
 @onready var milestone_cards = {
 	"m1": {
-		"btn": $MilestoneUI/VBoxContainer/Milestone1/ClaimButton
+		"btn": $MilestoneUI/VBoxContainer/Milestone1/ClaimButton,
+		"focus": $MilestoneUI/VBoxContainer/Milestone1/FocusButton
 	},
 	"m2": {
-		"btn": $MilestoneUI/VBoxContainer/Milestone2/ClaimButton
+		"btn": $MilestoneUI/VBoxContainer/Milestone2/ClaimButton,
+		"focus": $MilestoneUI/VBoxContainer/Milestone1/FocusButton
 	}
 }
 
@@ -212,6 +216,8 @@ var bgm_bus: int
 var selected_tree_id: String = ""
 var active_panel: String = ""
 
+var current_focus: String = ""
+
 func _ready() -> void:
 	sfx_bus = AudioServer.get_bus_index("SFX")
 	bgm_bus = AudioServer.get_bus_index("BGM")
@@ -247,9 +253,11 @@ func _ready() -> void:
 		
 	for id in milestone_cards:
 		var btn = milestone_cards[id]["btn"]
+		var fbtn = milestone_cards[id]["focus"]
 		btn.pressed.connect(func() -> void:
 			Events.claim_milestone(id)
 			)
+		fbtn.pressed.connect(set_focused_milestone.bind(id))
 		
 	for a in range(option_buttons.size()):
 		option_buttons[a].pressed.connect(option_triggered.bind(a + 1))
@@ -749,6 +757,7 @@ func sync_law_advisor_slot() -> void:
 		else:
 			slot.text = "Empty"
 			info.text = ""
+
 			
 func check_milestones() -> void:
 	var count = Events.get_claimable_notification()
@@ -768,7 +777,28 @@ func check_milestones() -> void:
 		else:
 			btn.text = "not yet"
 			btn.disabled = true
-
+			
+func set_focused_milestone(id: String) -> void:
+	current_focus = id
+		
+func get_milestone_progress(id: String) -> float:
+	var m: Dictionary = milestone_cards.get(id, {})
+	var target = float(m.get("target", 0.0))
+	if target <= 0.0:
+		return 0.0
+	match str(m.get("type", "")):
+		"treasury":
+			return Events.treasury / target
+	return 0.0
+	
+func sync_focused_milestone() -> void:
+	var id = current_focus
+	if id == "":
+		s_milestone_label.text = "no focus yet"
+		s_progress.value = 0.0
+	else:
+		
+	
 func offline_popup() -> void:
 	if Events.pending_offline_gain <= 0:
 		return
