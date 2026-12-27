@@ -7,14 +7,15 @@ enum tax_level { low, medium, high}
 enum military_level {low, medium, high}
 
 # STATS
-var treasury: float = 0
+var political_power: float = 0.0
+var treasury: float = 0.0
 var stability: float = 50.0
 var prestige: int = 1
 var prestige_cost: float = 50000.0
 var prestige_points: int = 0
 var population: int = 100
-var res_food: float = 0
-var res_water: float = 0
+var res_food: float = 0.0
+var res_water: float = 0.0
 
 # OFFLINE
 const offline_min = 60.0
@@ -181,14 +182,32 @@ const milestones = {
 	"m1": {
 		"title": "First $1K!",
 		"type": "treasury",
-		"target": 10.0,
-		"rewards": 525.0
+		"target": 1000.0,
+		"rewards": 500.0
 	},
 	"m2": {
 		"title": "First $10K!",
 		"type": "treasury",
-		"target": 20000.0,
-		"rewards": 4999.0
+		"target": 10000.0,
+		"rewards": 5000.0
+	},
+	"m3": {
+		"title": "First $50K!",
+		"type": "treasury",
+		"target": 50000.0,
+		"rewards": 30000.0
+	},
+	"m4": {
+		"title": "First $10/s!",
+		"type": "ips",
+		"target": 10.0,
+		"rewards": 500.0
+	},
+	"m5": {
+		"title": "First $50/s!",
+		"type": "ips",
+		"target": 50.0,
+		"rewards": 10000.0
 	}
 }
 
@@ -379,27 +398,20 @@ func format_number(val: float) -> String:
 func set_tax_level(lvl: tax_level) -> void:
 	if current_tax == lvl:
 		return
+	if political_power <= 3.0:
+		return
+	political_power -= 3.0
 	current_tax = lvl
 	ui_changed.emit()
 	
 func set_military_level(lvl: military_level) -> void:
 	if current_military == lvl:
 		return
+	if political_power <= 3.0:
+		return
+	political_power -= 3.0
 	current_military = lvl
 	ui_changed.emit()
-	
-func can_choose_tree(id: String) -> bool:
-	var data: Dictionary = trees[id]
-	
-	for x in data["excludes"]:
-		if unlocked_tree.has(x):
-			return false
-	
-	for y in data["requires"]:
-		if not unlocked_tree.has(y):
-			return false
-			
-	return true
 
 # FOCUS TREE LOGIC
 func choose_tree(id: String) -> bool:
@@ -432,6 +444,19 @@ func cancel_tree_research() -> void:
 
 func has_tree(id: String) -> bool:
 	return unlocked_tree.has((id))
+	
+func can_choose_tree(id: String) -> bool:
+	var data: Dictionary = trees[id]
+	
+	for x in data["excludes"]:
+		if unlocked_tree.has(x):
+			return false
+	
+	for y in data["requires"]:
+		if not unlocked_tree.has(y):
+			return false
+			
+	return true
 	
 # ADVISOR LOGIC
 func has_advisor(id: String) -> bool:
@@ -479,9 +504,12 @@ func apply_offline_progress(last_saved: float) -> void:
 # MILESTONE LOGIC
 func is_milestone_unlocked(id: String) -> bool:
 	var m: Dictionary = milestones.get(id, {})
+	var ips = get_ips()
 	match str(m.get("type", "")):
 		"treasury":
 			return treasury >= float(m.get("target", 0.0))
+		"ips":
+			return ips >= float(m.get("target", 0.0))
 	return false
 	
 func is_milestone_claimed(id: String) -> bool:

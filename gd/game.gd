@@ -23,6 +23,7 @@ extends CanvasLayer
 @onready var population_label: Label = $StatsUI/PopulationLabel
 @onready var food_label: Label = $StatsUI/FoodLabel
 @onready var water_label: Label = $StatsUI/WaterLabel
+@onready var politicalpower_label: Label = $StatsUI/PoliticalPowerLabel
 
 # REBIRTH/PRESTIGE
 @onready var rebirth_button: Button = $RebirthUI/RebirthButton
@@ -141,8 +142,8 @@ var milestone_cards: Dictionary = {}
 @onready var s_milestone_label: Label = $SMilestoneUI/MilestoneLabel
 @onready var s_progress: ProgressBar = $SMilestoneUI/ProgressBar
 
-@onready var milestone_list: VBoxContainer = $MilestoneUI/VBoxContainer
-@onready var milestone_template: Panel = $MilestoneUI/VBoxContainer/MilestoneTemplate
+@onready var milestone_list: VBoxContainer = $MilestoneUI/ScrollContainer/VBoxContainer
+@onready var milestone_template: Panel = $MilestoneUI/ScrollContainer/VBoxContainer/MilestoneTemplate
 
 # WINLOSE
 @onready var winlose_panel: Panel = $WinLoseUI
@@ -395,6 +396,7 @@ func _physics_process(delta: float) -> void:
 		check_winlose()
 		check_milestones()
 		
+		Events.political_power += 0.1
 		if Events.res_food > Events.population * 0.1 or Events.res_water > Events.population * 0.1:
 			Events.population += 1
 		Events.res_food += Events.get_res_food()
@@ -461,6 +463,7 @@ func refresh_all_ui() -> void:
 		population_label.text = "👥" + Events.format_number(Events.population)
 		food_label.text = Events.format_number(Events.res_food)
 		water_label.text = Events.format_number(Events.res_water)
+		politicalpower_label.text = str(Events.political_power)
 		
 		if Events.treasury >= 3.0:
 			infolabel_stab_one.text = "Cost: $" + str(stabilize_cost)
