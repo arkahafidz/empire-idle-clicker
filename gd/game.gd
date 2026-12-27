@@ -279,7 +279,7 @@ func _ready() -> void:
 		fbtn.pressed.connect(set_focused_milestone.bind(id))
 		
 	for a in range(option_buttons.size()):
-		option_buttons[a].pressed.connect(option_triggered.bind(a + 1))
+		option_buttons[a].pressed.connect(option_triggered.bind(a))
 		
 	build_tree_lines()
 	open_tree.pressed.connect(func() -> void: 
@@ -756,48 +756,21 @@ func trigger_incident_ui() -> void:
 	var opts: Array = data.get("options", [])
 	for a in range (option_buttons.size()):
 		var has_opt = a < opts.size() and str(opts[a]) != ""
+		var opt = opts[a]
+		var text = str(opt.get("label", ""))
 		option_buttons[a].visible = has_opt
 		if has_opt:
-			option_buttons[a].text = str(opts[a])
+			option_buttons[a].text = text
 	incidents_ui.visible = true
 	Events.game_running = false
 		
 func option_triggered(choice: int) -> void:
-	match Events.current_event_id:
-		1:
-			if choice == 1:
-				print("money")
-				Events.treasury -= (Events.treasury * 0.4)
-				Events.stability += 5
-			elif choice == 2:
-				print("moneyyy")
-				Events.treasury -= (Events.treasury * 0.5)
-				Events.stability += 2
-			elif choice == 3:
-				print("moneyyyyyy")
-				Events.stability -= 5
-				
-		2:
-			if choice == 1:
-				print("money")
-				Events.treasury += (Events.treasury * 1.25)
-				Events.stability -= 2
-			elif choice == 2:
-				print("moneyyy")
-				Events.stability += 1
-				
-		3:
-			if choice == 1:
-				print("money")
-				Events.treasury -= (Events.treasury * 0.1)
-				Events.stability -= 5
-				
 	if Events.game_running == false:
 		pause_button.text = "⏸"
 	elif Events.game_running == true:
 		pause_button.text = "▶"
 	
-	Events.current_event_id = 0
+	Events.apply_incident_effects(choice)
 	incidents_ui.visible = false
 	incidents_cd = 0.0
 	Events.game_running = true
@@ -1074,12 +1047,22 @@ func spawn_person() -> void:
 		tween.tween_callback(dup.queue_free)
 		
 func spawn_caravan() -> void:
-	var dup = caravan.duplicate()
-	people.add_child(dup)
-	dup.visible = true
-	dup.position.x = 450
-	var tween = create_tween()
-	tween.tween_property(dup, "modulate:a", 1.0, 1.0)
-	tween.parallel().tween_property(dup, "position:x", -50, 5.0)
-	tween.tween_property(dup, "modulate:a", 0.0, 1.0)
-	tween.tween_callback(dup.queue_free)
+	var r = randi_range(1, 5)
+	if r == 1:
+		return
+	elif r == 2:
+		return
+	elif r == 3:
+		return
+	elif r == 4:
+		return
+	elif r == 5:
+		var dup = caravan.duplicate()
+		people.add_child(dup)
+		dup.visible = true
+		dup.position.x = -50
+		var tween = create_tween()
+		tween.tween_property(dup, "modulate:a", 1.0, 1.0)
+		tween.parallel().tween_property(dup, "position:x", 800, 20.0)
+		tween.tween_property(dup, "modulate:a", 0.0, 1.0)
+		tween.tween_callback(dup.queue_free)

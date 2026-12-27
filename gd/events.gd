@@ -37,16 +37,28 @@ var current_event_id: int = 0
 var incident_data: Dictionary = {
 	1: {
 		"text": "famine haunts the empire", 
-		"options": ["help", "help but half", "no"]
+		"options": [
+			{"label": "help", "effect": -0.4, "stability": 5.0},
+			{"label": "help but half", "effect": -0.55, "stability": 2.0},
+			{"label": "no", "stability": -5.0}
+		]
 	},
 	2: {
-		"text": "our neighbour offers a money for our people", 
-		"options": ["yes", "no", ""]
+		"text": "famine haunts the empire aaa", 
+		"options": [
+			{"label": "help", "effect": -0.4, "stability": 5.0},
+			{"label": "help but half", "effect": -0.55, "stability": 2.0},
+			{"label": "no", "stability": -5.0}
+		]
 	},
 	3: {
-		"text": "tsunami", 
-		"options": ["god save us", "", ""]
-	}
+		"text": "famine haunts the empire aaaaaaaaaa", 
+		"options": [
+			{"label": "help", "effect": -0.4, "stability": 5.0},
+			{"label": "help but half", "effect": -0.55, "stability": 2.0},
+			{"label": "no", "stability": -5.0}
+		]
+	},
 }
 
 # UPGRADES
@@ -320,6 +332,16 @@ func pick_indidents(number: int) -> Dictionary:
 		return {"text": "not found", "options": []}
 	current_event_id = number
 	return incident_data[number]
+	
+func apply_incident_effects(choice: int) -> void:
+	var opts: Array = incident_data[current_event_id].get("options", [])
+	var opt: Dictionary = opts[choice]
+	if opt.has("effect"):
+		treasury += treasury * float(opt["effect"])
+	if opt.has("stability"):
+		stability = clampf(stability + float(opt["stability"]), 0.0, 100.0)
+	current_event_id = 0
+	ui_changed.emit()
 	
 # PENALTY LOGIC
 func stability_penalty() -> float:

@@ -829,7 +829,6 @@ offset_left = 316.0
 offset_top = 477.0
 offset_right = 322.0
 offset_bottom = 480.0
-scale = Vector2(-1, -1)
 theme_override_styles/panel = SubResource("StyleBoxFlat_stnar")
 
 [node name="Panel8" type="Panel" parent="MainUI/People/Caravan" unique_id=2057748686]
@@ -837,7 +836,6 @@ offset_left = 320.0
 offset_top = 480.0
 offset_right = 321.0
 offset_bottom = 483.0
-scale = Vector2(-1, -1)
 theme_override_styles/panel = SubResource("StyleBoxFlat_stnar")
 
 [node name="Panel9" type="Panel" parent="MainUI/People/Caravan" unique_id=230244238]
@@ -845,7 +843,6 @@ offset_left = 316.0
 offset_top = 480.0
 offset_right = 317.0
 offset_bottom = 483.0
-scale = Vector2(-1, -1)
 theme_override_styles/panel = SubResource("StyleBoxFlat_stnar")
 
 [node name="Panel10" type="Panel" parent="MainUI/People/Caravan" unique_id=1774512974]
@@ -853,7 +850,6 @@ offset_left = 322.0
 offset_top = 476.0
 offset_right = 325.0
 offset_bottom = 479.0
-scale = Vector2(-1, -1)
 theme_override_styles/panel = SubResource("StyleBoxFlat_stnar")
 
 [node name="Panel6" type="Panel" parent="MainUI/People/Caravan" unique_id=379942995]
@@ -861,7 +857,6 @@ offset_left = 313.0
 offset_top = 474.0
 offset_right = 316.0
 offset_bottom = 477.0
-scale = Vector2(-1, -1)
 theme_override_styles/panel = SubResource("StyleBoxFlat_q8ief")
 
 [node name="Panel11" type="Panel" parent="MainUI/People/Caravan" unique_id=155916958]
@@ -869,7 +864,6 @@ offset_left = 307.0
 offset_top = 477.0
 offset_right = 316.0
 offset_bottom = 480.0
-scale = Vector2(-1, -1)
 theme_override_styles/panel = SubResource("StyleBoxFlat_wcl0m")
 
 [node name="Panel13" type="Panel" parent="MainUI/People/Caravan" unique_id=1399006845]
@@ -877,7 +871,6 @@ offset_left = 307.0
 offset_top = 469.0
 offset_right = 321.0
 offset_bottom = 471.0
-scale = Vector2(-1, -1)
 theme_override_styles/panel = SubResource("StyleBoxFlat_ehxgi")
 
 [node name="Panel14" type="Panel" parent="MainUI/People/Caravan" unique_id=253289110]
@@ -885,7 +878,6 @@ offset_left = 307.0
 offset_top = 471.0
 offset_right = 313.0
 offset_bottom = 477.0
-scale = Vector2(-1, -1)
 theme_override_styles/panel = SubResource("StyleBoxFlat_wcl0m")
 
 [node name="Panel12" type="Panel" parent="MainUI/People/Caravan" unique_id=904220551]
@@ -893,7 +885,6 @@ offset_left = 308.0
 offset_top = 477.0
 offset_right = 314.0
 offset_bottom = 483.0
-scale = Vector2(-1, -1)
 theme_override_styles/panel = SubResource("StyleBoxFlat_eqmtf")
 
 [node name="Panel15" type="Panel" parent="MainUI/People/Caravan" unique_id=1043056955]
@@ -901,7 +892,6 @@ offset_left = 310.0
 offset_top = 479.0
 offset_right = 312.0
 offset_bottom = 481.0
-scale = Vector2(-1, -1)
 theme_override_styles/panel = SubResource("StyleBoxFlat_qjce3")
 
 [node name="Panel7" type="Panel" parent="MainUI/People/Caravan" unique_id=755885667]
@@ -909,7 +899,6 @@ offset_left = 313.0
 offset_top = 471.0
 offset_right = 316.0
 offset_bottom = 474.0
-scale = Vector2(-1, -1)
 theme_override_styles/panel = SubResource("StyleBoxFlat_v2qau")
 
 [node name="Empire" type="Node2D" parent="MainUI" unique_id=1036527595]
