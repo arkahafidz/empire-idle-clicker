@@ -1,76 +1,172 @@
 extends CanvasLayer
 
+# WORK
 @onready var work_button: Button = $WorkUI/WorkButton
 @onready var cps_label: Label = $WorkUI/CPSLabel
+@onready var chance_work_label: Label = $WorkUI/VBoxContainer/ChanceLabel
+@onready var efficiency_work_label: Label = $WorkUI/VBoxContainer/EfficiencyLabel
+
+@onready var pickaxe: Label = $Pickaxe
+@onready var pickaxe_particles: CPUParticles2D = $CPUParticles2D
+@onready var combo_label: Label = $ComboLabel
+@onready var combo_progress: ProgressBar = $ComboProgress
+@onready var stone_dur: ProgressBar = $StoneProgres
+@onready var stone_label: Label = $StoneLabel
+
+# STATS
 @onready var treasury_label: Label = $StatsUI/TreasuryLabel
 @onready var income_ps_label: Label = $StatsUI/IncomePSLabel
 @onready var rebirth_label_stats: Label = $StatsUI/RebirthLabel
 @onready var effect_label: Label = $StatsUI/EffectLabel
-@onready var pickaxe: Label = $Pickaxe
-@onready var pickaxe_particles: CPUParticles2D = $CPUParticles2D
+@onready var stability_label: Label = $StatsUI/StabilityLabel
+@onready var open_tier: Button = $StatsUI/TierButton
+@onready var population_label: Label = $StatsUI/PopulationLabel
+@onready var food_label: Label = $StatsUI/FoodLabel
+@onready var water_label: Label = $StatsUI/WaterLabel
+
+# REBIRTH/PRESTIGE
 @onready var rebirth_button: Button = $RebirthUI/RebirthButton
 @onready var rebirth_cost_label: Label = $RebirthUI/CostLabel
+
+@onready var p_upgrade_ui = {
+	"p1": {
+		"btn": $RebirthUI/VBoxContainer/Upgrade1/UpgradeButton,
+		"qty": $RebirthUI/VBoxContainer/Upgrade1/QuantityLabel,
+		"cost": $RebirthUI/VBoxContainer/Upgrade1/CostLabel
+	},
+	"p2": {
+		"btn": $RebirthUI/VBoxContainer/Upgrade2/UpgradeButton,
+		"qty": $RebirthUI/VBoxContainer/Upgrade2/QuantityLabel,
+		"cost": $RebirthUI/VBoxContainer/Upgrade2/CostLabel
+	}
+}
+
+# INCIDENTS
 @onready var incidents_ui: Panel = $IncidentsUI
 @onready var incidents_label: Label = $IncidentsUI/IncidentsUI
-@onready var stability_label: Label = $StatsUI/StabilityLabel
+
+@onready var option_buttons: Array[Button] = [
+	$IncidentsUI/VBoxContainer/Option1,
+	$IncidentsUI/VBoxContainer/Option2,
+	$IncidentsUI/VBoxContainer/Option3
+]
+
+# OVERVIEW
 @onready var stabilize_button: Button = $OverviewUI/StabilizeButton
-@onready var combo_label: Label = $ComboLabel
-@onready var combo_progress: ProgressBar = $ComboProgress
 @onready var open_tree: Button = $OverviewUI/OpenTreeButton
-@onready var tree_panel: Panel = $TreeUI
-@onready var close_tree: Button = $TreeUI/CloseButton
-@onready var open_tier: Button = $StatsUI/TierButton
-@onready var tier_panel: Panel = $TierUI
-@onready var tier_progress: ProgressBar = $TierUI/ProgressBar
-@onready var close_tier: Button = $TierUI/CloseButton
-@onready var advisor_panel: Panel = $AdvisorUI
-@onready var close_advisor: Button = $AdvisorUI/CloseButton
-@onready var hire_advisor: Button = $LawUI/HireAdvisor
-@onready var offline_panel: Panel = $OfflineUI
-@onready var time_offline_label: Label = $OfflineUI/TimeLabel
-@onready var acumulated_label: Label = $OfflineUI/AcumulatedLabel
-@onready var close_offline_panel: Button = $OfflineUI/CloseButton
-@onready var milestone_paneL: Panel = $MilestoneUI
-@onready var open_milestone: Button = $MilestoneButton
-@onready var close_milestone: Button = $MilestoneUI/CloseButton
-@onready var winlose_panel: Panel = $WinLoseUI
-@onready var restart_button: Button = $WinLoseUI/RestartButton
-@onready var winlose_label: Label = $WinLoseUI/WinLoseLabel
 @onready var infolabel_stab_one: Label = $OverviewUI/InfoLabel
-@onready var tier_empire_label: Label = $Empire/TierLabel
-@onready var pause_button: Button = $PauseButton
-@onready var tree_viewport: Control = $TreeUI/Control
-@onready var tree_canvas: Control = $TreeUI/Control/Control
-@onready var tree_lines: Control = $TreeUI/Control/Control/Lines
-@onready var pause_label: Label = $PauseLabel
 @onready var tree_progress_ov: ProgressBar = $OverviewUI/TreeProgress
-@onready var cancel_tree_research: Button = $TreeUI/CancelButton
-@onready var stone_dur: ProgressBar = $StoneProgres
-@onready var stone_label: Label = $StoneLabel
-@onready var chance_work_label: Label = $WorkUI/VBoxContainer/ChanceLabel
-@onready var efficiency_work_label: Label = $WorkUI/VBoxContainer/EfficiencyLabel
-@onready var milestone_circle: Panel = $MilestoneCircle
-@onready var milestone_circle_label: Label = $MilestoneCircle/MilestoneLabel
-@onready var open_settings: Button = $SettingsButton
-@onready var close_settings: Button = $SettingsUI/CloseButton
-@onready var settings_panel: Panel = $SettingsUI
-@onready var sfx_slider: HSlider = $SettingsUI/SFXSlider
-@onready var bgm_slider: HSlider = $SettingsUI/BGMSlider
 @onready var gi_label: Label = $OverviewUI/GIPanel/Label
 @onready var expenses_label: Label = $OverviewUI/ExpensesPanel/Label
 @onready var ni_label: Label = $OverviewUI/NIPanel/Label
+
+# FOCUS TREE
+@onready var tree_panel: Panel = $TreeUI
+@onready var close_tree: Button = $TreeUI/CloseButton
+@onready var tree_viewport: Control = $TreeUI/Control
+@onready var tree_canvas: Control = $TreeUI/Control/Control
+@onready var tree_lines: Control = $TreeUI/Control/Control/Lines
+@onready var cancel_tree_research: Button = $TreeUI/CancelButton
 @onready var tree_confirm_panel: Panel = $TreeUI/TreeConfirmUI
 @onready var tree_confirm_close: Button = $TreeUI/TreeConfirmUI/CancelButton
 @onready var tree_confirm_research: Button = $TreeUI/TreeConfirmUI/ResearchButton
 @onready var tree_confirm_title: Label = $TreeUI/TreeConfirmUI/TitleLabel
 @onready var tree_confirm_desc: Label = $TreeUI/TreeConfirmUI/InfoLabel
 @onready var tree_confirm_effect: Label = $TreeUI/TreeConfirmUI/EffectLabel
+
+@onready var tree_buttons = {
+	"open_market": $TreeUI/Control/Control/AFocusTreeBtn1,
+	"invest_economy": $TreeUI/Control/Control/AFocusTreeBtn2,
+	"give_absolute_freedom": $TreeUI/Control/Control/AFocusTreeBtn3,
+	"empire_control": $TreeUI/Control/Control/BFocusTreeBtn1,
+	"media_control": $TreeUI/Control/Control/BFocusTreeBtn2,
+	"proclaim_military": $TreeUI/Control/Control/BFocusTreeBtn3,
+}
+
+# TIER
+@onready var tier_panel: Panel = $TierUI
+@onready var tier_progress: ProgressBar = $TierUI/ProgressBar
+@onready var close_tier: Button = $TierUI/CloseButton
+@onready var tier_empire_label: Label = $Empire/TierLabel
+
+# LAW
+@onready var advisor_panel: Panel = $AdvisorUI
+@onready var close_advisor: Button = $AdvisorUI/CloseButton
+@onready var hire_advisor: Button = $LawUI/HireAdvisor
+
+@onready var tax_buttons: Array[Button] = [
+	$LawUI/HBoxContainer/Taxation1,
+	$LawUI/HBoxContainer/Taxation2,
+	$LawUI/HBoxContainer/Taxation3
+]
+
+@onready var military_buttons: Array[Button] = [
+	$LawUI/HBoxContainer3/Military1,
+	$LawUI/HBoxContainer3/Military2,
+	$LawUI/HBoxContainer3/Military3
+]
+
+@onready var advisor_buttons = {
+	"ad1": $AdvisorUI/GridContainer/Advisor1/HireButton,
+	"ad2": $AdvisorUI/GridContainer/Advisor2/HireButton,
+	"ad3": $AdvisorUI/GridContainer/Advisor3/HireButton,
+}
+
+@onready var law_advisor_slot: Array[Button] = [
+	$LawUI/HBoxContainer2/Panel/Button,
+	$LawUI/HBoxContainer2/Panel2/Button,
+	$LawUI/HBoxContainer2/Panel3/Button
+]
+
+@onready var advisor_info: Array[Label] = [
+	$LawUI/HBoxContainer2/Panel/InfoLabel,
+	$LawUI/HBoxContainer2/Panel2/InfoLabel,
+	$LawUI/HBoxContainer2/Panel3/InfoLabel
+]
+
+# OFFLINE
+@onready var offline_panel: Panel = $OfflineUI
+@onready var time_offline_label: Label = $OfflineUI/TimeLabel
+@onready var acumulated_label: Label = $OfflineUI/AcumulatedLabel
+@onready var close_offline_panel: Button = $OfflineUI/CloseButton
+
+# MILESTONE
+@onready var milestone_paneL: Panel = $MilestoneUI
+@onready var open_milestone: Button = $MilestoneButton
+@onready var close_milestone: Button = $MilestoneUI/CloseButton
+@onready var milestone_circle: Panel = $MilestoneCircle
+@onready var milestone_circle_label: Label = $MilestoneCircle/MilestoneLabel
 @onready var s_milestone_label: Label = $SMilestoneUI/MilestoneLabel
 @onready var s_progress: ProgressBar = $SMilestoneUI/ProgressBar
-@onready var population_label: Label = $StatsUI/PopulationLabel
-@onready var food_label: Label = $StatsUI/FoodLabel
-@onready var water_label: Label = $StatsUI/WaterLabel
 
+@onready var milestone_cards = {
+	"m1": {
+		"btn": $MilestoneUI/VBoxContainer/Milestone1/ClaimButton,
+		"focus": $MilestoneUI/VBoxContainer/Milestone1/FocusButton
+	},
+	"m2": {
+		"btn": $MilestoneUI/VBoxContainer/Milestone2/ClaimButton,
+		"focus": $MilestoneUI/VBoxContainer/Milestone2/FocusButton
+	}
+}
+
+# WINLOSE
+@onready var winlose_panel: Panel = $WinLoseUI
+@onready var restart_button: Button = $WinLoseUI/RestartButton
+@onready var winlose_label: Label = $WinLoseUI/WinLoseLabel
+
+# PAUSE
+@onready var pause_button: Button = $PauseButton
+@onready var pause_label: Label = $PauseLabel
+
+# SETTINGS
+@onready var open_settings: Button = $SettingsButton
+@onready var close_settings: Button = $SettingsUI/CloseButton
+@onready var settings_panel: Panel = $SettingsUI
+@onready var sfx_slider: HSlider = $SettingsUI/SFXSlider
+@onready var bgm_slider: HSlider = $SettingsUI/BGMSlider
+
+# BACKGROUND VISUALS
 @onready var people: Node2D = $People
 @onready var person: Node2D = $People/Person
 
@@ -80,11 +176,7 @@ extends CanvasLayer
 @onready var tier_empire4: Node2D = $Empire/Tier4
 @onready var tier_empire5: Node2D = $Empire/Tier5
 
-@onready var asp: AudioStreamPlayer = $"../AudioStreamPlayer"
-@onready var pickaxe_sfx = preload("res://sfx/floraphonic-metal-hit-73-193332.mp3")
-@onready var upgrade_sfx = preload("res://sfx/spinopel-hammer-nails-442325.mp3")
-@onready var coins_sfx = preload("res://sfx/freesound_gamestudio-drop-coin-384921 (1).mp3")
-
+# UI PANELS
 @onready var panels = {
 	"overview": $OverviewUI,
 	"law": $LawUI,
@@ -93,6 +185,7 @@ extends CanvasLayer
 	"prestige": $RebirthUI
 }
 
+# NAVIGATION BUTTONS
 @onready var nav_buttons = {
 	"overview": $NavigationUI/HBoxContainer/OverviewButton,
 	"law": $NavigationUI/HBoxContainer/LawButton,
@@ -101,6 +194,7 @@ extends CanvasLayer
 	"prestige": $NavigationUI/HBoxContainer/RebirthButton
 }
 
+# UPGRADES
 @onready var upgrade_ui = {
 	"ui1": {
 		"btn": $UpgradeUI/VBoxContainer/Upgrade1/UpgradeButton,
@@ -134,97 +228,46 @@ extends CanvasLayer
 	}
 }
 
-@onready var p_upgrade_ui = {
-	"p1": {
-		"btn": $RebirthUI/VBoxContainer/Upgrade1/UpgradeButton,
-		"qty": $RebirthUI/VBoxContainer/Upgrade1/QuantityLabel,
-		"cost": $RebirthUI/VBoxContainer/Upgrade1/CostLabel
-	},
-	"p2": {
-		"btn": $RebirthUI/VBoxContainer/Upgrade2/UpgradeButton,
-		"qty": $RebirthUI/VBoxContainer/Upgrade2/QuantityLabel,
-		"cost": $RebirthUI/VBoxContainer/Upgrade2/CostLabel
-	}
-}
+# SOUNDS
+@onready var asp: AudioStreamPlayer = $"../AudioStreamPlayer"
+@onready var pickaxe_sfx = preload("res://sfx/floraphonic-metal-hit-73-193332.mp3")
+@onready var upgrade_sfx = preload("res://sfx/spinopel-hammer-nails-442325.mp3")
+@onready var coins_sfx = preload("res://sfx/freesound_gamestudio-drop-coin-384921 (1).mp3")
 
-@onready var milestone_cards = {
-	"m1": {
-		"btn": $MilestoneUI/VBoxContainer/Milestone1/ClaimButton,
-		"focus": $MilestoneUI/VBoxContainer/Milestone1/FocusButton
-	},
-	"m2": {
-		"btn": $MilestoneUI/VBoxContainer/Milestone2/ClaimButton,
-		"focus": $MilestoneUI/VBoxContainer/Milestone2/FocusButton
-	}
-}
 
-@onready var option_buttons: Array[Button] = [
-	$IncidentsUI/VBoxContainer/Option1,
-	$IncidentsUI/VBoxContainer/Option2,
-	$IncidentsUI/VBoxContainer/Option3
-]
 
-@onready var tax_buttons: Array[Button] = [
-	$LawUI/HBoxContainer/Taxation1,
-	$LawUI/HBoxContainer/Taxation2,
-	$LawUI/HBoxContainer/Taxation3
-]
+## GAME LOGIC
+# GAME STATE
+var game_lose: bool = false
 
-@onready var military_buttons: Array[Button] = [
-	$LawUI/HBoxContainer3/Military1,
-	$LawUI/HBoxContainer3/Military2,
-	$LawUI/HBoxContainer3/Military3
-]
-
-@onready var tree_buttons = {
-	"open_market": $TreeUI/Control/Control/AFocusTreeBtn1,
-	"invest_economy": $TreeUI/Control/Control/AFocusTreeBtn2,
-	"give_absolute_freedom": $TreeUI/Control/Control/AFocusTreeBtn3,
-	"empire_control": $TreeUI/Control/Control/BFocusTreeBtn1,
-	"media_control": $TreeUI/Control/Control/BFocusTreeBtn2,
-	"proclaim_military": $TreeUI/Control/Control/BFocusTreeBtn3,
-}
-
-@onready var advisor_buttons = {
-	"ad1": $AdvisorUI/GridContainer/Advisor1/HireButton,
-	"ad2": $AdvisorUI/GridContainer/Advisor2/HireButton,
-	"ad3": $AdvisorUI/GridContainer/Advisor3/HireButton,
-}
-
-@onready var law_advisor_slot: Array[Button] = [
-	$LawUI/HBoxContainer2/Panel/Button,
-	$LawUI/HBoxContainer2/Panel2/Button,
-	$LawUI/HBoxContainer2/Panel3/Button
-]
-
-@onready var advisor_info: Array[Label] = [
-	$LawUI/HBoxContainer2/Panel/InfoLabel,
-	$LawUI/HBoxContainer2/Panel2/InfoLabel,
-	$LawUI/HBoxContainer2/Panel3/InfoLabel
-]
-
+# COOLDOWNS
 var tick_cd: float = 0.0
 var incidents_cd: float = 0.0
 var stabilize_cd: float = 0.0
 var combo_selfwork_cd: float = 0.0
-var current_combo: int = 1
 var selfwork_space_cd: float = 0.0
-var game_lose: bool = false
 
+# COMBO
+var current_combo: int = 1
+
+# COSTS
 var stabilize_cost: int = int(Events.treasury * 0.75)
 
+# FOCUS TREE
 const min_zoom: float = 0.5
 const max_zoom: float = 2.0
 var tree_zoom_level: float = 1.0
 var is_panning: bool = false
 var last_mouse_pos: Vector2 = Vector2.ZERO
 
-var sfx_bus: int
-var bgm_bus: int
-
 var selected_tree_id: String = ""
 var active_panel: String = ""
 
+# SOUNDS
+var sfx_bus: int
+var bgm_bus: int
+
+# MILESTONE
 var current_focus: String = ""
 
 func _ready() -> void:
@@ -369,28 +412,30 @@ func _physics_process(delta: float) -> void:
 	
 	tick_cd += delta
 	if tick_cd >= 1.0:
-		tick_cd = 0.0
-		Events.population += 1
-		stabilize_cost = int(Events.treasury * 0.75)
-		spawn_person()
-		check_milestones()
 		var ips = Events.get_ips()
+		tick_cd = 0.0
+		check_winlose()
+		check_milestones()
+		
+		Events.population += 1
+		Events.res_food += Events.get_res_food()
+		Events.res_water += Events.get_res_water()
+		if ips > 0:
+			Events.treasury += ips
+			spawn_floating_income(ips)
+			refresh_all_ui()
+		stabilize_cost = int(Events.treasury * 0.75)
 		Events.tree_stability_penalty()
 		Events.advisor_effect()
 		Events.tax_penalty()
 		Events.military_penalty()
 		Events.res_food_penalty()
 		Events.res_water_penalty()
-		check_winlose()
-		if ips > 0:
-			Events.treasury += ips
-			spawn_floating_income(ips)
-			refresh_all_ui()
+
+		spawn_person()
 		if Events.stability > 100:
 			Events.stability = 100
-		Events.res_food += Events.get_res_food()
-		Events.res_water += Events.get_res_water()
-			
+
 	if Events.tree_research_started == true:
 		Events.tick_research(delta)
 		tree_progress_ov.value = Events.tree_research_time
@@ -609,15 +654,6 @@ func refresh_all_ui() -> void:
 			else:
 				ui["cost"].text = "Cost: " + Events.format_number(cost) + " PP"
 				ui["btn"].text = "not enough"
-		
-		for id in tree_buttons:
-			var btn: Button = tree_buttons[id]
-			if Events.unlocked_tree.has(id):
-				btn.text = "researched"
-				btn.disabled = true
-			else:
-				btn.text = "research"
-				btn.disabled = false
 				
 		for id in advisor_buttons:
 			var btn: Button = advisor_buttons[id]
