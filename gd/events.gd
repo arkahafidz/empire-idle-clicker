@@ -51,11 +51,11 @@ var incident_data: Dictionary = {
 
 # UPGRADES
 var upgrades: Dictionary = {
-	"ui1": {"type": "cps", "effect": 1, "cost": 15.0, "qty": 0, "costx": 1.6},
-	"ui2": {"type": "ips/food", "effect": 1, "cost": 50.0, "qty": 0, "costx": 1.6},
-	"ui3": {"type": "hitchance", "effect": 0.02, "cost": 5.0, "qty": 0, "costx": 1.6},
-	"ui4": {"type": "efficieny", "effect": 0.5, "cost": 11.0, "qty": 0, "costx": 1.6},
-	"ui5": {"type": "water", "effect": 1, "cost": 30.0, "qty": 0, "costx": 1.6}
+	"ui1": {"title": "CPS", "type": "cps", "effect": 1, "cost": 15.0, "qty": 0, "costx": 1.6},
+	"ui2": {"title": "Farm", "type": "ips/food", "effect": 1, "cost": 50.0, "qty": 0, "costx": 1.6},
+	"ui3": {"title": "Pickaxe Hit Chance", "type": "hitchance", "effect": 0.02, "cost": 5.0, "qty": 0, "costx": 1.6},
+	"ui4": {"title": "Pickaxe Efficiency", "type": "efficieny", "effect": 0.5, "cost": 11.0, "qty": 0, "costx": 1.6},
+	"ui5": {"title": "Water Well", "type": "water", "effect": 1, "cost": 30.0, "qty": 0, "costx": 1.6}
 }
 
 # PRESTIGE UPGRADES

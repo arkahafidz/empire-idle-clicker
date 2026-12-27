@@ -190,38 +190,9 @@ var milestone_cards: Dictionary = {}
 }
 
 # UPGRADES
-@onready var upgrade_ui = {
-	"ui1": {
-		"btn": $UpgradeUI/VBoxContainer/Upgrade1/UpgradeButton,
-		"qty": $UpgradeUI/VBoxContainer/Upgrade1/QuantityLabel,
-		"cost": $UpgradeUI/VBoxContainer/Upgrade1/CostLabel,
-		"bulk": $UpgradeUI/VBoxContainer/Upgrade1/BulkEdit
-	},
-	"ui2": {
-		"btn": $UpgradeUI/VBoxContainer/Upgrade2/UpgradeButton,
-		"qty": $UpgradeUI/VBoxContainer/Upgrade2/QuantityLabel,
-		"cost": $UpgradeUI/VBoxContainer/Upgrade2/CostLabel,
-		"bulk": $UpgradeUI/VBoxContainer/Upgrade2/BulkEdit
-	},
-	"ui3": {
-		"btn": $UpgradeUI/VBoxContainer/Upgrade3/UpgradeButton,
-		"qty": $UpgradeUI/VBoxContainer/Upgrade3/QuantityLabel,
-		"cost": $UpgradeUI/VBoxContainer/Upgrade3/CostLabel,
-		"bulk": $UpgradeUI/VBoxContainer/Upgrade3/BulkEdit
-	},
-	"ui4": {
-		"btn": $UpgradeUI/VBoxContainer/Upgrade4/UpgradeButton,
-		"qty": $UpgradeUI/VBoxContainer/Upgrade4/QuantityLabel,
-		"cost": $UpgradeUI/VBoxContainer/Upgrade4/CostLabel,
-		"bulk": $UpgradeUI/VBoxContainer/Upgrade4/BulkEdit
-	},
-	"ui5": {
-		"btn": $UpgradeUI/VBoxContainer/Upgrade5/UpgradeButton,
-		"qty": $UpgradeUI/VBoxContainer/Upgrade5/QuantityLabel,
-		"cost": $UpgradeUI/VBoxContainer/Upgrade5/CostLabel,
-		"bulk": $UpgradeUI/VBoxContainer/Upgrade5/BulkEdit
-	}
-}
+var upgrades_cards: Dictionary = {}
+@onready var upgrade_templates: Panel = $UpgradeUI/VBoxContainer/UpgradeTemplate
+@onready var upgrade_lists: VBoxContainer = $UpgradeUI/VBoxContainer
 
 # SOUNDS
 @onready var asp: AudioStreamPlayer = $"../AudioStreamPlayer"
@@ -283,8 +254,8 @@ func _ready() -> void:
 			print(Events.prestige)
 		)
 		
-	for id in upgrade_ui:
-		var btn = upgrade_ui[id]["btn"]
+	for id in upgrades_cards:
+		var btn = upgrades_cards[id]["btn"]
 		btn.pressed.connect(func() -> void:
 			var amt = get_bulk_amount(id)
 			if Events.buy_upgrade_bulk(id, amt):
@@ -373,6 +344,7 @@ func _ready() -> void:
 	setup_tax_buttos()
 	setup_military_buttons()
 	dynamic_miletstone_ui()
+	dynamic_upgrades_ui()
 	refresh_all_ui()
 	
 	await get_tree().create_timer(2.0).timeout
@@ -470,9 +442,9 @@ func refresh_all_ui() -> void:
 		else:
 			infolabel_stab_one.text = "Cost: not enough"
 		
-		for id in upgrade_ui:
+		for id in upgrades_cards:
 			var u: Dictionary = Events.upgrades[id]
-			var ui: Dictionary = upgrade_ui[id]
+			var ui: Dictionary = upgrades_cards[id]
 			var amt = get_bulk_amount(id)
 			var qty = amt
 			var cost = Events.get_bulk_cost(float(u["cost"]), float(u["costx"]), qty)
@@ -708,10 +680,15 @@ func sync_focused_milestone() -> void:
 		s_progress.value = 0.0
 	else:
 		var m: Dictionary = Events.milestones[id]
+		var type = str(m.get("type"))
 		var target = float(m.get("target", 0.0))
+		var ips = Events.get_ips()
 		s_milestone_label.text = str(m.get("title", id))
 		s_progress.max_value = target
-		s_progress.value = minf(Events.treasury, target)
+		if type == "treasury":
+			s_progress.value = minf(Events.treasury, target)
+		elif type == "ips":
+			s_progress.value = minf(ips, target)
 	for m_id in milestone_cards:
 		var fbtn = milestone_cards[m_id]["focus"]
 		var is_focused = (m_id == id)
@@ -887,11 +864,14 @@ func set_focused_milestone(id: String) -> void:
 func get_milestone_progress(id: String) -> float:
 	var m: Dictionary = Events.milestones.get(id, {})
 	var target = float(m.get("target", 0.0))
+	var ips = Events.get_ips()
 	if target <= 0.0:
 		return 0.0
 	match str(m.get("type", "")):
 		"treasury":
 			return Events.treasury / target
+		"ips":
+			return ips / target
 	return 0.0
 	
 # OFFLINE LOGIC
@@ -1008,8 +988,49 @@ func confirm_tree_research() -> void:
 		refresh_all_ui()
 	
 # UPGRADES LOGIC
+func dynamic_upgrades_ui() -> void:
+	for id in upgrades_cards:
+		var card = upgrades_cards[id].get("root")
+		if is_instance_valid(card):
+			card.queue_free()
+	upgrades_cards.clear()
+	
+	for id in Events.upgrades:
+		var data: Dictionary = Events.upgrades[id]
+		var card = upgrade_templates.duplicate()
+		card.name = str(id)
+		card.visible = true
+		upgrade_lists.add_child(card)
+		
+		var title_label = card.get_node("UpgradeLabel")
+		var cost_label = card.get_node("CostLabel")
+		var qty_label = card.get_node("QuantityLabel")
+		var upgrade_button = card.get_node("UpgradeButton")
+		var bulk_edit = card.get_node("BulkEdit")
+		
+		var title = str(data.get("title", id))
+		var cost = float(data.get("cost", 0.0))
+		var qty = float(data.get("qty"))
+		
+		title_label.text = title
+		cost_label.text = "Cost: $" + str(cost)
+		qty_label.text = str(qty) + "x"
+		
+		upgrade_button.pressed.connect(func() -> void:
+			var amount = get_bulk_amount(id)
+			if Events.buy_upgrade_bulk(id, amount) > 0:
+				play_sfx(upgrade_sfx)
+			)
+		upgrades_cards[id] = {
+			"root": card,
+			"btn": upgrade_button,
+			"qty": qty_label,
+			"cost": cost_label,
+			"bulk": bulk_edit
+		}
+
 func get_bulk_amount(id: String) -> int:
-	var bulk = upgrade_ui[id].get("bulk")
+	var bulk = upgrades_cards[id].get("bulk")
 	if bulk == null:
 		return 1
 	var raw = bulk.text.strip_edges().to_lower()
