@@ -164,6 +164,7 @@ var milestone_cards: Dictionary = {}
 # BACKGROUND VISUALS
 @onready var people: Node2D = $People
 @onready var person: Node2D = $People/Person
+@onready var caravan: Node2D = $People/Caravan
 
 @onready var tier_empire1: Node2D = $Empire/Tier1
 @onready var tier_empire2: Node2D = $Empire/Tier2
@@ -386,6 +387,7 @@ func _physics_process(delta: float) -> void:
 		Events.res_water_penalty()
 
 		spawn_person()
+		spawn_caravan()
 		if Events.stability > 100:
 			Events.stability = 100
 	
@@ -540,6 +542,7 @@ func refresh_all_ui() -> void:
 				btn.disabled = true
 			else:
 				btn.text = "research"
+				btn.disabled = false
 				
 		if Events.tree_research_started == true:
 			var data: Dictionary = Events.trees.get(Events.researching_tree_id, {})
@@ -723,10 +726,15 @@ func spawn_floating_label() -> void:
 	var dup = stone_label.duplicate()
 	stone_label.get_parent().add_child(dup)
 	dup.position = Vector2(randi_range(250, 300), randi_range(540, 580))
-	if Events.selfwork_hit == true:
-		dup.text = "hit"
-	elif Events.selfwork_hit == false:
-		dup.text = "miss"
+	
+	if dup.label_settings:
+		dup.label_settings = dup.label_settings.duplicate()
+		if Events.selfwork_hit == true:
+			dup.text = "hit"
+			dup.label_settings.font_color = Color(0.0, 0.413, 0.0, 1.0)
+		elif Events.selfwork_hit == false:
+			dup.text = "miss"
+			dup.label_settings.font_color = Color(0.606, 0.0, 0.0, 1.0)
 	var tween = create_tween()
 	var tween_opa = create_tween()
 	tween.tween_property(dup, "position:y", 300, 3.0)
@@ -1060,8 +1068,18 @@ func spawn_person() -> void:
 		dup.visible = true
 		dup.position.x = randi_range(-50, 450)
 		var tween = create_tween()
-		var tween_opa = create_tween()
-		tween_opa.tween_property(dup, "modulate:a", 1.0, 1.0)
-		tween.tween_property(dup, "position:x", randi_range(-50, 450), 10.0)
-		await tween.finished
-		dup.queue_free()
+		tween.tween_property(dup, "modulate:a", 1.0, 1.0)
+		tween.parallel().tween_property(dup, "position:x", randi_range(-50, 450), 10.0)
+		tween.tween_property(dup, "modulate:a", 0.0, 1.0)
+		tween.tween_callback(dup.queue_free)
+		
+func spawn_caravan() -> void:
+	var dup = caravan.duplicate()
+	people.add_child(dup)
+	dup.visible = true
+	dup.position.x = 450
+	var tween = create_tween()
+	tween.tween_property(dup, "modulate:a", 1.0, 1.0)
+	tween.parallel().tween_property(dup, "position:x", -50, 5.0)
+	tween.tween_property(dup, "modulate:a", 0.0, 1.0)
+	tween.tween_callback(dup.queue_free)
