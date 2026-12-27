@@ -69,6 +69,7 @@ extends CanvasLayer
 @onready var s_progress: ProgressBar = $SMilestoneUI/ProgressBar
 @onready var population_label: Label = $StatsUI/PopulationLabel
 @onready var food_label: Label = $StatsUI/FoodLabel
+@onready var water_label: Label = $StatsUI/WaterLabel
 
 @onready var people: Node2D = $People
 @onready var person: Node2D = $People/Person
@@ -124,6 +125,12 @@ extends CanvasLayer
 		"qty": $UpgradeUI/VBoxContainer/Upgrade4/QuantityLabel,
 		"cost": $UpgradeUI/VBoxContainer/Upgrade4/CostLabel,
 		"bulk": $UpgradeUI/VBoxContainer/Upgrade4/BulkEdit
+	},
+	"ui5": {
+		"btn": $UpgradeUI/VBoxContainer/Upgrade5/UpgradeButton,
+		"qty": $UpgradeUI/VBoxContainer/Upgrade5/QuantityLabel,
+		"cost": $UpgradeUI/VBoxContainer/Upgrade5/CostLabel,
+		"bulk": $UpgradeUI/VBoxContainer/Upgrade5/BulkEdit
 	}
 }
 
@@ -373,6 +380,7 @@ func _physics_process(delta: float) -> void:
 		Events.tax_penalty()
 		Events.military_penalty()
 		Events.res_food_penalty()
+		Events.res_water_penalty()
 		check_winlose()
 		if ips > 0:
 			Events.treasury += ips
@@ -381,6 +389,7 @@ func _physics_process(delta: float) -> void:
 		if Events.stability > 100:
 			Events.stability = 100
 		Events.res_food += Events.get_res_food()
+		Events.res_water += Events.get_res_water()
 			
 	if Events.tree_research_started == true:
 		Events.tick_research(delta)
@@ -564,6 +573,7 @@ func refresh_all_ui() -> void:
 		ni_label.text = "$" + str(Events.get_ips())
 		population_label.text = "👥" + Events.format_number(Events.population)
 		food_label.text = Events.format_number(Events.res_food)
+		water_label.text = Events.format_number(Events.res_water)
 		
 		if Events.treasury >= 3.0:
 			infolabel_stab_one.text = "Cost: $" + str(stabilize_cost)

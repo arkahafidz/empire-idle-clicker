@@ -13,6 +13,7 @@ var prestige_points: int = 0
 var population: int = 100
 
 var res_food: float = 0
+var res_water: float = 0
 
 const offline_min = 60.0
 const offline_max = 14400
@@ -29,9 +30,10 @@ var selfwork_hit: bool = false
 
 var upgrades: Dictionary = {
 	"ui1": {"type": "cps", "effect": 1, "cost": 15.0, "qty": 0, "costx": 1.6},
-	"ui2": {"type": "ips", "effect": 1, "cost": 50.0, "qty": 0, "costx": 1.6},
+	"ui2": {"type": "ips/food", "effect": 1, "cost": 50.0, "qty": 0, "costx": 1.6},
 	"ui3": {"type": "hitchance", "effect": 0.02, "cost": 5.0, "qty": 0, "costx": 1.6},
-	"ui4": {"type": "efficieny", "effect": 0.5, "cost": 11.0, "qty": 0, "costx": 1.6}
+	"ui4": {"type": "efficieny", "effect": 0.5, "cost": 11.0, "qty": 0, "costx": 1.6},
+	"ui5": {"type": "water", "effect": 1, "cost": 30.0, "qty": 0, "costx": 1.6}
 }
 
 var prestige_upgrades: Dictionary = {
@@ -183,12 +185,12 @@ const milestones = {
 }
 
 func get_cps() -> float:
-	var base: int = 1 + upgrades["ui1"]["qty"] * upgrades["ui1"]["effect"]
+	var base: float = 1 + upgrades["ui1"]["qty"] * upgrades["ui1"]["effect"]
 	var mult: float = float(prestige) * pow(prestige_upgrades["p1"]["effect"], prestige_upgrades["p1"]["qty"])
 	var tree_mult: float = 1.0
 	if has_tree("invest_economy"):
 		tree_mult *= 1.5
-	return int(round(base * mult * tree_mult))
+	return round(base * mult * tree_mult)
 	
 func get_gross_income() -> float:
 	var base: int = upgrades["ui2"]["qty"] * upgrades["ui2"]["effect"]
@@ -221,7 +223,11 @@ func get_efficiency() -> float:
 	return base
 	
 func get_res_food() -> float:
-	var base: int = upgrades["ui2"]["qty"] * upgrades["ui2"]["effect"] * 10
+	var base: float = upgrades["ui2"]["qty"] * upgrades["ui2"]["effect"] * 10
+	return round(base)
+	
+func get_res_water() -> float:
+	var base: float = upgrades["ui5"]["qty"] * upgrades["ui5"]["effect"] * 10
 	return round(base)
 	
 func buy_upgrade(id: String) -> bool:
@@ -334,6 +340,10 @@ func military_penalty() -> void:
 
 func res_food_penalty() -> void:
 	if res_food < population * 0.1:
+		stability -= 0.5
+	
+func res_water_penalty() -> void:
+	if res_water < population * 0.1:
 		stability -= 0.5
 	
 func can_choose_tree(id: String) -> bool:
