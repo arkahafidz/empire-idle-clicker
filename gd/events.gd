@@ -2,45 +2,37 @@ extends Node
 
 signal ui_changed
 
+# LEVELS
 enum tax_level { low, medium, high}
 enum military_level {low, medium, high}
 
+# STATS
 var treasury: float = 0
 var stability: float = 50.0
 var prestige: int = 1
 var prestige_cost: float = 50000.0
 var prestige_points: int = 0
 var population: int = 100
-
 var res_food: float = 0
 var res_water: float = 0
 
+# OFFLINE
 const offline_min = 60.0
 const offline_max = 14400
 var pending_offline_gain = 0
 var pending_offline = 0
 
+# GAME STATE
 var game_running: bool = true
-var current_event_id: int = 0
 
+# WORK
 var selfwork_chance: float = 0.2
 var selfwork_pickaxe_damage: float = 1.0
 var selfwork_stone_durability: float = 5.0
 var selfwork_hit: bool = false
 
-var upgrades: Dictionary = {
-	"ui1": {"type": "cps", "effect": 1, "cost": 15.0, "qty": 0, "costx": 1.6},
-	"ui2": {"type": "ips/food", "effect": 1, "cost": 50.0, "qty": 0, "costx": 1.6},
-	"ui3": {"type": "hitchance", "effect": 0.02, "cost": 5.0, "qty": 0, "costx": 1.6},
-	"ui4": {"type": "efficieny", "effect": 0.5, "cost": 11.0, "qty": 0, "costx": 1.6},
-	"ui5": {"type": "water", "effect": 1, "cost": 30.0, "qty": 0, "costx": 1.6}
-}
-
-var prestige_upgrades: Dictionary = {
-	"p1": {"type": "cps_mult", "effect": 1.2, "cost": 1.0, "qty": 0, "costx": 2.0},
-	"p2": {"type": "ips_mult", "effect": 1.2, "cost": 1.0, "qty": 0, "costx": 2.0}
-}
-
+# INCIDENTS/EVENTS
+var current_event_id: int = 0
 var incident_data: Dictionary = {
 	1: {
 		"text": "famine haunts the empire", 
@@ -56,8 +48,25 @@ var incident_data: Dictionary = {
 	}
 }
 
+# UPGRADES
+var upgrades: Dictionary = {
+	"ui1": {"type": "cps", "effect": 1, "cost": 15.0, "qty": 0, "costx": 1.6},
+	"ui2": {"type": "ips/food", "effect": 1, "cost": 50.0, "qty": 0, "costx": 1.6},
+	"ui3": {"type": "hitchance", "effect": 0.02, "cost": 5.0, "qty": 0, "costx": 1.6},
+	"ui4": {"type": "efficieny", "effect": 0.5, "cost": 11.0, "qty": 0, "costx": 1.6},
+	"ui5": {"type": "water", "effect": 1, "cost": 30.0, "qty": 0, "costx": 1.6}
+}
+
+# PRESTIGE UPGRADES
+var prestige_upgrades: Dictionary = {
+	"p1": {"type": "cps_mult", "effect": 1.2, "cost": 1.0, "qty": 0, "costx": 2.0},
+	"p2": {"type": "ips_mult", "effect": 1.2, "cost": 1.0, "qty": 0, "costx": 2.0}
+}
+
+# LAW
 var current_tax: tax_level = tax_level.medium
 var current_military: military_level = military_level.medium
+var hired_advisors: Array[String] = []
 
 const tax_conf = {
 	tax_level.low: {
@@ -83,8 +92,26 @@ const military_conf = {
 	}
 }
 
-var unlocked_tree: Array[String] = []
+const advisors = {
+	"ad1": {
+		"name": "Mr. Prabs",
+		"cost": 150,
+		"stab_ps": 0.1
+	},
+	"ad2": {
+		"name": "Mr. qepkui",
+		"cost": 300,
+		"stab_ps": 0.3
+	},
+	"ad3": {
+		"name": "Uaawwaopop",
+		"cost": 500,
+		"stab_ps": 0.6
+	}
+}
 
+# FOCUS TREE
+var unlocked_tree: Array[String] = []
 var tree_research_time: float = 0.0
 var tree_research_started: bool = false
 var researching_tree_id: String = ""
@@ -147,26 +174,7 @@ const trees = {
 	}
 }
 
-var hired_advisors: Array[String] = []
-
-const advisors = {
-	"ad1": {
-		"name": "Mr. Prabs",
-		"cost": 150,
-		"stab_ps": 0.1
-	},
-	"ad2": {
-		"name": "Mr. qepkui",
-		"cost": 300,
-		"stab_ps": 0.3
-	},
-	"ad3": {
-		"name": "Uaawwaopop",
-		"cost": 500,
-		"stab_ps": 0.6
-	}
-}
-
+# MILESTONE
 var claimed_milestones: Array[String] = []
 
 const milestones = {
