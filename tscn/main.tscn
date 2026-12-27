@@ -3690,13 +3690,14 @@ offset_top = 60.0
 offset_right = 483.0
 offset_bottom = 324.0
 
-[node name="Milestone1" type="Panel" parent="MainUI/MilestoneUI/VBoxContainer" unique_id=410730210]
+[node name="MilestoneTemplate" type="Panel" parent="MainUI/MilestoneUI/VBoxContainer" unique_id=410730210]
+visible = false
 custom_minimum_size = Vector2(384, 77)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/panel = ExtResource("3_8wxc5")
 
-[node name="MilestoneLabel" type="Label" parent="MainUI/MilestoneUI/VBoxContainer/Milestone1" unique_id=1822399710]
+[node name="MilestoneLabel" type="Label" parent="MainUI/MilestoneUI/VBoxContainer/MilestoneTemplate" unique_id=1822399710]
 layout_mode = 0
 offset_left = 21.0
 offset_top = 12.0
@@ -3705,7 +3706,7 @@ offset_bottom = 35.0
 text = "First $1K !"
 label_settings = SubResource("LabelSettings_agxn6")
 
-[node name="RewardsLabel" type="Label" parent="MainUI/MilestoneUI/VBoxContainer/Milestone1" unique_id=300592875]
+[node name="RewardsLabel" type="Label" parent="MainUI/MilestoneUI/VBoxContainer/MilestoneTemplate" unique_id=300592875]
 layout_mode = 0
 offset_left = 21.0
 offset_top = 43.0
@@ -3714,7 +3715,7 @@ offset_bottom = 66.0
 text = "Reach $1K Treasury (Rewards: $525)"
 label_settings = SubResource("LabelSettings_agxn6")
 
-[node name="ClaimButton" type="Button" parent="MainUI/MilestoneUI/VBoxContainer/Milestone1" unique_id=1022724066]
+[node name="ClaimButton" type="Button" parent="MainUI/MilestoneUI/VBoxContainer/MilestoneTemplate" unique_id=1022724066]
 layout_mode = 0
 offset_left = 361.0
 offset_top = 25.0
@@ -3732,67 +3733,7 @@ theme_override_styles/hover = ExtResource("3_a7rub")
 theme_override_styles/disabled = ExtResource("5_8kplt")
 text = "not yet"
 
-[node name="FocusButton" type="Button" parent="MainUI/MilestoneUI/VBoxContainer/Milestone1" unique_id=414820137]
-layout_mode = 0
-offset_left = 304.0
-offset_top = 24.0
-offset_right = 357.0
-offset_bottom = 55.0
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
-theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
-theme_override_colors/font_disabled_color = Color(0, 0, 0, 1)
-theme_override_fonts/font = ExtResource("2_a7rub")
-theme_override_font_sizes/font_size = 20
-theme_override_styles/normal = SubResource("StyleBoxFlat_863k2")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_y5plf")
-theme_override_styles/hover = ExtResource("3_a7rub")
-theme_override_styles/disabled = ExtResource("5_8kplt")
-text = "focus"
-
-[node name="Milestone2" type="Panel" parent="MainUI/MilestoneUI/VBoxContainer" unique_id=1155261984]
-custom_minimum_size = Vector2(384, 77)
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_styles/panel = ExtResource("3_8wxc5")
-
-[node name="MilestoneLabel" type="Label" parent="MainUI/MilestoneUI/VBoxContainer/Milestone2" unique_id=1528376134]
-layout_mode = 0
-offset_left = 21.0
-offset_top = 12.0
-offset_right = 105.0
-offset_bottom = 35.0
-text = "First $10K !"
-label_settings = SubResource("LabelSettings_agxn6")
-
-[node name="RewardsLabel" type="Label" parent="MainUI/MilestoneUI/VBoxContainer/Milestone2" unique_id=92752601]
-layout_mode = 0
-offset_left = 21.0
-offset_top = 43.0
-offset_right = 82.0
-offset_bottom = 66.0
-text = "Reach $1K Treasury (Rewards: $4999)"
-label_settings = SubResource("LabelSettings_agxn6")
-
-[node name="ClaimButton" type="Button" parent="MainUI/MilestoneUI/VBoxContainer/Milestone2" unique_id=861165288]
-layout_mode = 0
-offset_left = 361.0
-offset_top = 25.0
-offset_right = 457.0
-offset_bottom = 56.0
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
-theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
-theme_override_colors/font_disabled_color = Color(0, 0, 0, 1)
-theme_override_fonts/font = ExtResource("2_a7rub")
-theme_override_font_sizes/font_size = 20
-theme_override_styles/normal = SubResource("StyleBoxFlat_863k2")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_y5plf")
-theme_override_styles/hover = ExtResource("3_a7rub")
-theme_override_styles/disabled = ExtResource("5_8kplt")
-text = "not yet"
-
-[node name="FocusButton" type="Button" parent="MainUI/MilestoneUI/VBoxContainer/Milestone2" unique_id=1863422120]
+[node name="FocusButton" type="Button" parent="MainUI/MilestoneUI/VBoxContainer/MilestoneTemplate" unique_id=414820137]
 layout_mode = 0
 offset_left = 304.0
 offset_top = 24.0

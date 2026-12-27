@@ -192,6 +192,7 @@ const milestones = {
 	}
 }
 
+# GET LOGIC
 func get_cps() -> float:
 	var base: float = 1 + upgrades["ui1"]["qty"] * upgrades["ui1"]["effect"]
 	var mult: float = float(prestige) * pow(prestige_upgrades["p1"]["effect"], prestige_upgrades["p1"]["qty"])
@@ -238,17 +239,13 @@ func get_res_water() -> float:
 	var base: float = upgrades["ui5"]["qty"] * upgrades["ui5"]["effect"] * 10
 	return round(base)
 	
-func buy_upgrade(id: String) -> bool:
-	var u: Dictionary = upgrades[id]
-	var cost = int(u["cost"])
-	if treasury < cost:
-		return false
-	treasury -= cost
-	u["qty"] += 1
-	u["cost"] = u["cost"] * u["costx"]
-	ui_changed.emit()
-	return true
+func get_tax_mult() -> float:
+	return float(tax_conf[current_tax]["ips_mult"])
+
+func get_military_mult() -> float:
+	return float(military_conf[current_military]["ips_mult"])
 	
+# UPGRADES LOGIC
 func buy_prestige_upgrade(id: String) -> bool:
 	var u: Dictionary = prestige_upgrades[id]
 	var cost = int(u["cost"])
@@ -260,6 +257,30 @@ func buy_prestige_upgrade(id: String) -> bool:
 	ui_changed.emit()
 	return true
 	
+func get_bulk_cost(base: float, mult: float, count: int) -> float:
+	if count <= 0:
+		return 0.0
+	if is_equal_approx(mult, 1.0):
+		return base * float(count)
+	return base * (pow(mult, count) - 1.0)  / (mult - 1.0)
+	
+func buy_upgrade_bulk(id: String, amount: int) -> int:
+	if amount <= 0:
+		return 0
+	var u: Dictionary = upgrades[id]
+	var base = float(u["cost"])
+	var mult = float(u["costx"])
+	
+	var total_cost = get_bulk_cost(base, mult, amount)
+	if treasury < total_cost:
+		return 0
+	treasury -= total_cost
+	u["qty"] += amount
+	u["cost"] = base * pow(mult, amount)
+	ui_changed.emit()
+	return amount
+	
+# PRESTIGE LOGIC
 func trigger_rebirth() -> bool:
 	var cost = int(prestige_cost)
 	if treasury < cost and stability < 75.0:
@@ -273,6 +294,7 @@ func trigger_rebirth() -> bool:
 	ui_changed.emit()
 	return true
 
+# INCIDENTS/EVENTS LOGIC
 func pick_indidents(number: int) -> Dictionary:
 	if not incident_data.has(number):
 		current_event_id = 0
@@ -280,18 +302,59 @@ func pick_indidents(number: int) -> Dictionary:
 	current_event_id = number
 	return incident_data[number]
 	
+# PENALTY LOGIC
 func stability_penalty() -> float:
-	if Events.stability >= 31:
-		print("none")
-		return 1.0
-	elif Events.stability >= 70:
+	if Events.stability >= 70:
 		print("2x")
 		return 1.3
+	elif Events.stability >= 31:
+		print("1x")
+		return 1.0
 	elif Events.stability <= 30:
 		print("0.5x")
 		return 0.4
 	return 1.0
 	
+func tax_penalty() -> void:
+	if Events.current_tax == Events.tax_level.low:
+		Events.stability -= 0.2
+	elif Events.current_tax == Events.tax_level.medium:
+		Events.stability -= 0.6
+	elif Events.current_tax == Events.tax_level.high:
+		Events.stability -= 1.2
+		
+func military_penalty() -> void:
+	if Events.current_military == Events.military_level.low:
+		Events.stability += 0.2
+	elif Events.current_military == Events.military_level.medium:
+		Events.stability += 0.6
+	elif Events.current_military == Events.military_level.high:
+		stability += 1.2
+
+func res_food_penalty() -> void:
+	if res_food < population * 0.1:
+		stability -= 0.5
+	
+func res_water_penalty() -> void:
+	if res_water < population * 0.1:
+		stability -= 0.5
+		
+func tree_stability_penalty() -> void:
+	if has_tree("open_market"):
+		stability -= 0.4
+	if has_tree("invest_economy"):
+		stability -= 0.6
+	if has_tree("give_absolute_freedom"):
+		stability -= 1.0
+		
+	if has_tree("empire_control"):
+		stability += 0.7
+	if has_tree("media_control"):
+		stability += 0.4
+	if has_tree("proclaim_military"):
+		stability += 0.8
+	
+# FORMAT NUMBER LOGIC
 func format_number(val: float) -> String:
 	var sign = "-" if val < 0.0 else ""
 	var n = absf(val)
@@ -312,47 +375,18 @@ func format_number(val: float) -> String:
 		return sign + str(rounded) + belakangnya[idx]
 	return sign + str(int(round(n))) + belakangnya[idx]
 
+# SET LOGIC
 func set_tax_level(lvl: tax_level) -> void:
 	if current_tax == lvl:
 		return
 	current_tax = lvl
 	ui_changed.emit()
 	
-func get_tax_mult() -> float:
-	return float(tax_conf[current_tax]["ips_mult"])
-	
-func tax_penalty() -> void:
-	if Events.current_tax == Events.tax_level.low:
-		Events.stability -= 0.2
-	elif Events.current_tax == Events.tax_level.medium:
-		Events.stability -= 0.6
-	elif Events.current_tax == Events.tax_level.high:
-		Events.stability -= 1.2
-		
 func set_military_level(lvl: military_level) -> void:
 	if current_military == lvl:
 		return
 	current_military = lvl
 	ui_changed.emit()
-		
-func get_military_mult() -> float:
-	return float(military_conf[current_military]["ips_mult"])
-	
-func military_penalty() -> void:
-	if Events.current_military == Events.military_level.low:
-		Events.stability += 0.2
-	elif Events.current_military == Events.military_level.medium:
-		Events.stability += 0.6
-	elif Events.current_military == Events.military_level.high:
-		stability += 1.2
-
-func res_food_penalty() -> void:
-	if res_food < population * 0.1:
-		stability -= 0.5
-	
-func res_water_penalty() -> void:
-	if res_water < population * 0.1:
-		stability -= 0.5
 	
 func can_choose_tree(id: String) -> bool:
 	var data: Dictionary = trees[id]
@@ -367,6 +401,7 @@ func can_choose_tree(id: String) -> bool:
 			
 	return true
 
+# FOCUS TREE LOGIC
 func choose_tree(id: String) -> bool:
 	if unlocked_tree.has(id):
 		return false
@@ -398,21 +433,7 @@ func cancel_tree_research() -> void:
 func has_tree(id: String) -> bool:
 	return unlocked_tree.has((id))
 	
-func tree_stability_penalty() -> void:
-	if has_tree("open_market"):
-		stability -= 0.4
-	if has_tree("invest_economy"):
-		stability -= 0.6
-	if has_tree("give_absolute_freedom"):
-		stability -= 1.0
-		
-	if has_tree("empire_control"):
-		stability += 0.7
-	if has_tree("media_control"):
-		stability += 0.4
-	if has_tree("proclaim_military"):
-		stability += 0.8
-
+# ADVISOR LOGIC
 func has_advisor(id: String) -> bool:
 	return hired_advisors.has(id)
 	
@@ -434,6 +455,7 @@ func advisor_effect() -> void:
 	if has_advisor("ad3"):
 		stability += 0.6
 		
+# OFFLINE LOGIC
 func apply_offline_progress(last_saved: float) -> void:
 	var rn = Time.get_unix_time_from_system()
 	var elapsed = rn - last_saved
@@ -454,6 +476,7 @@ func apply_offline_progress(last_saved: float) -> void:
 	pending_offline = int(elapsed)
 	ui_changed.emit()
 	
+# MILESTONE LOGIC
 func is_milestone_unlocked(id: String) -> bool:
 	var m: Dictionary = milestones.get(id, {})
 	match str(m.get("type", "")):
@@ -482,29 +505,7 @@ func claim_milestone(id: String) -> bool:
 	ui_changed.emit()
 	return true
 	
-func get_bulk_cost(base: float, mult: float, count: int) -> float:
-	if count <= 0:
-		return 0.0
-	if is_equal_approx(mult, 1.0):
-		return base * float(count)
-	return base * (pow(mult, count) - 1.0)  / (mult - 1.0)
-	
-func buy_upgrade_bulk(id: String, amount: int) -> int:
-	if amount <= 0:
-		return 0
-	var u: Dictionary = upgrades[id]
-	var base = float(u["cost"])
-	var mult = float(u["costx"])
-	
-	var total_cost = get_bulk_cost(base, mult, amount)
-	if treasury < total_cost:
-		return 0
-	treasury -= total_cost
-	u["qty"] += amount
-	u["cost"] = base * pow(mult, amount)
-	ui_changed.emit()
-	return amount
-	
+# DANGER ZONE :3
 func reset_the_whole_game() -> void:
 	Savemanager.delete_data()
 	Events.set_script(preload("res://gd/fresh_events.gd"))

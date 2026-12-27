@@ -131,6 +131,8 @@ extends CanvasLayer
 @onready var close_offline_panel: Button = $OfflineUI/CloseButton
 
 # MILESTONE
+var milestone_cards: Dictionary = {}
+
 @onready var milestone_paneL: Panel = $MilestoneUI
 @onready var open_milestone: Button = $MilestoneButton
 @onready var close_milestone: Button = $MilestoneUI/CloseButton
@@ -139,16 +141,8 @@ extends CanvasLayer
 @onready var s_milestone_label: Label = $SMilestoneUI/MilestoneLabel
 @onready var s_progress: ProgressBar = $SMilestoneUI/ProgressBar
 
-@onready var milestone_cards = {
-	"m1": {
-		"btn": $MilestoneUI/VBoxContainer/Milestone1/ClaimButton,
-		"focus": $MilestoneUI/VBoxContainer/Milestone1/FocusButton
-	},
-	"m2": {
-		"btn": $MilestoneUI/VBoxContainer/Milestone2/ClaimButton,
-		"focus": $MilestoneUI/VBoxContainer/Milestone2/FocusButton
-	}
-}
+@onready var milestone_list: VBoxContainer = $MilestoneUI/VBoxContainer
+@onready var milestone_template: Panel = $MilestoneUI/VBoxContainer/MilestoneTemplate
 
 # WINLOSE
 @onready var winlose_panel: Panel = $WinLoseUI
@@ -377,6 +371,7 @@ func _ready() -> void:
 	Events.ui_changed.connect(refresh_all_ui)
 	setup_tax_buttos()
 	setup_military_buttons()
+	dynamic_miletstone_ui()
 	refresh_all_ui()
 	
 	await get_tree().create_timer(2.0).timeout
@@ -400,7 +395,8 @@ func _physics_process(delta: float) -> void:
 		check_winlose()
 		check_milestones()
 		
-		Events.population += 1
+		if Events.res_food > Events.population * 0.1 or Events.res_water > Events.population * 0.1:
+			Events.population += 1
 		Events.res_food += Events.get_res_food()
 		Events.res_water += Events.get_res_water()
 		if ips > 0:
@@ -829,6 +825,39 @@ func stabilize() -> void:
 		refresh_all_ui()
 		
 # MILESTONE LOGIC
+func dynamic_miletstone_ui() -> void:
+	for id in milestone_cards:
+		var card = milestone_cards[id].get("root")
+		if is_instance_valid(card):
+			card.queue_free()
+	milestone_cards.clear()
+	
+	for id in Events.milestones:
+		var data: Dictionary = Events.milestones[id]
+		var card = milestone_template.duplicate()
+		card.name = str(id)
+		card.visible = true
+		milestone_list.add_child(card)
+		
+		var title_label = card.get_node("MilestoneLabel")
+		var reward_label = card.get_node("RewardsLabel")
+		var claim_button = card.get_node("ClaimButton")
+		var focus_button = card.get_node("FocusButton")
+		
+		var title = str(data.get("title", id))
+		var reward = float(data.get("rewards", 0.0))
+		
+		title_label.text = title
+		reward_label.text = "Rewards: $" + str(reward)
+		
+		claim_button.pressed.connect(Events.claim_milestone.bind(id))
+		focus_button.pressed.connect(set_focused_milestone.bind(id))
+		milestone_cards[id] = {
+			"root": card,
+			"btn": claim_button,
+			"focus": focus_button
+		}
+
 func check_milestones() -> void:
 	var count = Events.get_claimable_notification()
 	milestone_circle.visible = count > 0
