@@ -234,7 +234,7 @@ var combo_selfwork_cd: float = 0.0
 var selfwork_space_cd: float = 0.0
 
 # COMBO
-var current_combo: int = 1
+var current_combo: int = 0
 
 # COSTS
 var stabilize_cost: int = int(Events.treasury * 0.75)
@@ -396,6 +396,8 @@ func _physics_process(delta: float) -> void:
 		check_milestones()
 		
 		Events.political_power += 0.1
+		Events.res_food -= 5
+		Events.res_water -= 5
 		if Events.res_food > Events.population * 0.1 or Events.res_water > Events.population * 0.1:
 			Events.population += 1
 		Events.res_food += Events.get_res_food()
@@ -416,6 +418,7 @@ func _physics_process(delta: float) -> void:
 		spawn_caravan()
 		if Events.stability > 100:
 			Events.stability = 100
+		refresh_all_ui()
 	
 	selfwork_space_cd -= delta
 	if selfwork_space_cd <= 0.0:
@@ -449,7 +452,7 @@ func refresh_all_ui() -> void:
 		treasury_label.text = "$" + Events.format_number(Events.treasury)
 		income_ps_label.text = "$" + Events.format_number(Events.get_ips()) + "/s"
 		rebirth_label_stats.text = "PP: " + str(Events.prestige_points)
-		cps_label.text = "Income per click: $" + Events.format_number(Events.get_cps() * current_combo)
+		cps_label.text = "Income per click: $" + Events.format_number(Events.get_cps() * current_combo * 1)
 		rebirth_cost_label.text = "Cost: $" + str(Events.prestige_cost) + " & Stability >= 75%"
 		stability_label.text = "%.1f%%" % Events.stability
 		tier_progress.value = Events.prestige
