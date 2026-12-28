@@ -94,8 +94,8 @@ var upgrades: Dictionary = {
 
 # PRESTIGE UPGRADES
 var prestige_upgrades: Dictionary = {
-	"p1": {"type": "cps_mult", "effect": 1.2, "cost": 1.0, "qty": 0, "costx": 2.0},
-	"p2": {"type": "ips_mult", "effect": 1.2, "cost": 1.0, "qty": 0, "costx": 2.0}
+	"p1": {"title": "2x CPS", "type": "cps_mult", "effect": 1.2, "cost": 1.0, "qty": 0, "costx": 2.0},
+	"p2": {"title": "2x IPS", "type": "ips_mult", "effect": 1.2, "cost": 1.0, "qty": 0, "costx": 2.0}
 }
 
 # LAW

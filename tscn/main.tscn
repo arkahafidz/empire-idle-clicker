@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://daujabbqipipy"]
 
 [ext_resource type="Script" uid="uid://mt3llxrko01e" path="res://gd/game.gd" id="1_8kplt"]
+[ext_resource type="Script" uid="uid://cy4dq6o2tpmpa" path="res://tscn/camera_2d.gd" id="1_ao1ln"]
 [ext_resource type="FontFile" uid="uid://bx46gj26eqvag" path="res://assets/Caveat-VariableFont_wght.ttf" id="2_a7rub"]
 [ext_resource type="StyleBox" uid="uid://bx7swoahiw5b5" path="res://assets/panel_flat_new.tres" id="3_8wxc5"]
 [ext_resource type="StyleBox" uid="uid://dsgn0opiswcop" path="res://assets/button.tres" id="3_a7rub"]
@@ -62,6 +63,29 @@ border_color = Color(0, 0, 0, 1)
 corner_radius_top_left = 10
 corner_radius_top_right = 10
 
+[sub_resource type="LabelSettings" id="LabelSettings_8kplt"]
+font = ExtResource("2_a7rub")
+font_size = 32
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d2uin"]
+bg_color = Color(0.46229059, 0.46229059, 0.46229059, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bnc66"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uf0e4"]
+bg_color = Color(0.5924475, 2.201982e-06, 4.3317675e-07, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hegun"]
+bg_color = Color(0.29219002, 0.29219005, 0.29219002, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mn6q8"]
+bg_color = Color(0.29411766, 0.29411766, 0.29411766, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tfptk"]
+bg_color = Color(0.29411766, 0.29411766, 0.29411766, 1)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kn363"]
 bg_color = Color(0.18359044, 0.18359044, 0.18359044, 1)
 
@@ -96,55 +120,6 @@ corner_radius_top_right = 100
 corner_radius_bottom_right = 100
 corner_radius_bottom_left = 100
 
-[sub_resource type="LabelSettings" id="LabelSettings_8kplt"]
-font = ExtResource("2_a7rub")
-font_size = 32
-font_color = Color(0, 0, 0, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d2uin"]
-bg_color = Color(0.46229059, 0.46229059, 0.46229059, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bnc66"]
-bg_color = Color(0, 0, 0, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uf0e4"]
-bg_color = Color(0.5924475, 2.201982e-06, 4.3317675e-07, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hegun"]
-bg_color = Color(0.29219002, 0.29219005, 0.29219002, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mn6q8"]
-bg_color = Color(0.29411766, 0.29411766, 0.29411766, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tfptk"]
-bg_color = Color(0.29411766, 0.29411766, 0.29411766, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_863k2"]
-bg_color = Color(0.9647059, 0.84313726, 0.69803923, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y5plf"]
-bg_color = Color(0.904888, 0.6937726, 0.4261191, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sqsrg"]
-bg_color = Color(1, 0.53035295, 0.49427575, 1)
-corner_radius_top_left = 100
-corner_radius_top_right = 100
-corner_radius_bottom_right = 100
-corner_radius_bottom_left = 100
-
-[sub_resource type="LabelSettings" id="LabelSettings_ao1ln"]
-font = ExtResource("2_a7rub")
-font_size = 20
-font_color = Color(0, 0, 0, 1)
-
 [sub_resource type="LabelSettings" id="LabelSettings_qtm2r"]
 font_size = 100
 font_color = Color(0, 0, 0, 1)
@@ -176,6 +151,32 @@ font_size = 20
 font_color = Color(0, 0, 0, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_agxn6"]
+font = ExtResource("2_a7rub")
+font_size = 20
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_863k2"]
+bg_color = Color(0.9647059, 0.84313726, 0.69803923, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y5plf"]
+bg_color = Color(0.904888, 0.6937726, 0.4261191, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sqsrg"]
+bg_color = Color(1, 0.53035295, 0.49427575, 1)
+corner_radius_top_left = 100
+corner_radius_top_right = 100
+corner_radius_bottom_right = 100
+corner_radius_bottom_left = 100
+
+[sub_resource type="LabelSettings" id="LabelSettings_ao1ln"]
 font = ExtResource("2_a7rub")
 font_size = 20
 font_color = Color(0, 0, 0, 1)
@@ -376,676 +377,629 @@ thickness = 5
 
 [node name="Node2D" type="Node2D" unique_id=358139003]
 
-[node name="MainUI" type="CanvasLayer" parent="." unique_id=335895361]
-script = ExtResource("1_8kplt")
+[node name="Camera2D" type="Camera2D" parent="." unique_id=535889692]
+script = ExtResource("1_ao1ln")
 
-[node name="Visuals" type="Node2D" parent="MainUI" unique_id=439831248]
+[node name="Visuals" type="Node2D" parent="." unique_id=439831248]
 metadata/_edit_lock_ = true
 
-[node name="Sky" type="Panel" parent="MainUI/Visuals" unique_id=1051204846]
+[node name="Sky" type="Panel" parent="Visuals" unique_id=1051204846]
 offset_left = -48.0
 offset_top = -37.0
 offset_right = 1203.0
 offset_bottom = 690.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_jivgt")
 metadata/_edit_lock_ = true
 
-[node name="Panel" type="Panel" parent="MainUI/Visuals" unique_id=1045967418]
+[node name="Panel" type="Panel" parent="Visuals" unique_id=1045967418]
 offset_left = 494.0
 offset_top = 379.0
 offset_right = 694.0
 offset_bottom = 483.0
 scale = Vector2(1.575254, 1.3861054)
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_66cgr")
 metadata/_edit_lock_ = true
 
-[node name="Panel30" type="Panel" parent="MainUI/Visuals" unique_id=1075467127]
+[node name="Panel30" type="Panel" parent="Visuals" unique_id=1075467127]
 offset_left = 834.0
 offset_top = 195.0
 offset_right = 942.9662
 offset_bottom = 334.94415
 rotation = 0.7853982
 scale = Vector2(2.7863379, 2.4517684)
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_13evn")
 metadata/_edit_lock_ = true
 
-[node name="Panel58" type="Panel" parent="MainUI/Visuals" unique_id=1430458449]
+[node name="Panel58" type="Panel" parent="Visuals" unique_id=1430458449]
 offset_left = 1022.0
 offset_top = 260.0
 offset_right = 1130.9662
 offset_bottom = 399.94415
 rotation = 0.7853982
 scale = Vector2(2.7863379, 2.4517684)
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_13evn")
 metadata/_edit_lock_ = true
 
-[node name="Panel59" type="Panel" parent="MainUI/Visuals" unique_id=116691769]
+[node name="Panel59" type="Panel" parent="Visuals" unique_id=116691769]
 offset_left = 600.0
 offset_top = 297.0
 offset_right = 708.9662
 offset_bottom = 436.94415
 rotation = 0.7853982
 scale = Vector2(2.7863379, 2.4517684)
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_13evn")
 metadata/_edit_lock_ = true
 
-[node name="Panel4" type="Panel" parent="MainUI/Visuals" unique_id=71770582]
+[node name="Panel4" type="Panel" parent="Visuals" unique_id=71770582]
 offset_left = 100.0
 offset_top = 151.0
 offset_right = 143.0
 offset_bottom = 165.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_8kplt")
 metadata/_edit_lock_ = true
 
-[node name="Panel5" type="Panel" parent="MainUI/Visuals" unique_id=1238502571]
+[node name="Panel5" type="Panel" parent="Visuals" unique_id=1238502571]
 offset_left = 121.0
 offset_top = 137.0
 offset_right = 164.0
 offset_bottom = 151.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_8kplt")
 metadata/_edit_lock_ = true
 
-[node name="Panel6" type="Panel" parent="MainUI/Visuals" unique_id=687847006]
+[node name="Panel6" type="Panel" parent="Visuals" unique_id=687847006]
 offset_left = 143.0
 offset_top = 151.0
 offset_right = 186.0
 offset_bottom = 165.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_8kplt")
 metadata/_edit_lock_ = true
 
-[node name="Panel7" type="Panel" parent="MainUI/Visuals" unique_id=409689653]
+[node name="Panel7" type="Panel" parent="Visuals" unique_id=409689653]
 offset_left = 404.0
 offset_top = 186.0
 offset_right = 447.0
 offset_bottom = 200.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_8kplt")
 metadata/_edit_lock_ = true
 
-[node name="Panel8" type="Panel" parent="MainUI/Visuals" unique_id=896341920]
+[node name="Panel8" type="Panel" parent="Visuals" unique_id=896341920]
 offset_left = 426.0
 offset_top = 172.0
 offset_right = 469.0
 offset_bottom = 186.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_8kplt")
 metadata/_edit_lock_ = true
 
-[node name="Panel9" type="Panel" parent="MainUI/Visuals" unique_id=896420102]
+[node name="Panel9" type="Panel" parent="Visuals" unique_id=896420102]
 offset_left = 447.0
 offset_top = 186.0
 offset_right = 490.0
 offset_bottom = 200.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_8kplt")
 metadata/_edit_lock_ = true
 
-[node name="Panel24" type="Panel" parent="MainUI/Visuals" unique_id=1478716255]
+[node name="Panel24" type="Panel" parent="Visuals" unique_id=1478716255]
 offset_left = 1043.0
 offset_top = 115.0
 offset_right = 1109.0
 offset_bottom = 181.19188
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_qaw6y")
 metadata/_edit_lock_ = true
 
-[node name="Panel10" type="Panel" parent="MainUI/Visuals" unique_id=1931689174]
+[node name="Panel10" type="Panel" parent="Visuals" unique_id=1931689174]
 offset_left = 670.0
 offset_top = 115.0
 offset_right = 713.0
 offset_bottom = 129.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_8kplt")
 metadata/_edit_lock_ = true
 
-[node name="Panel11" type="Panel" parent="MainUI/Visuals" unique_id=1201068701]
+[node name="Panel11" type="Panel" parent="Visuals" unique_id=1201068701]
 offset_left = 713.0
 offset_top = 115.0
 offset_right = 756.0
 offset_bottom = 129.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_8kplt")
 metadata/_edit_lock_ = true
 
-[node name="Panel12" type="Panel" parent="MainUI/Visuals" unique_id=1183749451]
+[node name="Panel12" type="Panel" parent="Visuals" unique_id=1183749451]
 offset_left = 693.0
 offset_top = 101.0
 offset_right = 736.0
 offset_bottom = 115.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_8kplt")
 metadata/_edit_lock_ = true
 
-[node name="Panel14" type="Panel" parent="MainUI/Visuals" unique_id=1661273774]
+[node name="Panel14" type="Panel" parent="Visuals" unique_id=1661273774]
 offset_left = 894.0
 offset_top = 155.0
 offset_right = 937.0
 offset_bottom = 169.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_8kplt")
 metadata/_edit_lock_ = true
 
-[node name="Panel15" type="Panel" parent="MainUI/Visuals" unique_id=33727490]
+[node name="Panel15" type="Panel" parent="Visuals" unique_id=33727490]
 offset_left = 937.0
 offset_top = 155.0
 offset_right = 980.0
 offset_bottom = 169.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_8kplt")
 metadata/_edit_lock_ = true
 
-[node name="Panel16" type="Panel" parent="MainUI/Visuals" unique_id=1554834243]
+[node name="Panel16" type="Panel" parent="Visuals" unique_id=1554834243]
 offset_left = 917.0
 offset_top = 141.0
 offset_right = 960.0
 offset_bottom = 155.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_8kplt")
 metadata/_edit_lock_ = true
 
-[node name="Panel55" type="Panel" parent="MainUI/Visuals" unique_id=2106446155]
+[node name="Panel55" type="Panel" parent="Visuals" unique_id=2106446155]
 offset_left = 1056.0
 offset_top = 480.0
 offset_right = 1063.0
 offset_bottom = 487.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_0k61o")
 metadata/_edit_lock_ = true
 
-[node name="Panel71" type="Panel" parent="MainUI/Visuals" unique_id=917253289]
+[node name="Panel71" type="Panel" parent="Visuals" unique_id=917253289]
 offset_left = 587.0
 offset_top = 479.0
 offset_right = 594.0
 offset_bottom = 486.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_0k61o")
 metadata/_edit_lock_ = true
 
-[node name="Panel72" type="Panel" parent="MainUI/Visuals" unique_id=1099862496]
+[node name="Panel72" type="Panel" parent="Visuals" unique_id=1099862496]
 offset_left = 590.0
 offset_top = 480.0
 offset_right = 597.0
 offset_bottom = 487.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_0k61o")
 metadata/_edit_lock_ = true
 
-[node name="Panel73" type="Panel" parent="MainUI/Visuals" unique_id=1461227564]
+[node name="Panel73" type="Panel" parent="Visuals" unique_id=1461227564]
 offset_left = 529.0
 offset_top = 480.0
 offset_right = 536.0
 offset_bottom = 487.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_0k61o")
 metadata/_edit_lock_ = true
 
-[node name="Panel74" type="Panel" parent="MainUI/Visuals" unique_id=1623219026]
+[node name="Panel74" type="Panel" parent="Visuals" unique_id=1623219026]
 offset_left = 369.0
 offset_top = 480.0
 offset_right = 376.0
 offset_bottom = 487.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_0k61o")
 metadata/_edit_lock_ = true
 
-[node name="Panel75" type="Panel" parent="MainUI/Visuals" unique_id=1321263866]
+[node name="Panel75" type="Panel" parent="Visuals" unique_id=1321263866]
 offset_left = 454.0
 offset_top = 481.0
 offset_right = 461.0
 offset_bottom = 488.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_0k61o")
 metadata/_edit_lock_ = true
 
-[node name="Panel56" type="Panel" parent="MainUI/Visuals" unique_id=1721129045]
+[node name="Panel56" type="Panel" parent="Visuals" unique_id=1721129045]
 offset_left = 1071.0
 offset_top = 480.0
 offset_right = 1078.0
 offset_bottom = 487.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_0k61o")
 metadata/_edit_lock_ = true
 
-[node name="Panel57" type="Panel" parent="MainUI/Visuals" unique_id=1664644302]
+[node name="Panel57" type="Panel" parent="Visuals" unique_id=1664644302]
 offset_left = 883.0
 offset_top = 474.00003
 offset_right = 890.0
 offset_bottom = 481.00003
 scale = Vector2(2.4152594, 2.4152594)
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_0k61o")
 metadata/_edit_lock_ = true
 
-[node name="Panel69" type="Panel" parent="MainUI/Visuals" unique_id=1184420780]
+[node name="Panel69" type="Panel" parent="Visuals" unique_id=1184420780]
 offset_left = 891.0
 offset_top = 477.0
 offset_right = 898.0
 offset_bottom = 484.0
 scale = Vector2(2.4152594, 2.4152594)
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_0k61o")
 metadata/_edit_lock_ = true
 
-[node name="Panel70" type="Panel" parent="MainUI/Visuals" unique_id=1717281442]
+[node name="Panel70" type="Panel" parent="Visuals" unique_id=1717281442]
 offset_left = 759.0
 offset_top = 477.0
 offset_right = 766.0
 offset_bottom = 484.0
 scale = Vector2(2.4152594, 2.4152594)
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_0k61o")
 metadata/_edit_lock_ = true
 
-[node name="Panel13" type="Panel" parent="MainUI/Visuals" unique_id=1426917088]
+[node name="Panel13" type="Panel" parent="Visuals" unique_id=1426917088]
 offset_left = -48.0
 offset_top = 483.0
 offset_right = 1203.0
 offset_bottom = 690.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_s3ifu")
 metadata/_edit_lock_ = true
 
-[node name="Panel22" type="Panel" parent="MainUI/Visuals" unique_id=870727978]
+[node name="Panel22" type="Panel" parent="Visuals" unique_id=870727978]
 offset_left = 511.0
 offset_top = 441.0
 offset_right = 521.0
 offset_bottom = 483.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_mcx0q")
 metadata/_edit_lock_ = true
 
-[node name="Panel23" type="Panel" parent="MainUI/Visuals" unique_id=257300073]
+[node name="Panel23" type="Panel" parent="Visuals" unique_id=257300073]
 offset_left = 500.0
 offset_top = 418.0
 offset_right = 533.0
 offset_bottom = 453.33334
 scale = Vector2(1, 1.2)
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_6sltt")
 metadata/_edit_lock_ = true
 
-[node name="Panel42" type="Panel" parent="MainUI/Visuals" unique_id=64889557]
+[node name="Panel42" type="Panel" parent="Visuals" unique_id=64889557]
 offset_left = 504.0
 offset_top = 398.0
 offset_right = 529.0
 offset_bottom = 418.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_6sltt")
 metadata/_edit_lock_ = true
 
-[node name="Panel43" type="Panel" parent="MainUI/Visuals" unique_id=1335800719]
+[node name="Panel43" type="Panel" parent="Visuals" unique_id=1335800719]
 offset_left = 508.0
 offset_top = 378.0
 offset_right = 525.0
 offset_bottom = 398.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_6sltt")
 metadata/_edit_lock_ = true
 
-[node name="Panel31" type="Panel" parent="MainUI/Visuals" unique_id=1799137553]
+[node name="Panel31" type="Panel" parent="Visuals" unique_id=1799137553]
 offset_left = 550.0
 offset_top = 441.0
 offset_right = 560.0
 offset_bottom = 483.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_mcx0q")
 metadata/_edit_lock_ = true
 
-[node name="Panel32" type="Panel" parent="MainUI/Visuals" unique_id=1028991490]
+[node name="Panel32" type="Panel" parent="Visuals" unique_id=1028991490]
 offset_left = 539.0
 offset_top = 418.0
 offset_right = 572.0
 offset_bottom = 453.33334
 scale = Vector2(1, 1.2)
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_6sltt")
 metadata/_edit_lock_ = true
 
-[node name="Panel44" type="Panel" parent="MainUI/Visuals" unique_id=443990103]
+[node name="Panel44" type="Panel" parent="Visuals" unique_id=443990103]
 offset_left = 543.0
 offset_top = 398.0
 offset_right = 568.0
 offset_bottom = 418.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_6sltt")
 metadata/_edit_lock_ = true
 
-[node name="Panel45" type="Panel" parent="MainUI/Visuals" unique_id=969800012]
+[node name="Panel45" type="Panel" parent="Visuals" unique_id=969800012]
 offset_left = 547.0
 offset_top = 378.0
 offset_right = 564.0
 offset_bottom = 398.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_6sltt")
 metadata/_edit_lock_ = true
 
-[node name="Panel33" type="Panel" parent="MainUI/Visuals" unique_id=1601967609]
+[node name="Panel33" type="Panel" parent="Visuals" unique_id=1601967609]
 offset_left = 647.0
 offset_top = 441.0
 offset_right = 657.0
 offset_bottom = 483.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_mcx0q")
 metadata/_edit_lock_ = true
 
-[node name="Panel34" type="Panel" parent="MainUI/Visuals" unique_id=157590237]
+[node name="Panel34" type="Panel" parent="Visuals" unique_id=157590237]
 offset_left = 636.0
 offset_top = 418.0
 offset_right = 669.0
 offset_bottom = 453.33334
 scale = Vector2(1, 1.2)
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_6sltt")
 metadata/_edit_lock_ = true
 
-[node name="Panel46" type="Panel" parent="MainUI/Visuals" unique_id=496652398]
+[node name="Panel46" type="Panel" parent="Visuals" unique_id=496652398]
 offset_left = 640.0
 offset_top = 398.0
 offset_right = 665.0
 offset_bottom = 418.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_6sltt")
 metadata/_edit_lock_ = true
 
-[node name="Panel47" type="Panel" parent="MainUI/Visuals" unique_id=1045297633]
+[node name="Panel47" type="Panel" parent="Visuals" unique_id=1045297633]
 offset_left = 644.0
 offset_top = 378.0
 offset_right = 661.0
 offset_bottom = 398.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_6sltt")
 metadata/_edit_lock_ = true
 
-[node name="Panel35" type="Panel" parent="MainUI/Visuals" unique_id=431721438]
+[node name="Panel35" type="Panel" parent="Visuals" unique_id=431721438]
 offset_left = 805.0
 offset_top = 441.0
 offset_right = 815.0
 offset_bottom = 483.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_mcx0q")
 metadata/_edit_lock_ = true
 
-[node name="Panel36" type="Panel" parent="MainUI/Visuals" unique_id=816404668]
+[node name="Panel36" type="Panel" parent="Visuals" unique_id=816404668]
 offset_left = 794.0
 offset_top = 418.0
 offset_right = 827.0
 offset_bottom = 453.33334
 scale = Vector2(1, 1.2)
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_6sltt")
 metadata/_edit_lock_ = true
 
-[node name="Panel48" type="Panel" parent="MainUI/Visuals" unique_id=1382848209]
+[node name="Panel48" type="Panel" parent="Visuals" unique_id=1382848209]
 offset_left = 798.0
 offset_top = 398.0
 offset_right = 823.0
 offset_bottom = 418.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_6sltt")
 metadata/_edit_lock_ = true
 
-[node name="Panel49" type="Panel" parent="MainUI/Visuals" unique_id=348023901]
+[node name="Panel49" type="Panel" parent="Visuals" unique_id=348023901]
 offset_left = 802.0
 offset_top = 378.0
 offset_right = 819.0
 offset_bottom = 398.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_6sltt")
 metadata/_edit_lock_ = true
 
-[node name="Panel37" type="Panel" parent="MainUI/Visuals" unique_id=1138215171]
+[node name="Panel37" type="Panel" parent="Visuals" unique_id=1138215171]
 offset_left = 848.0
 offset_top = 441.0
 offset_right = 858.0
 offset_bottom = 483.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_mcx0q")
 metadata/_edit_lock_ = true
 
-[node name="Panel38" type="Panel" parent="MainUI/Visuals" unique_id=616397843]
+[node name="Panel38" type="Panel" parent="Visuals" unique_id=616397843]
 offset_left = 837.0
 offset_top = 418.0
 offset_right = 870.0
 offset_bottom = 453.33334
 scale = Vector2(1, 1.2)
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_6sltt")
 metadata/_edit_lock_ = true
 
-[node name="Panel50" type="Panel" parent="MainUI/Visuals" unique_id=1946948608]
+[node name="Panel50" type="Panel" parent="Visuals" unique_id=1946948608]
 offset_left = 841.0
 offset_top = 398.0
 offset_right = 866.0
 offset_bottom = 418.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_6sltt")
 metadata/_edit_lock_ = true
 
-[node name="Panel51" type="Panel" parent="MainUI/Visuals" unique_id=1499544354]
+[node name="Panel51" type="Panel" parent="Visuals" unique_id=1499544354]
 offset_left = 845.0
 offset_top = 378.0
 offset_right = 862.0
 offset_bottom = 398.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_6sltt")
 metadata/_edit_lock_ = true
 
-[node name="Panel39" type="Panel" parent="MainUI/Visuals" unique_id=99668350]
+[node name="Panel39" type="Panel" parent="Visuals" unique_id=99668350]
 offset_left = 962.0
 offset_top = 441.0
 offset_right = 972.0
 offset_bottom = 483.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_mcx0q")
 metadata/_edit_lock_ = true
 
-[node name="Panel40" type="Panel" parent="MainUI/Visuals" unique_id=236872771]
+[node name="Panel40" type="Panel" parent="Visuals" unique_id=236872771]
 offset_left = 951.0
 offset_top = 418.0
 offset_right = 984.0
 offset_bottom = 453.33334
 scale = Vector2(1, 1.2)
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_6sltt")
 metadata/_edit_lock_ = true
 
-[node name="Panel60" type="Panel" parent="MainUI/Visuals" unique_id=961276074]
+[node name="Panel60" type="Panel" parent="Visuals" unique_id=961276074]
 offset_left = 955.0
 offset_top = 398.0
 offset_right = 980.0
 offset_bottom = 418.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_6sltt")
 metadata/_edit_lock_ = true
 
-[node name="Panel61" type="Panel" parent="MainUI/Visuals" unique_id=456491490]
+[node name="Panel61" type="Panel" parent="Visuals" unique_id=456491490]
 offset_left = 959.0
 offset_top = 378.0
 offset_right = 976.0
 offset_bottom = 398.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_6sltt")
 metadata/_edit_lock_ = true
 
-[node name="Panel41" type="Panel" parent="MainUI/Visuals" unique_id=2033486736]
+[node name="Panel41" type="Panel" parent="Visuals" unique_id=2033486736]
 offset_left = 1000.0
 offset_top = 441.0
 offset_right = 1010.0
 offset_bottom = 483.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_mcx0q")
 metadata/_edit_lock_ = true
 
-[node name="Panel62" type="Panel" parent="MainUI/Visuals" unique_id=143783602]
+[node name="Panel62" type="Panel" parent="Visuals" unique_id=143783602]
 offset_left = 989.0
 offset_top = 418.0
 offset_right = 1022.0
 offset_bottom = 453.33334
 scale = Vector2(1, 1.2)
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_6sltt")
 metadata/_edit_lock_ = true
 
-[node name="Panel63" type="Panel" parent="MainUI/Visuals" unique_id=311220874]
+[node name="Panel63" type="Panel" parent="Visuals" unique_id=311220874]
 offset_left = 993.0
 offset_top = 398.0
 offset_right = 1018.0
 offset_bottom = 418.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_6sltt")
 metadata/_edit_lock_ = true
 
-[node name="Panel64" type="Panel" parent="MainUI/Visuals" unique_id=1473601060]
+[node name="Panel64" type="Panel" parent="Visuals" unique_id=1473601060]
 offset_left = 997.0
 offset_top = 378.0
 offset_right = 1014.0
 offset_bottom = 398.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_6sltt")
 metadata/_edit_lock_ = true
 
-[node name="Panel65" type="Panel" parent="MainUI/Visuals" unique_id=1954255649]
+[node name="Panel65" type="Panel" parent="Visuals" unique_id=1954255649]
 offset_left = 1128.0
 offset_top = 442.0
 offset_right = 1138.0
 offset_bottom = 484.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_mcx0q")
 metadata/_edit_lock_ = true
 
-[node name="Panel66" type="Panel" parent="MainUI/Visuals" unique_id=444308586]
+[node name="Panel66" type="Panel" parent="Visuals" unique_id=444308586]
 offset_left = 1117.0
 offset_top = 419.0
 offset_right = 1150.0
 offset_bottom = 454.33334
 scale = Vector2(1, 1.2)
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_6sltt")
 metadata/_edit_lock_ = true
 
-[node name="Panel67" type="Panel" parent="MainUI/Visuals" unique_id=482334764]
+[node name="Panel67" type="Panel" parent="Visuals" unique_id=482334764]
 offset_left = 1121.0
 offset_top = 399.0
 offset_right = 1146.0
 offset_bottom = 419.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_6sltt")
 metadata/_edit_lock_ = true
 
-[node name="Panel68" type="Panel" parent="MainUI/Visuals" unique_id=1192468210]
+[node name="Panel68" type="Panel" parent="Visuals" unique_id=1192468210]
 offset_left = 1125.0
 offset_top = 379.0
 offset_right = 1142.0
 offset_bottom = 399.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_6sltt")
 metadata/_edit_lock_ = true
 
-[node name="Panel25" type="Panel" parent="MainUI/Visuals" unique_id=888077850]
+[node name="Panel25" type="Panel" parent="Visuals" unique_id=888077850]
 offset_left = 344.0
 offset_top = 547.0
 offset_right = 396.0
 offset_bottom = 599.9286
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_ao1ln")
 metadata/_edit_lock_ = true
 
-[node name="Panel26" type="Panel" parent="MainUI/Visuals" unique_id=1293352972]
+[node name="Panel26" type="Panel" parent="Visuals" unique_id=1293352972]
 offset_left = 358.0
 offset_top = 564.0
 offset_right = 406.0
 offset_bottom = 612.8572
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_ao1ln")
 metadata/_edit_lock_ = true
 
-[node name="Panel27" type="Panel" parent="MainUI/Visuals" unique_id=1483886250]
+[node name="Panel27" type="Panel" parent="Visuals" unique_id=1483886250]
 offset_left = 321.0
 offset_top = 564.0
 offset_right = 369.0
 offset_bottom = 612.8572
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_ao1ln")
 metadata/_edit_lock_ = true
 
-[node name="Panel28" type="Panel" parent="MainUI/Visuals" unique_id=1833369971]
+[node name="Panel28" type="Panel" parent="Visuals" unique_id=1833369971]
 offset_left = 342.0
 offset_top = 584.0
 offset_right = 374.0
 offset_bottom = 616.5715
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_ao1ln")
 metadata/_edit_lock_ = true
 
-[node name="Panel29" type="Panel" parent="MainUI/Visuals" unique_id=1903791966]
+[node name="Panel29" type="Panel" parent="Visuals" unique_id=1903791966]
 offset_left = 308.0
 offset_top = 589.0
 offset_right = 431.0
 offset_bottom = 617.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_18iqq")
 metadata/_edit_lock_ = true
 
-[node name="People" type="Node2D" parent="MainUI" unique_id=744745239]
-metadata/_edit_lock_ = true
-
-[node name="Person" type="Node2D" parent="MainUI/People" unique_id=1438022261]
-visible = false
-modulate = Color(1, 1, 1, 0)
-metadata/_edit_lock_ = true
-
-[node name="Panel5" type="Panel" parent="MainUI/People/Person" unique_id=1577462953]
-offset_left = 311.0
-offset_top = 480.0
-offset_right = 314.0
-offset_bottom = 483.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_kn363")
-metadata/_edit_lock_ = true
-
-[node name="Panel6" type="Panel" parent="MainUI/People/Person" unique_id=68611263]
-offset_left = 311.0
-offset_top = 477.0
-offset_right = 314.0
-offset_bottom = 480.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_q8ief")
-metadata/_edit_lock_ = true
-
-[node name="Panel7" type="Panel" parent="MainUI/People/Person" unique_id=1644581375]
-offset_left = 311.0
-offset_top = 474.0
-offset_right = 314.0
-offset_bottom = 477.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_v2qau")
-metadata/_edit_lock_ = true
-
-[node name="Caravan" type="Node2D" parent="MainUI/People" unique_id=1655905123]
-visible = false
-modulate = Color(1, 1, 1, 0)
-
-[node name="Panel5" type="Panel" parent="MainUI/People/Caravan" unique_id=204067821]
-offset_left = 316.0
-offset_top = 477.0
-offset_right = 322.0
-offset_bottom = 480.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_stnar")
-
-[node name="Panel8" type="Panel" parent="MainUI/People/Caravan" unique_id=2057748686]
-offset_left = 320.0
-offset_top = 480.0
-offset_right = 321.0
-offset_bottom = 483.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_stnar")
-
-[node name="Panel9" type="Panel" parent="MainUI/People/Caravan" unique_id=230244238]
-offset_left = 316.0
-offset_top = 480.0
-offset_right = 317.0
-offset_bottom = 483.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_stnar")
-
-[node name="Panel10" type="Panel" parent="MainUI/People/Caravan" unique_id=1774512974]
-offset_left = 322.0
-offset_top = 476.0
-offset_right = 325.0
-offset_bottom = 479.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_stnar")
-
-[node name="Panel6" type="Panel" parent="MainUI/People/Caravan" unique_id=379942995]
-offset_left = 313.0
-offset_top = 474.0
-offset_right = 316.0
-offset_bottom = 477.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_q8ief")
-
-[node name="Panel11" type="Panel" parent="MainUI/People/Caravan" unique_id=155916958]
-offset_left = 307.0
-offset_top = 477.0
-offset_right = 316.0
-offset_bottom = 480.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_wcl0m")
-
-[node name="Panel13" type="Panel" parent="MainUI/People/Caravan" unique_id=1399006845]
-offset_left = 307.0
-offset_top = 469.0
-offset_right = 321.0
-offset_bottom = 471.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_ehxgi")
-
-[node name="Panel14" type="Panel" parent="MainUI/People/Caravan" unique_id=253289110]
-offset_left = 307.0
-offset_top = 471.0
-offset_right = 313.0
-offset_bottom = 477.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_wcl0m")
-
-[node name="Panel12" type="Panel" parent="MainUI/People/Caravan" unique_id=904220551]
-offset_left = 308.0
-offset_top = 477.0
-offset_right = 314.0
-offset_bottom = 483.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_eqmtf")
-
-[node name="Panel15" type="Panel" parent="MainUI/People/Caravan" unique_id=1043056955]
-offset_left = 310.0
-offset_top = 479.0
-offset_right = 312.0
-offset_bottom = 481.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_qjce3")
-
-[node name="Panel7" type="Panel" parent="MainUI/People/Caravan" unique_id=755885667]
-offset_left = 313.0
-offset_top = 471.0
-offset_right = 316.0
-offset_bottom = 474.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_v2qau")
-
-[node name="Empire" type="Node2D" parent="MainUI" unique_id=1036527595]
+[node name="Empire" type="Node2D" parent="." unique_id=1036527595]
 z_index = 1
 metadata/_edit_lock_ = true
 
-[node name="TierLabel" type="Label" parent="MainUI/Empire" unique_id=1720894516]
+[node name="TierLabel" type="Label" parent="Empire" unique_id=1720894516]
 offset_left = 71.0
 offset_top = 223.0
 offset_right = 142.0
@@ -1055,684 +1009,976 @@ label_settings = SubResource("LabelSettings_8kplt")
 metadata/_edit_use_anchors_ = true
 metadata/_edit_lock_ = true
 
-[node name="Tier1" type="Node2D" parent="MainUI/Empire" unique_id=1240342254]
+[node name="Tier1" type="Node2D" parent="Empire" unique_id=1240342254]
 metadata/_edit_lock_ = true
 
-[node name="Panel" type="Panel" parent="MainUI/Empire/Tier1" unique_id=489711409]
+[node name="Panel" type="Panel" parent="Empire/Tier1" unique_id=489711409]
 offset_left = 33.0
 offset_top = 370.0
 offset_right = 294.0
 offset_bottom = 483.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_d2uin")
 
-[node name="Panel2" type="Panel" parent="MainUI/Empire/Tier1" unique_id=1608537772]
+[node name="Panel2" type="Panel" parent="Empire/Tier1" unique_id=1608537772]
 offset_left = 33.0
 offset_top = 348.0
 offset_right = 71.0
 offset_bottom = 372.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_d2uin")
 
-[node name="Panel3" type="Panel" parent="MainUI/Empire/Tier1" unique_id=1679105910]
+[node name="Panel3" type="Panel" parent="Empire/Tier1" unique_id=1679105910]
 offset_left = 144.0
 offset_top = 348.0
 offset_right = 182.0
 offset_bottom = 372.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_d2uin")
 
-[node name="Panel4" type="Panel" parent="MainUI/Empire/Tier1" unique_id=321584703]
+[node name="Panel4" type="Panel" parent="Empire/Tier1" unique_id=321584703]
 offset_left = 256.0
 offset_top = 348.0
 offset_right = 294.0
 offset_bottom = 370.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_d2uin")
 
-[node name="Panel5" type="Panel" parent="MainUI/Empire/Tier1" unique_id=151975214]
+[node name="Panel5" type="Panel" parent="Empire/Tier1" unique_id=151975214]
 offset_left = 91.0
 offset_top = 269.0
 offset_right = 93.0
 offset_bottom = 370.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_bnc66")
 
-[node name="Panel6" type="Panel" parent="MainUI/Empire/Tier1" unique_id=599332960]
+[node name="Panel6" type="Panel" parent="Empire/Tier1" unique_id=599332960]
 offset_left = 93.0
 offset_top = 269.0
 offset_right = 122.0
 offset_bottom = 287.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_uf0e4")
 
-[node name="Panel8" type="Panel" parent="MainUI/Empire/Tier1" unique_id=1500592717]
+[node name="Panel8" type="Panel" parent="Empire/Tier1" unique_id=1500592717]
 offset_left = 257.0
 offset_top = 449.0
 offset_right = 283.0
 offset_bottom = 483.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hegun")
 
-[node name="Tier2" type="Node2D" parent="MainUI/Empire" unique_id=293055474]
+[node name="Tier2" type="Node2D" parent="Empire" unique_id=293055474]
 visible = false
 metadata/_edit_lock_ = true
 
-[node name="Panel" type="Panel" parent="MainUI/Empire/Tier2" unique_id=2127637296]
+[node name="Panel" type="Panel" parent="Empire/Tier2" unique_id=2127637296]
 offset_left = 33.0
 offset_top = 370.0
 offset_right = 294.0
 offset_bottom = 483.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_d2uin")
 
-[node name="Panel7" type="Panel" parent="MainUI/Empire/Tier2" unique_id=1185204610]
+[node name="Panel7" type="Panel" parent="Empire/Tier2" unique_id=1185204610]
 offset_left = 33.0
 offset_top = 372.0
 offset_right = 294.0
 offset_bottom = 386.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hegun")
 
-[node name="Panel8" type="Panel" parent="MainUI/Empire/Tier2" unique_id=1564011257]
+[node name="Panel8" type="Panel" parent="Empire/Tier2" unique_id=1564011257]
 offset_left = 257.0
 offset_top = 449.0
 offset_right = 283.0
 offset_bottom = 483.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hegun")
 
-[node name="Panel2" type="Panel" parent="MainUI/Empire/Tier2" unique_id=1893047686]
+[node name="Panel2" type="Panel" parent="Empire/Tier2" unique_id=1893047686]
 offset_left = 33.0
 offset_top = 338.0
 offset_right = 71.0
 offset_bottom = 372.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_d2uin")
 
-[node name="Panel3" type="Panel" parent="MainUI/Empire/Tier2" unique_id=282534154]
+[node name="Panel3" type="Panel" parent="Empire/Tier2" unique_id=282534154]
 offset_left = 144.0
 offset_top = 338.0
 offset_right = 182.0
 offset_bottom = 372.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_d2uin")
 
-[node name="Panel4" type="Panel" parent="MainUI/Empire/Tier2" unique_id=1346765389]
+[node name="Panel4" type="Panel" parent="Empire/Tier2" unique_id=1346765389]
 offset_left = 256.0
 offset_top = 336.0
 offset_right = 294.0
 offset_bottom = 370.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_d2uin")
 
-[node name="Panel5" type="Panel" parent="MainUI/Empire/Tier2" unique_id=910579806]
+[node name="Panel5" type="Panel" parent="Empire/Tier2" unique_id=910579806]
 offset_left = 91.0
 offset_top = 269.0
 offset_right = 93.0
 offset_bottom = 370.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_bnc66")
 
-[node name="Panel6" type="Panel" parent="MainUI/Empire/Tier2" unique_id=1490551108]
+[node name="Panel6" type="Panel" parent="Empire/Tier2" unique_id=1490551108]
 offset_left = 93.0
 offset_top = 269.0
 offset_right = 122.0
 offset_bottom = 287.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_uf0e4")
 
-[node name="Panel9" type="Panel" parent="MainUI/Empire/Tier2" unique_id=1759533084]
+[node name="Panel9" type="Panel" parent="Empire/Tier2" unique_id=1759533084]
 offset_left = 42.0
 offset_top = 359.0
 offset_right = 62.0
 offset_bottom = 373.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hegun")
 
-[node name="Panel10" type="Panel" parent="MainUI/Empire/Tier2" unique_id=1256865058]
+[node name="Panel10" type="Panel" parent="Empire/Tier2" unique_id=1256865058]
 offset_left = 152.0
 offset_top = 359.0
 offset_right = 172.0
 offset_bottom = 373.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hegun")
 
-[node name="Panel11" type="Panel" parent="MainUI/Empire/Tier2" unique_id=639859975]
+[node name="Panel11" type="Panel" parent="Empire/Tier2" unique_id=639859975]
 offset_left = 265.0
 offset_top = 359.0
 offset_right = 285.0
 offset_bottom = 373.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hegun")
 
-[node name="Tier3" type="Node2D" parent="MainUI/Empire" unique_id=568370219]
+[node name="Tier3" type="Node2D" parent="Empire" unique_id=568370219]
 visible = false
 metadata/_edit_lock_ = true
 
-[node name="Panel" type="Panel" parent="MainUI/Empire/Tier3" unique_id=1051437467]
+[node name="Panel" type="Panel" parent="Empire/Tier3" unique_id=1051437467]
 offset_left = 33.0
 offset_top = 370.0
 offset_right = 294.0
 offset_bottom = 483.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_d2uin")
 
-[node name="Panel7" type="Panel" parent="MainUI/Empire/Tier3" unique_id=1261951835]
+[node name="Panel7" type="Panel" parent="Empire/Tier3" unique_id=1261951835]
 offset_left = 33.0
 offset_top = 372.0
 offset_right = 294.0
 offset_bottom = 386.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hegun")
 
-[node name="Panel12" type="Panel" parent="MainUI/Empire/Tier3" unique_id=1574023370]
+[node name="Panel12" type="Panel" parent="Empire/Tier3" unique_id=1574023370]
 offset_left = 33.0
 offset_top = 392.0
 offset_right = 294.0
 offset_bottom = 406.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hegun")
 
-[node name="Panel8" type="Panel" parent="MainUI/Empire/Tier3" unique_id=1075679220]
+[node name="Panel8" type="Panel" parent="Empire/Tier3" unique_id=1075679220]
 offset_left = 257.0
 offset_top = 449.0
 offset_right = 283.0
 offset_bottom = 483.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hegun")
 
-[node name="Panel2" type="Panel" parent="MainUI/Empire/Tier3" unique_id=23047285]
+[node name="Panel2" type="Panel" parent="Empire/Tier3" unique_id=23047285]
 offset_left = 33.0
 offset_top = 338.0
 offset_right = 71.0
 offset_bottom = 372.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_d2uin")
 
-[node name="Panel13" type="Panel" parent="MainUI/Empire/Tier3" unique_id=566217500]
+[node name="Panel13" type="Panel" parent="Empire/Tier3" unique_id=566217500]
 offset_left = 39.0
 offset_top = 330.0
 offset_right = 65.0
 offset_bottom = 338.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_d2uin")
 
-[node name="Panel14" type="Panel" parent="MainUI/Empire/Tier3" unique_id=445382955]
+[node name="Panel14" type="Panel" parent="Empire/Tier3" unique_id=445382955]
 offset_left = 150.0
 offset_top = 330.0
 offset_right = 176.0
 offset_bottom = 338.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_d2uin")
 
-[node name="Panel15" type="Panel" parent="MainUI/Empire/Tier3" unique_id=16985083]
+[node name="Panel15" type="Panel" parent="Empire/Tier3" unique_id=16985083]
 offset_left = 262.0
 offset_top = 330.0
 offset_right = 288.0
 offset_bottom = 338.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_d2uin")
 
-[node name="Panel3" type="Panel" parent="MainUI/Empire/Tier3" unique_id=1345493046]
+[node name="Panel3" type="Panel" parent="Empire/Tier3" unique_id=1345493046]
 offset_left = 144.0
 offset_top = 338.0
 offset_right = 182.0
 offset_bottom = 372.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_d2uin")
 
-[node name="Panel4" type="Panel" parent="MainUI/Empire/Tier3" unique_id=444990841]
+[node name="Panel4" type="Panel" parent="Empire/Tier3" unique_id=444990841]
 offset_left = 256.0
 offset_top = 336.0
 offset_right = 294.0
 offset_bottom = 370.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_d2uin")
 
-[node name="Panel5" type="Panel" parent="MainUI/Empire/Tier3" unique_id=104781841]
+[node name="Panel5" type="Panel" parent="Empire/Tier3" unique_id=104781841]
 offset_left = 91.0
 offset_top = 269.0
 offset_right = 93.0
 offset_bottom = 370.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_bnc66")
 
-[node name="Panel6" type="Panel" parent="MainUI/Empire/Tier3" unique_id=480164336]
+[node name="Panel6" type="Panel" parent="Empire/Tier3" unique_id=480164336]
 offset_left = 93.0
 offset_top = 269.0
 offset_right = 122.0
 offset_bottom = 287.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_uf0e4")
 
-[node name="Panel9" type="Panel" parent="MainUI/Empire/Tier3" unique_id=1475331094]
+[node name="Panel9" type="Panel" parent="Empire/Tier3" unique_id=1475331094]
 offset_left = 42.0
 offset_top = 359.0
 offset_right = 62.0
 offset_bottom = 373.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hegun")
 
-[node name="Panel10" type="Panel" parent="MainUI/Empire/Tier3" unique_id=1314555331]
+[node name="Panel10" type="Panel" parent="Empire/Tier3" unique_id=1314555331]
 offset_left = 152.0
 offset_top = 359.0
 offset_right = 172.0
 offset_bottom = 373.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hegun")
 
-[node name="Panel11" type="Panel" parent="MainUI/Empire/Tier3" unique_id=1032159691]
+[node name="Panel11" type="Panel" parent="Empire/Tier3" unique_id=1032159691]
 offset_left = 265.0
 offset_top = 359.0
 offset_right = 285.0
 offset_bottom = 373.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hegun")
 
-[node name="Tier4" type="Node2D" parent="MainUI/Empire" unique_id=1961462248]
+[node name="Tier4" type="Node2D" parent="Empire" unique_id=1961462248]
 visible = false
 metadata/_edit_lock_ = true
 
-[node name="Panel" type="Panel" parent="MainUI/Empire/Tier4" unique_id=1220544155]
+[node name="Panel" type="Panel" parent="Empire/Tier4" unique_id=1220544155]
 offset_left = 33.0
 offset_top = 370.0
 offset_right = 294.0
 offset_bottom = 483.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_d2uin")
 
-[node name="Panel16" type="Panel" parent="MainUI/Empire/Tier4" unique_id=43989858]
+[node name="Panel16" type="Panel" parent="Empire/Tier4" unique_id=43989858]
 offset_left = 28.0
 offset_top = 372.0
 offset_right = 33.0
 offset_bottom = 483.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_mn6q8")
 
-[node name="Panel17" type="Panel" parent="MainUI/Empire/Tier4" unique_id=1936841344]
+[node name="Panel17" type="Panel" parent="Empire/Tier4" unique_id=1936841344]
 offset_left = 294.0
 offset_top = 372.0
 offset_right = 299.0
 offset_bottom = 483.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_mn6q8")
 
-[node name="Panel7" type="Panel" parent="MainUI/Empire/Tier4" unique_id=1172049902]
+[node name="Panel7" type="Panel" parent="Empire/Tier4" unique_id=1172049902]
 offset_left = 33.0
 offset_top = 372.0
 offset_right = 294.0
 offset_bottom = 386.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hegun")
 
-[node name="Panel12" type="Panel" parent="MainUI/Empire/Tier4" unique_id=60910543]
+[node name="Panel12" type="Panel" parent="Empire/Tier4" unique_id=60910543]
 offset_left = 33.0
 offset_top = 392.0
 offset_right = 294.0
 offset_bottom = 406.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hegun")
 
-[node name="Panel8" type="Panel" parent="MainUI/Empire/Tier4" unique_id=1666858759]
+[node name="Panel8" type="Panel" parent="Empire/Tier4" unique_id=1666858759]
 offset_left = 257.0
 offset_top = 449.0
 offset_right = 283.0
 offset_bottom = 483.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hegun")
 
-[node name="Panel2" type="Panel" parent="MainUI/Empire/Tier4" unique_id=631904546]
+[node name="Panel2" type="Panel" parent="Empire/Tier4" unique_id=631904546]
 offset_left = 33.0
 offset_top = 338.0
 offset_right = 71.0
 offset_bottom = 372.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_d2uin")
 
-[node name="Panel13" type="Panel" parent="MainUI/Empire/Tier4" unique_id=859180657]
+[node name="Panel13" type="Panel" parent="Empire/Tier4" unique_id=859180657]
 offset_left = 39.0
 offset_top = 330.0
 offset_right = 65.0
 offset_bottom = 338.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_d2uin")
 
-[node name="Panel18" type="Panel" parent="MainUI/Empire/Tier4" unique_id=1084064491]
+[node name="Panel18" type="Panel" parent="Empire/Tier4" unique_id=1084064491]
 offset_left = 48.0
 offset_top = 322.0
 offset_right = 56.0
 offset_bottom = 330.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_d2uin")
 
-[node name="Panel22" type="Panel" parent="MainUI/Empire/Tier4" unique_id=215760790]
+[node name="Panel22" type="Panel" parent="Empire/Tier4" unique_id=215760790]
 offset_left = 182.0
 offset_top = 359.0
 offset_right = 256.0
 offset_bottom = 364.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_d2uin")
 
-[node name="Panel19" type="Panel" parent="MainUI/Empire/Tier4" unique_id=123298514]
+[node name="Panel19" type="Panel" parent="Empire/Tier4" unique_id=123298514]
 offset_left = 158.0
 offset_top = 322.0
 offset_right = 166.0
 offset_bottom = 330.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_d2uin")
 
-[node name="Panel20" type="Panel" parent="MainUI/Empire/Tier4" unique_id=1576034057]
+[node name="Panel20" type="Panel" parent="Empire/Tier4" unique_id=1576034057]
 offset_left = 271.0
 offset_top = 266.0
 offset_right = 279.0
 offset_bottom = 274.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_d2uin")
 
-[node name="Panel14" type="Panel" parent="MainUI/Empire/Tier4" unique_id=1289575737]
+[node name="Panel14" type="Panel" parent="Empire/Tier4" unique_id=1289575737]
 offset_left = 150.0
 offset_top = 330.0
 offset_right = 176.0
 offset_bottom = 338.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_d2uin")
 
-[node name="Panel15" type="Panel" parent="MainUI/Empire/Tier4" unique_id=126946626]
+[node name="Panel15" type="Panel" parent="Empire/Tier4" unique_id=126946626]
 offset_left = 262.0
 offset_top = 274.0
 offset_right = 288.0
 offset_bottom = 282.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_d2uin")
 
-[node name="Panel3" type="Panel" parent="MainUI/Empire/Tier4" unique_id=719149863]
+[node name="Panel3" type="Panel" parent="Empire/Tier4" unique_id=719149863]
 offset_left = 144.0
 offset_top = 338.0
 offset_right = 182.0
 offset_bottom = 372.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_d2uin")
 
-[node name="Panel4" type="Panel" parent="MainUI/Empire/Tier4" unique_id=1472107105]
+[node name="Panel4" type="Panel" parent="Empire/Tier4" unique_id=1472107105]
 offset_left = 256.0
 offset_top = 282.0
 offset_right = 294.0
 offset_bottom = 370.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_d2uin")
 
-[node name="Panel5" type="Panel" parent="MainUI/Empire/Tier4" unique_id=869062177]
+[node name="Panel5" type="Panel" parent="Empire/Tier4" unique_id=869062177]
 offset_left = 91.0
 offset_top = 269.0
 offset_right = 93.0
 offset_bottom = 370.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_bnc66")
 
-[node name="Panel6" type="Panel" parent="MainUI/Empire/Tier4" unique_id=177752675]
+[node name="Panel6" type="Panel" parent="Empire/Tier4" unique_id=177752675]
 offset_left = 93.0
 offset_top = 269.0
 offset_right = 122.0
 offset_bottom = 287.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_uf0e4")
 
-[node name="Panel9" type="Panel" parent="MainUI/Empire/Tier4" unique_id=1192726062]
+[node name="Panel9" type="Panel" parent="Empire/Tier4" unique_id=1192726062]
 offset_left = 42.0
 offset_top = 359.0
 offset_right = 62.0
 offset_bottom = 373.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hegun")
 
-[node name="Panel10" type="Panel" parent="MainUI/Empire/Tier4" unique_id=579570747]
+[node name="Panel10" type="Panel" parent="Empire/Tier4" unique_id=579570747]
 offset_left = 152.0
 offset_top = 359.0
 offset_right = 172.0
 offset_bottom = 373.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hegun")
 
-[node name="Panel11" type="Panel" parent="MainUI/Empire/Tier4" unique_id=292177709]
+[node name="Panel11" type="Panel" parent="Empire/Tier4" unique_id=292177709]
 offset_left = 265.0
 offset_top = 359.0
 offset_right = 285.0
 offset_bottom = 373.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hegun")
 
-[node name="Panel21" type="Panel" parent="MainUI/Empire/Tier4/Panel11" unique_id=702870642]
+[node name="Panel21" type="Panel" parent="Empire/Tier4/Panel11" unique_id=702870642]
 layout_mode = 0
 offset_left = -194.0
 offset_right = -121.0
 offset_bottom = 5.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_d2uin")
 
-[node name="Tier5" type="Node2D" parent="MainUI/Empire" unique_id=509575709]
+[node name="Tier5" type="Node2D" parent="Empire" unique_id=509575709]
 visible = false
 metadata/_edit_lock_ = true
 
-[node name="Panel36" type="Panel" parent="MainUI/Empire/Tier5" unique_id=2028660910]
+[node name="Panel36" type="Panel" parent="Empire/Tier5" unique_id=2028660910]
 offset_left = 321.0
 offset_top = 238.0
 offset_right = 323.0
 offset_bottom = 339.0
 rotation = 0.7853982
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_bnc66")
 
-[node name="Panel37" type="Panel" parent="MainUI/Empire/Tier5" unique_id=1085522000]
+[node name="Panel37" type="Panel" parent="Empire/Tier5" unique_id=1085522000]
 offset_left = 323.0
 offset_top = 238.0
 offset_right = 352.0
 offset_bottom = 256.0
 rotation = 0.7853982
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_uf0e4")
 
-[node name="Panel" type="Panel" parent="MainUI/Empire/Tier5" unique_id=617207756]
+[node name="Panel" type="Panel" parent="Empire/Tier5" unique_id=617207756]
 offset_left = 33.0
 offset_top = 370.0
 offset_right = 294.0
 offset_bottom = 483.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_d2uin")
 
-[node name="Panel16" type="Panel" parent="MainUI/Empire/Tier5" unique_id=479196458]
+[node name="Panel16" type="Panel" parent="Empire/Tier5" unique_id=479196458]
 offset_left = 28.0
 offset_top = 372.0
 offset_right = 33.0
 offset_bottom = 483.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_mn6q8")
 
-[node name="Panel17" type="Panel" parent="MainUI/Empire/Tier5" unique_id=1615017959]
+[node name="Panel17" type="Panel" parent="Empire/Tier5" unique_id=1615017959]
 offset_left = 294.0
 offset_top = 372.0
 offset_right = 299.0
 offset_bottom = 483.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_mn6q8")
 
-[node name="Panel7" type="Panel" parent="MainUI/Empire/Tier5" unique_id=1068402162]
+[node name="Panel7" type="Panel" parent="Empire/Tier5" unique_id=1068402162]
 offset_left = 33.0
 offset_top = 372.0
 offset_right = 294.0
 offset_bottom = 386.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hegun")
 
-[node name="Panel12" type="Panel" parent="MainUI/Empire/Tier5" unique_id=529406202]
+[node name="Panel12" type="Panel" parent="Empire/Tier5" unique_id=529406202]
 offset_left = 33.0
 offset_top = 392.0
 offset_right = 294.0
 offset_bottom = 406.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hegun")
 
-[node name="Panel8" type="Panel" parent="MainUI/Empire/Tier5" unique_id=633713122]
+[node name="Panel8" type="Panel" parent="Empire/Tier5" unique_id=633713122]
 offset_left = 257.0
 offset_top = 449.0
 offset_right = 283.0
 offset_bottom = 483.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hegun")
 
-[node name="Panel2" type="Panel" parent="MainUI/Empire/Tier5" unique_id=1027372174]
+[node name="Panel2" type="Panel" parent="Empire/Tier5" unique_id=1027372174]
 offset_left = 33.0
 offset_top = 338.0
 offset_right = 71.0
 offset_bottom = 372.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_d2uin")
 
-[node name="Panel13" type="Panel" parent="MainUI/Empire/Tier5" unique_id=490623819]
+[node name="Panel13" type="Panel" parent="Empire/Tier5" unique_id=490623819]
 offset_left = 39.0
 offset_top = 330.0
 offset_right = 65.0
 offset_bottom = 338.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_d2uin")
 
-[node name="Panel18" type="Panel" parent="MainUI/Empire/Tier5" unique_id=238883810]
+[node name="Panel18" type="Panel" parent="Empire/Tier5" unique_id=238883810]
 offset_left = 48.0
 offset_top = 322.0
 offset_right = 56.0
 offset_bottom = 330.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_d2uin")
 
-[node name="Panel22" type="Panel" parent="MainUI/Empire/Tier5" unique_id=1920384042]
+[node name="Panel22" type="Panel" parent="Empire/Tier5" unique_id=1920384042]
 offset_left = 182.0
 offset_top = 359.0
 offset_right = 256.0
 offset_bottom = 364.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_d2uin")
 
-[node name="Panel19" type="Panel" parent="MainUI/Empire/Tier5" unique_id=1731606387]
+[node name="Panel19" type="Panel" parent="Empire/Tier5" unique_id=1731606387]
 offset_left = 158.0
 offset_top = 322.0
 offset_right = 166.0
 offset_bottom = 330.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_d2uin")
 
-[node name="Panel20" type="Panel" parent="MainUI/Empire/Tier5" unique_id=19390097]
+[node name="Panel20" type="Panel" parent="Empire/Tier5" unique_id=19390097]
 offset_left = 250.0
 offset_top = 210.0
 offset_right = 279.0
 offset_bottom = 218.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_d2uin")
 
-[node name="Panel33" type="Panel" parent="MainUI/Empire/Tier5" unique_id=1729641422]
+[node name="Panel33" type="Panel" parent="Empire/Tier5" unique_id=1729641422]
 offset_left = 257.0
 offset_top = 202.0
 offset_right = 272.0
 offset_bottom = 210.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_d2uin")
 
-[node name="Panel14" type="Panel" parent="MainUI/Empire/Tier5" unique_id=1808105296]
+[node name="Panel14" type="Panel" parent="Empire/Tier5" unique_id=1808105296]
 offset_left = 150.0
 offset_top = 330.0
 offset_right = 176.0
 offset_bottom = 338.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_d2uin")
 
-[node name="Panel15" type="Panel" parent="MainUI/Empire/Tier5" unique_id=1299103750]
+[node name="Panel15" type="Panel" parent="Empire/Tier5" unique_id=1299103750]
 offset_left = 244.0
 offset_top = 218.0
 offset_right = 288.0
 offset_bottom = 226.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_d2uin")
 
-[node name="Panel3" type="Panel" parent="MainUI/Empire/Tier5" unique_id=492720190]
+[node name="Panel3" type="Panel" parent="Empire/Tier5" unique_id=492720190]
 offset_left = 144.0
 offset_top = 338.0
 offset_right = 182.0
 offset_bottom = 372.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_d2uin")
 
-[node name="Panel4" type="Panel" parent="MainUI/Empire/Tier5" unique_id=1258085962]
+[node name="Panel4" type="Panel" parent="Empire/Tier5" unique_id=1258085962]
 offset_left = 236.0
 offset_top = 226.0
 offset_right = 294.0
 offset_bottom = 370.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_d2uin")
 
-[node name="Panel24" type="Panel" parent="MainUI/Empire/Tier5" unique_id=674695283]
+[node name="Panel24" type="Panel" parent="Empire/Tier5" unique_id=674695283]
 offset_left = 236.0
 offset_top = 343.0
 offset_right = 294.0
 offset_bottom = 348.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_tfptk")
 
-[node name="Panel34" type="Panel" parent="MainUI/Empire/Tier5" unique_id=1694442961]
+[node name="Panel34" type="Panel" parent="Empire/Tier5" unique_id=1694442961]
 offset_left = 144.0
 offset_top = 343.0
 offset_right = 182.0
 offset_bottom = 348.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_tfptk")
 
-[node name="Panel35" type="Panel" parent="MainUI/Empire/Tier5" unique_id=479338331]
+[node name="Panel35" type="Panel" parent="Empire/Tier5" unique_id=479338331]
 offset_left = 33.0
 offset_top = 343.0
 offset_right = 71.0
 offset_bottom = 348.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_tfptk")
 
-[node name="Panel25" type="Panel" parent="MainUI/Empire/Tier5" unique_id=1537486687]
+[node name="Panel25" type="Panel" parent="Empire/Tier5" unique_id=1537486687]
 offset_left = 236.0
 offset_top = 330.0
 offset_right = 294.0
 offset_bottom = 335.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_tfptk")
 
-[node name="Panel26" type="Panel" parent="MainUI/Empire/Tier5" unique_id=1763343818]
+[node name="Panel26" type="Panel" parent="Empire/Tier5" unique_id=1763343818]
 offset_left = 236.0
 offset_top = 317.0
 offset_right = 294.0
 offset_bottom = 322.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_tfptk")
 
-[node name="Panel27" type="Panel" parent="MainUI/Empire/Tier5" unique_id=1851096159]
+[node name="Panel27" type="Panel" parent="Empire/Tier5" unique_id=1851096159]
 offset_left = 236.0
 offset_top = 305.0
 offset_right = 294.0
 offset_bottom = 310.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_tfptk")
 
-[node name="Panel28" type="Panel" parent="MainUI/Empire/Tier5" unique_id=1697840041]
+[node name="Panel28" type="Panel" parent="Empire/Tier5" unique_id=1697840041]
 offset_left = 236.0
 offset_top = 292.0
 offset_right = 294.0
 offset_bottom = 297.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_tfptk")
 
-[node name="Panel29" type="Panel" parent="MainUI/Empire/Tier5" unique_id=927266673]
+[node name="Panel29" type="Panel" parent="Empire/Tier5" unique_id=927266673]
 offset_left = 236.0
 offset_top = 279.0
 offset_right = 294.0
 offset_bottom = 284.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_tfptk")
 
-[node name="Panel30" type="Panel" parent="MainUI/Empire/Tier5" unique_id=1218126926]
+[node name="Panel30" type="Panel" parent="Empire/Tier5" unique_id=1218126926]
 offset_left = 236.0
 offset_top = 266.0
 offset_right = 294.0
 offset_bottom = 271.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_tfptk")
 
-[node name="Panel31" type="Panel" parent="MainUI/Empire/Tier5" unique_id=1127402586]
+[node name="Panel31" type="Panel" parent="Empire/Tier5" unique_id=1127402586]
 offset_left = 236.0
 offset_top = 253.0
 offset_right = 294.0
 offset_bottom = 258.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_tfptk")
 
-[node name="Panel32" type="Panel" parent="MainUI/Empire/Tier5" unique_id=2018607087]
+[node name="Panel32" type="Panel" parent="Empire/Tier5" unique_id=2018607087]
 offset_left = 236.0
 offset_top = 240.0
 offset_right = 294.0
 offset_bottom = 245.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_tfptk")
 
-[node name="Panel5" type="Panel" parent="MainUI/Empire/Tier5" unique_id=182155834]
+[node name="Panel5" type="Panel" parent="Empire/Tier5" unique_id=182155834]
 offset_left = 91.0
 offset_top = 269.0
 offset_right = 93.0
 offset_bottom = 370.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_bnc66")
 
-[node name="Panel6" type="Panel" parent="MainUI/Empire/Tier5" unique_id=605608730]
+[node name="Panel6" type="Panel" parent="Empire/Tier5" unique_id=605608730]
 offset_left = 93.0
 offset_top = 269.0
 offset_right = 122.0
 offset_bottom = 287.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_uf0e4")
 
-[node name="Panel9" type="Panel" parent="MainUI/Empire/Tier5" unique_id=939705]
+[node name="Panel9" type="Panel" parent="Empire/Tier5" unique_id=939705]
 offset_left = 42.0
 offset_top = 359.0
 offset_right = 62.0
 offset_bottom = 373.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hegun")
 
-[node name="Panel10" type="Panel" parent="MainUI/Empire/Tier5" unique_id=1389728585]
+[node name="Panel10" type="Panel" parent="Empire/Tier5" unique_id=1389728585]
 offset_left = 152.0
 offset_top = 359.0
 offset_right = 172.0
 offset_bottom = 373.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hegun")
 
-[node name="Panel21" type="Panel" parent="MainUI/Empire/Tier5" unique_id=1164099415]
+[node name="Panel21" type="Panel" parent="Empire/Tier5" unique_id=1164099415]
 offset_left = 71.0
 offset_top = 359.0
 offset_right = 144.0
 offset_bottom = 364.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_d2uin")
 
-[node name="Panel38" type="Panel" parent="MainUI/Empire/Tier5" unique_id=1661947736]
+[node name="Panel38" type="Panel" parent="Empire/Tier5" unique_id=1661947736]
 offset_left = 71.0
 offset_top = 351.0
 offset_right = 144.0
 offset_bottom = 356.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_d2uin")
 
-[node name="Panel39" type="Panel" parent="MainUI/Empire/Tier5" unique_id=451504140]
+[node name="Panel39" type="Panel" parent="Empire/Tier5" unique_id=451504140]
 offset_left = 182.0
 offset_top = 351.0
 offset_right = 236.0
 offset_bottom = 356.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_d2uin")
 
-[node name="Panel11" type="Panel" parent="MainUI/Empire/Tier5" unique_id=2147364526]
+[node name="Panel11" type="Panel" parent="Empire/Tier5" unique_id=2147364526]
 offset_left = 265.0
 offset_top = 359.0
 offset_right = 285.0
 offset_bottom = 373.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hegun")
 
-[node name="Panel23" type="Panel" parent="MainUI/Empire/Tier5" unique_id=1779323889]
+[node name="Panel23" type="Panel" parent="Empire/Tier5" unique_id=1779323889]
 offset_left = 244.0
 offset_top = 359.0
 offset_right = 264.0
 offset_bottom = 373.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hegun")
+
+[node name="People" type="Node2D" parent="." unique_id=744745239]
+metadata/_edit_lock_ = true
+
+[node name="Person" type="Node2D" parent="People" unique_id=1438022261]
+visible = false
+modulate = Color(1, 1, 1, 0)
+metadata/_edit_lock_ = true
+
+[node name="Panel5" type="Panel" parent="People/Person" unique_id=1577462953]
+offset_left = 311.0
+offset_top = 480.0
+offset_right = 314.0
+offset_bottom = 483.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_kn363")
+metadata/_edit_lock_ = true
+
+[node name="Panel6" type="Panel" parent="People/Person" unique_id=68611263]
+offset_left = 311.0
+offset_top = 477.0
+offset_right = 314.0
+offset_bottom = 480.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_q8ief")
+metadata/_edit_lock_ = true
+
+[node name="Panel7" type="Panel" parent="People/Person" unique_id=1644581375]
+offset_left = 311.0
+offset_top = 474.0
+offset_right = 314.0
+offset_bottom = 477.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_v2qau")
+metadata/_edit_lock_ = true
+
+[node name="Caravan" type="Node2D" parent="People" unique_id=1655905123]
+visible = false
+modulate = Color(1, 1, 1, 0)
+
+[node name="Panel5" type="Panel" parent="People/Caravan" unique_id=204067821]
+offset_left = 316.0
+offset_top = 477.0
+offset_right = 322.0
+offset_bottom = 480.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_stnar")
+
+[node name="Panel8" type="Panel" parent="People/Caravan" unique_id=2057748686]
+offset_left = 320.0
+offset_top = 480.0
+offset_right = 321.0
+offset_bottom = 483.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_stnar")
+
+[node name="Panel9" type="Panel" parent="People/Caravan" unique_id=230244238]
+offset_left = 316.0
+offset_top = 480.0
+offset_right = 317.0
+offset_bottom = 483.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_stnar")
+
+[node name="Panel10" type="Panel" parent="People/Caravan" unique_id=1774512974]
+offset_left = 322.0
+offset_top = 476.0
+offset_right = 325.0
+offset_bottom = 479.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_stnar")
+
+[node name="Panel6" type="Panel" parent="People/Caravan" unique_id=379942995]
+offset_left = 313.0
+offset_top = 474.0
+offset_right = 316.0
+offset_bottom = 477.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_q8ief")
+
+[node name="Panel11" type="Panel" parent="People/Caravan" unique_id=155916958]
+offset_left = 307.0
+offset_top = 477.0
+offset_right = 316.0
+offset_bottom = 480.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_wcl0m")
+
+[node name="Panel13" type="Panel" parent="People/Caravan" unique_id=1399006845]
+offset_left = 307.0
+offset_top = 469.0
+offset_right = 321.0
+offset_bottom = 471.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ehxgi")
+
+[node name="Panel14" type="Panel" parent="People/Caravan" unique_id=253289110]
+offset_left = 307.0
+offset_top = 471.0
+offset_right = 313.0
+offset_bottom = 477.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_wcl0m")
+
+[node name="Panel12" type="Panel" parent="People/Caravan" unique_id=904220551]
+offset_left = 308.0
+offset_top = 477.0
+offset_right = 314.0
+offset_bottom = 483.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_eqmtf")
+
+[node name="Panel15" type="Panel" parent="People/Caravan" unique_id=1043056955]
+offset_left = 310.0
+offset_top = 479.0
+offset_right = 312.0
+offset_bottom = 481.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_qjce3")
+
+[node name="Panel7" type="Panel" parent="People/Caravan" unique_id=755885667]
+offset_left = 313.0
+offset_top = 471.0
+offset_right = 316.0
+offset_bottom = 474.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_v2qau")
+
+[node name="Pickaxe" type="Label" parent="." unique_id=1264743505]
+z_index = 3
+offset_left = 320.0
+offset_top = 388.00006
+offset_right = 445.0
+offset_bottom = 525.00006
+pivot_offset = Vector2(90, 103)
+text = "⛏️"
+label_settings = SubResource("LabelSettings_qtm2r")
+
+[node name="ComboProgress" type="ProgressBar" parent="." unique_id=1178592896]
+z_index = 3
+offset_left = 308.0
+offset_top = 621.0
+offset_right = 426.0
+offset_bottom = 632.0
+tooltip_text = "work combo decay"
+theme_override_styles/background = SubResource("StyleBoxFlat_a7rub")
+theme_override_styles/fill = SubResource("StyleBoxFlat_g6ans")
+max_value = 0.5
+show_percentage = false
+
+[node name="StoneProgres" type="ProgressBar" parent="." unique_id=1939281179]
+z_index = 3
+offset_left = 331.0
+offset_top = 598.0
+offset_right = 407.0
+offset_bottom = 609.0
+tooltip_text = "resource durability before break"
+theme_override_styles/background = SubResource("StyleBoxFlat_a7rub")
+theme_override_styles/fill = SubResource("StyleBoxFlat_ap273")
+max_value = 5.0
+value = 5.0
+show_percentage = false
+
+[node name="StoneLabel" type="Label" parent="." unique_id=922707685]
+z_index = 3
+offset_left = 279.0
+offset_top = 547.0
+offset_right = 325.0
+offset_bottom = 573.0
+label_settings = SubResource("LabelSettings_bnc66")
+
+[node name="ComboLabel" type="Label" parent="." unique_id=1302136440]
+z_index = 3
+offset_left = 428.0
+offset_top = 613.0
+offset_right = 462.0
+offset_bottom = 639.0
+label_settings = SubResource("LabelSettings_agxn6")
+horizontal_alignment = 1
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=1332390780]
+z_index = 1
+position = Vector2(359, 557)
+emitting = false
+amount = 10
+one_shot = true
+explosiveness = 1.0
+lifetime_randomness = 1.0
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 500.0
+initial_velocity_max = 1000.0
+angle_max = 720.0
+scale_amount_max = 20.0
+color = Color(0.33333334, 0.30980393, 0.3019608, 1)
+
+[node name="MainUI" type="CanvasLayer" parent="." unique_id=335895361]
+script = ExtResource("1_8kplt")
 
 [node name="PauseButton" type="Button" parent="MainUI" unique_id=698038151]
 z_index = 3
@@ -1818,74 +2064,6 @@ offset_right = 699.0
 offset_bottom = 83.0
 label_settings = SubResource("LabelSettings_ao1ln")
 
-[node name="Pickaxe" type="Label" parent="MainUI" unique_id=1264743505]
-z_index = 3
-offset_left = 320.0
-offset_top = 388.00006
-offset_right = 445.0
-offset_bottom = 525.00006
-pivot_offset = Vector2(90, 103)
-text = "⛏️"
-label_settings = SubResource("LabelSettings_qtm2r")
-
-[node name="ComboProgress" type="ProgressBar" parent="MainUI" unique_id=1178592896]
-z_index = 3
-offset_left = 308.0
-offset_top = 621.0
-offset_right = 426.0
-offset_bottom = 632.0
-tooltip_text = "work combo decay"
-theme_override_styles/background = SubResource("StyleBoxFlat_a7rub")
-theme_override_styles/fill = SubResource("StyleBoxFlat_g6ans")
-max_value = 0.5
-show_percentage = false
-
-[node name="StoneProgres" type="ProgressBar" parent="MainUI" unique_id=1939281179]
-z_index = 3
-offset_left = 331.0
-offset_top = 598.0
-offset_right = 407.0
-offset_bottom = 609.0
-tooltip_text = "resource durability before break"
-theme_override_styles/background = SubResource("StyleBoxFlat_a7rub")
-theme_override_styles/fill = SubResource("StyleBoxFlat_ap273")
-max_value = 5.0
-value = 5.0
-show_percentage = false
-
-[node name="StoneLabel" type="Label" parent="MainUI" unique_id=922707685]
-z_index = 3
-offset_left = 279.0
-offset_top = 547.0
-offset_right = 325.0
-offset_bottom = 573.0
-label_settings = SubResource("LabelSettings_bnc66")
-
-[node name="ComboLabel" type="Label" parent="MainUI" unique_id=1302136440]
-z_index = 3
-offset_left = 428.0
-offset_top = 613.0
-offset_right = 462.0
-offset_bottom = 639.0
-label_settings = SubResource("LabelSettings_agxn6")
-horizontal_alignment = 1
-
-[node name="CPUParticles2D" type="CPUParticles2D" parent="MainUI" unique_id=1332390780]
-z_index = 1
-position = Vector2(359, 557)
-emitting = false
-amount = 10
-one_shot = true
-explosiveness = 1.0
-lifetime_randomness = 1.0
-spread = 180.0
-gravity = Vector2(0, 0)
-initial_velocity_min = 500.0
-initial_velocity_max = 1000.0
-angle_max = 720.0
-scale_amount_max = 20.0
-color = Color(0.33333334, 0.30980393, 0.3019608, 1)
-
 [node name="RebirthUI" type="Panel" parent="MainUI" unique_id=1089687747]
 visible = false
 z_index = 3
@@ -1950,38 +2128,39 @@ offset_bottom = 53.0
 text = "empire idle clicker"
 label_settings = SubResource("LabelSettings_a7rub")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MainUI/RebirthUI" unique_id=716459901]
+[node name="VBoxContainer" type="VBoxContainer" parent="MainUI/RebirthUI" unique_id=486902821]
 layout_mode = 0
 offset_left = 9.0
 offset_top = 129.0
 offset_right = 393.0
-offset_bottom = 287.0
+offset_bottom = 577.0
 
-[node name="Upgrade1" type="Panel" parent="MainUI/RebirthUI/VBoxContainer" unique_id=373257037]
+[node name="UpgradeTemplate" type="Panel" parent="MainUI/RebirthUI/VBoxContainer" unique_id=1455959591]
+visible = false
 custom_minimum_size = Vector2(384, 77)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/panel = ExtResource("3_8wxc5")
 
-[node name="UpgradeLabel" type="Label" parent="MainUI/RebirthUI/VBoxContainer/Upgrade1" unique_id=546617454]
+[node name="UpgradeLabel" type="Label" parent="MainUI/RebirthUI/VBoxContainer/UpgradeTemplate" unique_id=126319434]
 layout_mode = 0
 offset_left = 21.0
 offset_top = 12.0
 offset_right = 105.0
 offset_bottom = 35.0
-text = "Boost 2x CPS"
+text = "Upgrade Pickaxe"
 label_settings = SubResource("LabelSettings_agxn6")
 
-[node name="CostLabel" type="Label" parent="MainUI/RebirthUI/VBoxContainer/Upgrade1" unique_id=433645626]
+[node name="CostLabel" type="Label" parent="MainUI/RebirthUI/VBoxContainer/UpgradeTemplate" unique_id=1525857995]
 layout_mode = 0
 offset_left = 21.0
-offset_top = 44.0
+offset_top = 41.0
 offset_right = 82.0
-offset_bottom = 67.0
-text = "Cost: 1 PP"
+offset_bottom = 64.0
+text = "Cost: 5$"
 label_settings = SubResource("LabelSettings_agxn6")
 
-[node name="QuantityLabel" type="Label" parent="MainUI/RebirthUI/VBoxContainer/Upgrade1" unique_id=333630282]
+[node name="QuantityLabel" type="Label" parent="MainUI/RebirthUI/VBoxContainer/UpgradeTemplate" unique_id=1448434901]
 layout_mode = 0
 offset_left = 192.0
 offset_top = 12.0
@@ -1990,12 +2169,12 @@ offset_bottom = 35.0
 text = "0x"
 label_settings = SubResource("LabelSettings_agxn6")
 
-[node name="UpgradeButton" type="Button" parent="MainUI/RebirthUI/VBoxContainer/Upgrade1" unique_id=2044613597]
+[node name="UpgradeButton" type="Button" parent="MainUI/RebirthUI/VBoxContainer/UpgradeTemplate" unique_id=1512746254]
 layout_mode = 0
 offset_left = 272.0
-offset_top = 22.0
+offset_top = 8.0
 offset_right = 368.0
-offset_bottom = 53.0
+offset_bottom = 39.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
 theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
@@ -2006,58 +2185,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_863k2")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_y5plf")
 theme_override_styles/hover = ExtResource("3_a7rub")
 theme_override_styles/disabled = ExtResource("5_8kplt")
-text = "Buy"
-
-[node name="Upgrade2" type="Panel" parent="MainUI/RebirthUI/VBoxContainer" unique_id=191311873]
-custom_minimum_size = Vector2(384, 77)
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_styles/panel = ExtResource("3_8wxc5")
-
-[node name="UpgradeLabel" type="Label" parent="MainUI/RebirthUI/VBoxContainer/Upgrade2" unique_id=1528708989]
-layout_mode = 0
-offset_left = 21.0
-offset_top = 12.0
-offset_right = 105.0
-offset_bottom = 35.0
-text = "Boost 2x Income/s"
-label_settings = SubResource("LabelSettings_agxn6")
-
-[node name="CostLabel" type="Label" parent="MainUI/RebirthUI/VBoxContainer/Upgrade2" unique_id=333649627]
-layout_mode = 0
-offset_left = 21.0
-offset_top = 43.0
-offset_right = 82.0
-offset_bottom = 66.0
-text = "Cost: 1 PP"
-label_settings = SubResource("LabelSettings_agxn6")
-
-[node name="QuantityLabel" type="Label" parent="MainUI/RebirthUI/VBoxContainer/Upgrade2" unique_id=506197956]
-layout_mode = 0
-offset_left = 192.0
-offset_top = 12.0
-offset_right = 210.0
-offset_bottom = 35.0
-text = "0x"
-label_settings = SubResource("LabelSettings_agxn6")
-
-[node name="UpgradeButton" type="Button" parent="MainUI/RebirthUI/VBoxContainer/Upgrade2" unique_id=112713657]
-layout_mode = 0
-offset_left = 272.0
-offset_top = 22.0
-offset_right = 368.0
-offset_bottom = 53.0
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
-theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
-theme_override_colors/font_disabled_color = Color(0, 0, 0, 1)
-theme_override_fonts/font = ExtResource("2_a7rub")
-theme_override_font_sizes/font_size = 20
-theme_override_styles/normal = SubResource("StyleBoxFlat_863k2")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_y5plf")
-theme_override_styles/hover = ExtResource("3_a7rub")
-theme_override_styles/disabled = ExtResource("5_8kplt")
-text = "Buy"
+text = "Upgrade"
 
 [node name="UpgradeUI" type="Panel" parent="MainUI" unique_id=1773368516]
 visible = false

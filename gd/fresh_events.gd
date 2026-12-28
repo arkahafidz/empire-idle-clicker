@@ -14,8 +14,8 @@ var prestige: int = 1
 var prestige_cost: float = 50000.0
 var prestige_points: int = 0
 var population: int = 100
-var res_food: float = 0.0
-var res_water: float = 0.0
+var res_food: float = 100.0
+var res_water: float = 100.0
 
 # OFFLINE
 const offline_min = 60.0
@@ -640,8 +640,6 @@ func convert_prod_reso() -> bool:
 		res_food += amt
 	elif reso_name == "water":
 		res_water += amt
-	else:
-		print("please select the resources")
 	
 	production_points = 0.0
 	ui_changed.emit()

@@ -16,12 +16,12 @@ var production_buttons: Dictionary = {}
 @onready var resource_template: Button = $ProductionUI/ScrollContainer/GridContainer/ButtonTemplate
 @onready var produce_button: Button = $WorkUI/ProduceButton
 
-@onready var pickaxe: Label = $Pickaxe
-@onready var pickaxe_particles: CPUParticles2D = $CPUParticles2D
-@onready var combo_label: Label = $ComboLabel
-@onready var combo_progress: ProgressBar = $ComboProgress
-@onready var stone_dur: ProgressBar = $StoneProgres
-@onready var stone_label: Label = $StoneLabel
+@onready var pickaxe: Label = $"../Pickaxe"
+@onready var pickaxe_particles: CPUParticles2D = $"../CPUParticles2D"
+@onready var combo_label: Label = $"../ComboLabel"
+@onready var combo_progress: ProgressBar = $"../ComboProgress"
+@onready var stone_dur: ProgressBar = $"../StoneProgres"
+@onready var stone_label: Label = $"../StoneLabel"
 
 # STATS
 @onready var treasury_label: Label = $StatsUI/TreasuryLabel
@@ -39,18 +39,9 @@ var production_buttons: Dictionary = {}
 @onready var rebirth_button: Button = $RebirthUI/RebirthButton
 @onready var rebirth_cost_label: Label = $RebirthUI/CostLabel
 
-@onready var p_upgrade_ui = {
-	"p1": {
-		"btn": $RebirthUI/VBoxContainer/Upgrade1/UpgradeButton,
-		"qty": $RebirthUI/VBoxContainer/Upgrade1/QuantityLabel,
-		"cost": $RebirthUI/VBoxContainer/Upgrade1/CostLabel
-	},
-	"p2": {
-		"btn": $RebirthUI/VBoxContainer/Upgrade2/UpgradeButton,
-		"qty": $RebirthUI/VBoxContainer/Upgrade2/QuantityLabel,
-		"cost": $RebirthUI/VBoxContainer/Upgrade2/CostLabel
-	}
-}
+var p_upgrades_cards: Dictionary = {}
+@onready var p_upgrade_templates: Panel = $RebirthUI/VBoxContainer/UpgradeTemplate
+@onready var p_upgrade_lists: VBoxContainer = $RebirthUI/VBoxContainer
 
 # INCIDENTS
 @onready var incidents_ui: Panel = $IncidentsUI
@@ -98,7 +89,7 @@ var production_buttons: Dictionary = {}
 @onready var tier_panel: Panel = $TierUI
 @onready var tier_progress: ProgressBar = $TierUI/ProgressBar
 @onready var close_tier: Button = $TierUI/CloseButton
-@onready var tier_empire_label: Label = $Empire/TierLabel
+@onready var tier_empire_label: Label = $"../Empire/TierLabel"
 
 # LAW
 @onready var advisor_panel: Panel = $AdvisorUI
@@ -181,15 +172,15 @@ var milestone_cards: Dictionary = {}
 @onready var bgm_slider: HSlider = $SettingsUI/BGMSlider
 
 # BACKGROUND VISUALS
-@onready var people: Node2D = $People
-@onready var person: Node2D = $People/Person
-@onready var caravan: Node2D = $People/Caravan
+@onready var people: Node2D = $"../People"
+@onready var person: Node2D = $"../People/Person"
+@onready var caravan: Node2D = $"../People/Caravan"
 
-@onready var tier_empire1: Node2D = $Empire/Tier1
-@onready var tier_empire2: Node2D = $Empire/Tier2
-@onready var tier_empire3: Node2D = $Empire/Tier3
-@onready var tier_empire4: Node2D = $Empire/Tier4
-@onready var tier_empire5: Node2D = $Empire/Tier5
+@onready var tier_empire1: Node2D = $"../Empire/Tier1"
+@onready var tier_empire2: Node2D = $"../Empire/Tier2"
+@onready var tier_empire3: Node2D = $"../Empire/Tier3"
+@onready var tier_empire4: Node2D = $"../Empire/Tier5"
+@onready var tier_empire5: Node2D = $"../Empire/Tier5"
 
 # UI PANELS
 @onready var panels = {
@@ -282,8 +273,8 @@ func _ready() -> void:
 				play_sfx(upgrade_sfx)
 			)
 			
-	for id in p_upgrade_ui:
-		var btn = p_upgrade_ui[id]["btn"]
+	for id in p_upgrades_cards:
+		var btn = p_upgrades_cards[id]["btn"]
 		btn.pressed.connect(func() -> void:
 			if Events.buy_prestige_upgrade(id):
 				play_sfx(upgrade_sfx)
@@ -372,6 +363,7 @@ func _ready() -> void:
 	dynamic_miletstone_ui()
 	dynamic_upgrades_ui()
 	dynamic_production_ui()
+	dynamic_p_upgrades_ui()
 	refresh_all_ui()
 	
 	await get_tree().create_timer(2.0).timeout
@@ -490,9 +482,9 @@ func refresh_all_ui() -> void:
 				ui["cost"].text = "Cost: $" + Events.format_number(cost)
 				ui["btn"].text = "not enough"
 			
-		for id in p_upgrade_ui:
+		for id in p_upgrades_cards:
 			var u: Dictionary = Events.prestige_upgrades[id]
-			var ui: Dictionary = p_upgrade_ui[id]
+			var ui: Dictionary = p_upgrades_cards[id]
 			var cost = int(u["cost"])
 			var can_afford = Events.prestige_points >= cost
 			ui["qty"].text = "x" + str(u["qty"])
@@ -1160,4 +1152,43 @@ func apply_resources() -> void:
 		resource_label.text = str(reso.get("name", "")) + " " + str( Events.production_points) + "/100"
 	else:
 		resource_label.text = "none " + str( Events.production_points) + "/100"
+		
+# REBIRTH LOGIC
+func dynamic_p_upgrades_ui() -> void:
+	for id in p_upgrades_cards:
+		var card = p_upgrades_cards[id].get("root")
+		if is_instance_valid(card):
+			card.queue_free()
+	p_upgrades_cards.clear()
+	
+	for id in Events.prestige_upgrades:
+		var data: Dictionary = Events.prestige_upgrades[id]
+		var card = p_upgrade_templates.duplicate()
+		card.name = str(id)
+		card.visible = true
+		p_upgrade_lists.add_child(card)
+		
+		var title_label = card.get_node("UpgradeLabel")
+		var cost_label = card.get_node("CostLabel")
+		var qty_label = card.get_node("QuantityLabel")
+		var upgrade_button = card.get_node("UpgradeButton")
+		
+		var title = str(data.get("title", id))
+		var cost = float(data.get("cost", 0.0))
+		var qty = float(data.get("qty"))
+		
+		title_label.text = title
+		cost_label.text = "Cost: " + str(cost) + " PP"
+		qty_label.text = str(qty) + "x"
+		
+		upgrade_button.pressed.connect(func() -> void:
+			if Events.buy_prestige_upgrade(id):
+				play_sfx(upgrade_sfx)
+			)
+		p_upgrades_cards[id] = {
+			"root": card,
+			"btn": upgrade_button,
+			"qty": qty_label,
+			"cost": cost_label,
+		}
 	
