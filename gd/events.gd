@@ -622,16 +622,15 @@ func add_resource_to_prod(id: int) -> void:
 	ui_changed.emit()
 	
 func register_work_production() -> void:
-	work_count += 1
-	if work_count >= 10:
-		work_count = 0
-		production_points = minf(production_points + 10.0, 100.0)
-		ui_changed.emit()
+	production_points = minf(production_points + 1.0, 100.0)
+	ui_changed.emit()
 		
 func can_convert() -> bool:
 	return production_points >= 100.0
 	
 func convert_prod_reso() -> bool:
+	if not can_convert():
+		return false
 	var reso: Dictionary = resources[added_resource]
 	var reso_name = str(reso.get("name", ""))
 	var pconvert = float(reso.get("pconvert", 0.0))

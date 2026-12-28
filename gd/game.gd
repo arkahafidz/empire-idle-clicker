@@ -10,9 +10,11 @@ extends CanvasLayer
 
 var production_buttons: Dictionary = {}
 @onready var production_panel: Panel = $ProductionUI
+@onready var production_open: Button = $WorkUI/SelectButton
 @onready var production_close: Button = $ProductionUI/CloseButton
 @onready var production_list: GridContainer = $ProductionUI/ScrollContainer/GridContainer
 @onready var resource_template: Button = $ProductionUI/ScrollContainer/GridContainer/ButtonTemplate
+@onready var produce_button: Button = $WorkUI/ProduceButton
 
 @onready var pickaxe: Label = $Pickaxe
 @onready var pickaxe_particles: CPUParticles2D = $CPUParticles2D
@@ -347,10 +349,16 @@ func _ready() -> void:
 	close_settings.pressed.connect(func() -> void: 
 		settings_panel.visible = false
 		)
+	production_open.pressed.connect(func() -> void: 
+		production_panel.visible = true
+		)
+	production_close.pressed.connect(func() -> void: 
+		production_panel.visible = false
+		)
 		
 	restart_button.pressed.connect(restart)
-	
 	pause_button.pressed.connect(play_pause)
+	produce_button.pressed.connect(Events.convert_prod_reso)
 		
 	for id in advisor_buttons:
 		var btn = advisor_buttons[id]["hirebtn"]
@@ -583,6 +591,13 @@ func refresh_all_ui() -> void:
 		else:
 			rebirth_button.text = "prestige now"
 			rebirth_button.disabled = false
+			
+		if Events.convert_prod_reso() == false:
+			produce_button.disabled = true
+			produce_button.text = "not enough"
+		else:
+			produce_button.disabled = false
+			produce_button.text = "produce"
 				
 		cancel_tree_research.visible = Events.tree_research_started
 		check_milestones()
@@ -1118,7 +1133,7 @@ func dynamic_production_ui() -> void:
 		var button = production_buttons[id].get("root")
 		if is_instance_valid(button):
 			button.queue_free()
-		production_buttons.clear()
+	production_buttons.clear()
 		
 	for id in Events.resources:
 		var data: Dictionary = Events.resources[id]
@@ -1129,7 +1144,7 @@ func dynamic_production_ui() -> void:
 		production_list.add_child(button)
 		
 		button.pressed.connect(func() -> void:
-			Events.add_resource_to_prod.bind(id)
+			Events.add_resource_to_prod(id)
 			apply_resources()
 			)
 		production_buttons[id] = {
@@ -1137,40 +1152,9 @@ func dynamic_production_ui() -> void:
 		}
 		
 func apply_resources() -> void:
-	if Events.added_resource == 1:
-		resource_label.text = "food"
-	elif Events.added_resource == 2:
-		resource_label.text = "water"
-		
-func dynamic_miletstone_uiaaa() -> void:
-	for id in milestone_cards:
-		var card = milestone_cards[id].get("root")
-		if is_instance_valid(card):
-			card.queue_free()
-	milestone_cards.clear()
+	if Events.resources.has(Events.added_resource):
+		var reso: Dictionary = Events.resources[Events.added_resource]
+		resource_label.text = str(reso.get("name", "")) + " " + str( Events.production_points) + "/100"
+	else:
+		resource_label.text = "none " + str( Events.production_points) + "/100"
 	
-	for id in Events.milestones:
-		var data: Dictionary = Events.milestones[id]
-		var card = milestone_template.duplicate()
-		card.name = str(id)
-		card.visible = true
-		milestone_list.add_child(card)
-		
-		var title_label = card.get_node("MilestoneLabel")
-		var reward_label = card.get_node("RewardsLabel")
-		var claim_button = card.get_node("ClaimButton")
-		var focus_button = card.get_node("FocusButton")
-		
-		var title = str(data.get("title", id))
-		var reward = float(data.get("rewards", 0.0))
-		
-		title_label.text = title
-		reward_label.text = "Rewards: $" + str(reward)
-		
-		claim_button.pressed.connect(Events.claim_milestone.bind(id))
-		focus_button.pressed.connect(set_focused_milestone.bind(id))
-		milestone_cards[id] = {
-			"root": card,
-			"btn": claim_button,
-			"focus": focus_button
-		}

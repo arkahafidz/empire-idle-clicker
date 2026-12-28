@@ -32,6 +32,20 @@ var selfwork_pickaxe_damage: float = 1.0
 var selfwork_stone_durability: float = 5.0
 var selfwork_hit: bool = false
 
+var work_count: int = 0
+var production_points: float = 0.0
+var added_resource: int = 0
+var resources: Dictionary = {
+	1: {
+		"name": "food",
+		"pconvert": 100.0
+	},
+	2: {
+		"name": "water",
+		"pconvert": 150.0
+	}
+}
+
 # INCIDENTS/EVENTS
 var current_event_id: int = 0
 var incident_data: Dictionary = {
@@ -62,6 +76,14 @@ var incident_data: Dictionary = {
 }
 
 # UPGRADES
+const upgrade_base_costs = {
+	"ui1": 15.0,
+	"ui2": 50.0,
+	"ui3": 5.0,
+	"ui4": 11.0,
+	"ui5": 30.0,
+}
+
 var upgrades: Dictionary = {
 	"ui1": {"title": "CPS", "type": "cps", "effect": 1, "cost": 15.0, "qty": 0, "costx": 1.6},
 	"ui2": {"title": "Farm", "type": "ips/food", "effect": 1, "cost": 50.0, "qty": 0, "costx": 1.6},
@@ -223,6 +245,36 @@ const milestones = {
 		"type": "ips",
 		"target": 50.0,
 		"rewards": 10000.0
+	},
+	"m6": {
+		"title": "First $100/s!",
+		"type": "ips",
+		"target": 100.0,
+		"rewards": 20000.0
+	},
+	"m7": {
+		"title": "60% Stability",
+		"type": "stability",
+		"target": 60.0,
+		"rewards": 5000.0
+	},
+	"m8": {
+		"title": "70% Stability",
+		"type": "stability",
+		"target": 70.0,
+		"rewards": 10000.0
+	},
+	"m9": {
+		"title": "75% Stability",
+		"type": "stability",
+		"target": 75.0,
+		"rewards": 13000.0
+	},
+	"m10": {
+		"title": "90% Stability",
+		"type": "stability",
+		"target": 90.0,
+		"rewards": 25000.0
 	}
 }
 
@@ -319,8 +371,11 @@ func trigger_rebirth() -> bool:
 	var cost = int(prestige_cost)
 	if treasury < cost and stability < 75.0:
 		return false
-	treasury -= cost
 	treasury = 0
+	for id in upgrades:
+		upgrades[id]["qty"] = 0
+		upgrades[id]["cost"] = float(upgrade_base_costs[id])
+	hired_advisors.clear()
 	prestige += 1
 	prestige_points += 1
 	prestige_cost *= 2.5
@@ -537,6 +592,8 @@ func is_milestone_unlocked(id: String) -> bool:
 			return treasury >= float(m.get("target", 0.0))
 		"ips":
 			return ips >= float(m.get("target", 0.0))
+		"stability":
+			return stability >= float(m.get("target", 0.0))
 	return false
 	
 func is_milestone_claimed(id: String) -> bool:
@@ -557,6 +614,36 @@ func claim_milestone(id: String) -> bool:
 		return false
 	claimed_milestones.append(id)
 	treasury += float(milestones[id].get("rewards", 0.0))
+	ui_changed.emit()
+	return true
+	
+func add_resource_to_prod(id: int) -> void:
+	added_resource = id
+	ui_changed.emit()
+	
+func register_work_production() -> void:
+	production_points = minf(production_points + 1.0, 100.0)
+	ui_changed.emit()
+		
+func can_convert() -> bool:
+	return production_points >= 100.0
+	
+func convert_prod_reso() -> bool:
+	if not can_convert():
+		return false
+	var reso: Dictionary = resources[added_resource]
+	var reso_name = str(reso.get("name", ""))
+	var pconvert = float(reso.get("pconvert", 0.0))
+	var amt = pconvert
+	
+	if reso_name == "food":
+		res_food += amt
+	elif reso_name == "water":
+		res_water += amt
+	else:
+		print("please select the resources")
+	
+	production_points = 0.0
 	ui_changed.emit()
 	return true
 	
