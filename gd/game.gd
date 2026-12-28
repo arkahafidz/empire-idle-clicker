@@ -456,6 +456,7 @@ func refresh_all_ui() -> void:
 		food_label.text = Events.format_number(Events.res_food)
 		water_label.text = Events.format_number(Events.res_water)
 		politicalpower_label.text = str(Events.political_power)
+		resource_progress.value = Events.production_points
 		
 		if Events.treasury >= 3.0:
 			infolabel_stab_one.text = "Cost: $" + str(stabilize_cost)
@@ -587,6 +588,7 @@ func refresh_all_ui() -> void:
 		check_milestones()
 		sync_focused_milestone()
 		sync_law_advisor_slot()
+		apply_resources()
 		Savemanager.save_g()
 		
 # WORK LOGIC
@@ -596,6 +598,7 @@ func selfwork() -> void:
 		play_sfx(pickaxe_sfx)
 		swing_pickaxe()
 		spawn_pickaxe_particles()
+		Events.register_work_production()
 		
 		var tween = create_tween()
 		tween.tween_property(work_button, "scale", Vector2(1.5, 1.5), 0.05)
@@ -1125,9 +1128,19 @@ func dynamic_production_ui() -> void:
 		button.text = str(data.get("name", id))
 		production_list.add_child(button)
 		
+		button.pressed.connect(func() -> void:
+			Events.add_resource_to_prod.bind(id)
+			apply_resources()
+			)
 		production_buttons[id] = {
 			"btn": button
 		}
+		
+func apply_resources() -> void:
+	if Events.added_resource == 1:
+		resource_label.text = "food"
+	elif Events.added_resource == 2:
+		resource_label.text = "water"
 		
 func dynamic_miletstone_uiaaa() -> void:
 	for id in milestone_cards:

@@ -32,6 +32,9 @@ var selfwork_pickaxe_damage: float = 1.0
 var selfwork_stone_durability: float = 5.0
 var selfwork_hit: bool = false
 
+var work_count: int = 0
+var production_points: float = 0.0
+var added_resource: int = 0
 var resources: Dictionary = {
 	1: {
 		"name": "food",
@@ -611,6 +614,35 @@ func claim_milestone(id: String) -> bool:
 		return false
 	claimed_milestones.append(id)
 	treasury += float(milestones[id].get("rewards", 0.0))
+	ui_changed.emit()
+	return true
+	
+func add_resource_to_prod(id: int) -> void:
+	added_resource = id
+	ui_changed.emit()
+	
+func register_work_production() -> void:
+	work_count += 1
+	if work_count >= 10:
+		work_count = 0
+		production_points = minf(production_points + 10.0, 100.0)
+		ui_changed.emit()
+		
+func can_convert() -> bool:
+	return production_points >= 100.0
+	
+func convert_prod_reso() -> bool:
+	var reso: Dictionary = resources[added_resource]
+	var reso_name = str(reso.get("name", ""))
+	var pconvert = float(reso.get("pconvert", 0.0))
+	var amt = pconvert
+	
+	if reso_name == "food":
+		res_food += amt
+	elif reso_name == "water":
+		res_water += amt
+	
+	production_points = 0.0
 	ui_changed.emit()
 	return true
 	
