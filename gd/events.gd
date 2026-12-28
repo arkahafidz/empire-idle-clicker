@@ -62,6 +62,14 @@ var incident_data: Dictionary = {
 }
 
 # UPGRADES
+const upgrade_base_costs = {
+	"ui1": 15.0,
+	"ui2": 50.0,
+	"ui3": 5.0,
+	"ui4": 11.0,
+	"ui5": 30.0,
+}
+
 var upgrades: Dictionary = {
 	"ui1": {"title": "CPS", "type": "cps", "effect": 1, "cost": 15.0, "qty": 0, "costx": 1.6},
 	"ui2": {"title": "Farm", "type": "ips/food", "effect": 1, "cost": 50.0, "qty": 0, "costx": 1.6},
@@ -223,6 +231,36 @@ const milestones = {
 		"type": "ips",
 		"target": 50.0,
 		"rewards": 10000.0
+	},
+	"m6": {
+		"title": "First $100/s!",
+		"type": "ips",
+		"target": 100.0,
+		"rewards": 20000.0
+	},
+	"m7": {
+		"title": "60% Stability",
+		"type": "stability",
+		"target": 60.0,
+		"rewards": 5000.0
+	},
+	"m8": {
+		"title": "70% Stability",
+		"type": "stability",
+		"target": 70.0,
+		"rewards": 10000.0
+	},
+	"m9": {
+		"title": "75% Stability",
+		"type": "stability",
+		"target": 75.0,
+		"rewards": 13000.0
+	},
+	"m10": {
+		"title": "90% Stability",
+		"type": "stability",
+		"target": 90.0,
+		"rewards": 25000.0
 	}
 }
 
@@ -319,8 +357,11 @@ func trigger_rebirth() -> bool:
 	var cost = int(prestige_cost)
 	if treasury < cost and stability < 75.0:
 		return false
-	treasury -= cost
 	treasury = 0
+	for id in upgrades:
+		upgrades[id]["qty"] = 0
+		upgrades[id]["cost"] = float(upgrade_base_costs[id])
+	hired_advisors.clear()
 	prestige += 1
 	prestige_points += 1
 	prestige_cost *= 2.5
@@ -537,6 +578,8 @@ func is_milestone_unlocked(id: String) -> bool:
 			return treasury >= float(m.get("target", 0.0))
 		"ips":
 			return ips >= float(m.get("target", 0.0))
+		"stability":
+			return stability >= float(m.get("target", 0.0))
 	return false
 	
 func is_milestone_claimed(id: String) -> bool:

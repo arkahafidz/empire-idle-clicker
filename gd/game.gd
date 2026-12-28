@@ -486,10 +486,16 @@ func refresh_all_ui() -> void:
 		for id in advisor_buttons:
 			var btn: Button = advisor_buttons[id]["hirebtn"]
 			var info: Label = advisor_buttons[id]["info"]
+			var data: Dictionary = Events.advisors.get(id, {})
 			if Events.has_advisor(id):
 				btn.text = "Hired"
 				info.text = id
-			
+			else:
+				btn.text = str(data.get("name", id))
+				info.text = "stability: +" + str(data.get("stab_ps", id)) + "/s 
+				political power: 
+				" + str(data.get("pp_ps", id)) + "/s"
+				
 		if Events.stability >= 70:
 			stability_label.label_settings.font_color = Color(0.0, 0.413, 0.0, 1.0)
 		elif Events.stability >= 31:
@@ -561,8 +567,14 @@ func refresh_all_ui() -> void:
 		else:
 			open_tree.text = "empire's focus"
 				
+		if Events.treasury < Events.prestige_cost and Events.stability < 75.0:
+			rebirth_button.text = "not enough"
+			rebirth_button.disabled = true
+		else:
+			rebirth_button.text = "prestige now"
+			rebirth_button.disabled = false
+				
 		cancel_tree_research.visible = Events.tree_research_started
-			
 		check_milestones()
 		sync_focused_milestone()
 		sync_law_advisor_slot()
@@ -709,6 +721,8 @@ func sync_focused_milestone() -> void:
 			s_progress.value = minf(Events.treasury, target)
 		elif type == "ips":
 			s_progress.value = minf(ips, target)
+		elif type == "stability":
+			s_progress.value = minf(Events.stability, target)
 	for m_id in milestone_cards:
 		var fbtn = milestone_cards[m_id]["focus"]
 		var is_focused = (m_id == id)
@@ -870,6 +884,8 @@ func get_milestone_progress(id: String) -> float:
 			return Events.treasury / target
 		"ips":
 			return ips / target
+		"stability":
+			return Events.stability / target
 	return 0.0
 	
 # OFFLINE LOGIC
