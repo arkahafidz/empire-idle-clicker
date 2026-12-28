@@ -1,9 +1,8 @@
 extends Camera2D
 
 var min_zoom = 0.5
-var max_zoom = 2.0
-var zoom_step = 0.5
-var pan_b = Rect2(Vector2(-100, -100), Vector2(900, 600))
+var max_zoom = 5.0
+var zoom_step = 1.1
 
 var zoom_level = 1.0
 var is_panning = false
@@ -15,9 +14,9 @@ func _ready() -> void:
 	
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
-		if event.button_index == MOUSE_BUTTON_WHEEL_DOWN and event.pressed:
+		if event.button_index == MOUSE_BUTTON_WHEEL_UP and event.pressed:
 			zoom_toward_mouse(zoom_step)
-		elif event.button_index == MOUSE_BUTTON_WHEEL_UP and event.pressed:
+		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN and event.pressed:
 			zoom_toward_mouse(1.0 / zoom_step)
 		elif event.button_index == MOUSE_BUTTON_MIDDLE or event.button_index == MOUSE_BUTTON_RIGHT:
 			is_panning = event.pressed
@@ -43,5 +42,5 @@ func zoom_toward_mouse(f: float) -> void:
 	c_pos()
 	
 func c_pos() -> void:
-	position.x = clampf(position.x, pan_b.position.x, pan_b.end.x)
-	position.y = clampf(position.y, pan_b.position.y, pan_b.end.y)
+	position.x = position.x
+	position.y = position.y
