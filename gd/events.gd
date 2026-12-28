@@ -36,7 +36,7 @@ var selfwork_hit: bool = false
 var current_event_id: int = 0
 var incident_data: Dictionary = {
 	1: {
-		"text": "famine haunts the empire", 
+		"text": "the famine haunts the empire", 
 		"options": [
 			{"label": "help", "effect": -0.4, "stability": 5.0},
 			{"label": "help but half", "effect": -0.55, "stability": 2.0},
@@ -44,19 +44,19 @@ var incident_data: Dictionary = {
 		]
 	},
 	2: {
-		"text": "famine haunts the empire aaa", 
+		"text": "sudden explosions within the empire", 
 		"options": [
-			{"label": "help", "effect": -0.4, "stability": 5.0},
-			{"label": "help but half", "effect": -0.55, "stability": 2.0},
-			{"label": "no", "stability": -5.0}
+			{"label": "tackle the victims and repair the damages", "effect": -0.8, "stability": 15.0},
+			{"label": "repair the damages only", "effect": -0.5, "stability": 8.0},
+			{"label": "no thanks i guess", "stability": -25.0}
 		]
 	},
 	3: {
-		"text": "famine haunts the empire aaaaaaaaaa", 
+		"text": "the people wants our commitment", 
 		"options": [
-			{"label": "help", "effect": -0.4, "stability": 5.0},
-			{"label": "help but half", "effect": -0.55, "stability": 2.0},
-			{"label": "no", "stability": -5.0}
+			{"label": "help them", "effect": -0.5, "stability": 11.0},
+			{"label": "tell them to wait", "effect": 0, "stability": 1.0},
+			{"label": "no lol", "stability": -20.0}
 		]
 	},
 }
@@ -107,19 +107,22 @@ const military_conf = {
 
 const advisors = {
 	"ad1": {
-		"name": "Mr. Prabs",
+		"name": "Anthonny",
 		"cost": 150,
-		"stab_ps": 0.1
+		"stab_ps": 0.1,
+		"pp_ps": 0.05
 	},
 	"ad2": {
-		"name": "Mr. qepkui",
+		"name": "John Sim",
 		"cost": 300,
-		"stab_ps": 0.3
+		"stab_ps": 0.3,
+		"pp_ps": 0.2
 	},
 	"ad3": {
-		"name": "Uaawwaopop",
+		"name": "Timothy",
 		"cost": 500,
-		"stab_ps": 0.6
+		"stab_ps": 0.6,
+		"pp_ps": 0.4
 	}
 }
 
@@ -497,11 +500,13 @@ func hire_advisor(id: String) -> bool:
 func advisor_effect() -> void:
 	if has_advisor("ad1"):
 		stability += 0.1
+		political_power -= 0.05
 	if has_advisor("ad2"):
 		stability += 0.3
+		political_power -= 0.2
 	if has_advisor("ad3"):
 		stability += 0.6
-		
+		political_power -= 0.4
 # OFFLINE LOGIC
 func apply_offline_progress(last_saved: float) -> void:
 	var rn = Time.get_unix_time_from_system()

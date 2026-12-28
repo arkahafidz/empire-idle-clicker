@@ -108,9 +108,18 @@ extends CanvasLayer
 ]
 
 @onready var advisor_buttons = {
-	"ad1": $AdvisorUI/GridContainer/Advisor1/HireButton,
-	"ad2": $AdvisorUI/GridContainer/Advisor2/HireButton,
-	"ad3": $AdvisorUI/GridContainer/Advisor3/HireButton,
+	"ad1": {
+		"hirebtn": $AdvisorUI/GridContainer/Advisor1/HireButton,
+		"info": $AdvisorUI/GridContainer/Advisor1/InfoLabel
+	},
+	"ad2": {
+		"hirebtn": $AdvisorUI/GridContainer/Advisor2/HireButton,
+		"info": $AdvisorUI/GridContainer/Advisor2/InfoLabel
+	},
+	"ad3": {
+		"hirebtn": $AdvisorUI/GridContainer/Advisor3/HireButton,
+		"info": $AdvisorUI/GridContainer/Advisor3/InfoLabel
+	},
 }
 
 @onready var law_advisor_slot: Array[Button] = [
@@ -336,7 +345,7 @@ func _ready() -> void:
 	pause_button.pressed.connect(play_pause)
 		
 	for id in advisor_buttons:
-		var btn = advisor_buttons[id]
+		var btn = advisor_buttons[id]["hirebtn"]
 		btn.pressed.connect(func() -> void:
 			Events.hire_advisor(id)
 		)
@@ -475,9 +484,11 @@ func refresh_all_ui() -> void:
 				ui["btn"].text = "not enough"
 				
 		for id in advisor_buttons:
-			var btn: Button = advisor_buttons[id]
+			var btn: Button = advisor_buttons[id]["hirebtn"]
+			var info: Label = advisor_buttons[id]["info"]
 			if Events.has_advisor(id):
 				btn.text = "Hired"
+				info.text = id
 			
 		if Events.stability >= 70:
 			stability_label.label_settings.font_color = Color(0.0, 0.413, 0.0, 1.0)
@@ -661,6 +672,9 @@ func sync_military_buttons() -> void:
 		btn.set_pressed_no_signal(is_active)
 		btn.disabled = is_active
 
+func sync_advisor_hiring() -> void:
+	pass
+
 func sync_law_advisor_slot() -> void:
 	for a in range(law_advisor_slot.size()):
 		var slot = law_advisor_slot[a]
@@ -669,11 +683,14 @@ func sync_law_advisor_slot() -> void:
 			var ad_id: String = Events.hired_advisors[a]
 			var data: Dictionary = Events.advisors.get(ad_id, {})
 			var stab_ps = str(data.get("stab_ps", ad_id))
+			var pp_ps = str(data.get("pp_ps", ad_id))
 			slot.text = str(Events.advisors.get(ad_id, {}).get("name", ad_id))
-			info.text = "stabiliy: +" + str(stab_ps) + "/s"
+			info.text = "stabiliy: +" + str(stab_ps) + "/s
+			political power: 
+			" + str(pp_ps) + "/s"
 			
 		else:
-			slot.text = "Empty"
+			slot.text = "vacant"
 			info.text = ""
 			
 func sync_focused_milestone() -> void:
@@ -711,7 +728,6 @@ func toggle_panel(key: String) -> void:
 	
 # FLOATING LOGIC
 func spawn_floating_income(type: int) -> void:
-	play_sfx(coins_sfx)
 	var dup = effect_label.duplicate()
 	effect_label.get_parent().add_child(dup)
 	dup.text = "+$" + str(type)
@@ -732,6 +748,7 @@ func spawn_floating_label() -> void:
 		if Events.selfwork_hit == true:
 			dup.text = "hit"
 			dup.label_settings.font_color = Color(0.0, 0.413, 0.0, 1.0)
+			play_sfx(coins_sfx)
 		elif Events.selfwork_hit == false:
 			dup.text = "miss"
 			dup.label_settings.font_color = Color(0.606, 0.0, 0.0, 1.0)
@@ -1042,7 +1059,7 @@ func spawn_person() -> void:
 		dup.position.x = randi_range(-50, 450)
 		var tween = create_tween()
 		tween.tween_property(dup, "modulate:a", 1.0, 1.0)
-		tween.parallel().tween_property(dup, "position:x", randi_range(-50, 450), 10.0)
+		tween.parallel().tween_property(dup, "position:x", randi_range(-50, 450), 25.0)
 		tween.tween_property(dup, "modulate:a", 0.0, 1.0)
 		tween.tween_callback(dup.queue_free)
 		
@@ -1063,6 +1080,6 @@ func spawn_caravan() -> void:
 		dup.position.x = -50
 		var tween = create_tween()
 		tween.tween_property(dup, "modulate:a", 1.0, 1.0)
-		tween.parallel().tween_property(dup, "position:x", 800, 20.0)
+		tween.parallel().tween_property(dup, "position:x", 800, 30.0)
 		tween.tween_property(dup, "modulate:a", 0.0, 1.0)
 		tween.tween_callback(dup.queue_free)
