@@ -2014,7 +2014,6 @@ middle_mouse_paste_enabled = false
 drag_and_drop_selection_enabled = false
 
 [node name="WorkUI" type="Panel" parent="MainUI" unique_id=774302830]
-visible = false
 z_index = 3
 offset_left = 750.0
 offset_right = 1152.0
@@ -2046,6 +2045,32 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_y5plf")
 theme_override_styles/hover = ExtResource("3_a7rub")
 theme_override_styles/disabled = ExtResource("5_8kplt")
 text = "Work"
+
+[node name="SelectButton" type="Button" parent="MainUI/WorkUI" unique_id=1649677703]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.48800004
+anchor_top = 0.72800004
+anchor_right = 0.48800004
+anchor_bottom = 0.72800004
+offset_left = -61.17601
+offset_top = 105.25598
+offset_right = 72.32399
+offset_bottom = 137.25598
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(54, 32)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_a7rub")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_863k2")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_y5plf")
+theme_override_styles/hover = ExtResource("3_a7rub")
+theme_override_styles/disabled = ExtResource("5_8kplt")
+text = "Select Resources"
 
 [node name="CPSLabel" type="Label" parent="MainUI/WorkUI" unique_id=1314777777]
 layout_mode = 0
@@ -2093,6 +2118,35 @@ label_settings = SubResource("LabelSettings_agxn6")
 layout_mode = 2
 text = "pickaxe efficiency: 1p"
 label_settings = SubResource("LabelSettings_agxn6")
+
+[node name="ResourceLabel" type="Label" parent="MainUI/WorkUI" unique_id=882916790]
+layout_mode = 0
+offset_left = 59.0
+offset_top = 500.0
+offset_right = 208.0
+offset_bottom = 526.0
+text = "Selected Resource: Food"
+label_settings = SubResource("LabelSettings_agxn6")
+
+[node name="InfoLabel2" type="Label" parent="MainUI/WorkUI" unique_id=1172062782]
+layout_mode = 0
+offset_left = 61.0
+offset_top = 547.0
+offset_right = 328.0
+offset_bottom = 573.0
+text = "each 10x work get 10 production points"
+label_settings = SubResource("LabelSettings_agxn6")
+
+[node name="ResourceProgress" type="ProgressBar" parent="MainUI/WorkUI" unique_id=2006096411]
+z_index = 3
+layout_mode = 0
+offset_left = 50.0
+offset_top = 527.0
+offset_right = 352.0
+offset_bottom = 538.0
+tooltip_text = "work combo decay"
+theme_override_styles/background = SubResource("StyleBoxFlat_a7rub")
+theme_override_styles/fill = SubResource("StyleBoxFlat_g6ans")
 
 [node name="LawUI" type="Panel" parent="MainUI" unique_id=1317705041]
 visible = false
@@ -3640,6 +3694,60 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_y5plf")
 theme_override_styles/hover = ExtResource("3_a7rub")
 theme_override_styles/disabled = ExtResource("5_8kplt")
 text = "focus"
+
+[node name="ProductionUI" type="Panel" parent="MainUI" unique_id=2053812625]
+z_index = 3
+offset_left = 102.0
+offset_top = 173.0
+offset_right = 597.7143
+offset_bottom = 520.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_8wxc5")
+
+[node name="CloseButton" type="Button" parent="MainUI/ProductionUI" unique_id=907127918]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 0
+offset_left = 454.0
+offset_top = 9.0
+offset_right = 482.0
+offset_bottom = 39.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_a7rub")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_863k2")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_y5plf")
+theme_override_styles/hover = ExtResource("3_a7rub")
+theme_override_styles/disabled = ExtResource("5_8kplt")
+text = "X"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MainUI/ProductionUI" unique_id=603417352]
+layout_mode = 0
+offset_left = 11.0
+offset_top = 51.0
+offset_right = 483.0
+offset_bottom = 332.0
+
+[node name="GridContainer" type="GridContainer" parent="MainUI/ProductionUI/ScrollContainer" unique_id=837870809]
+layout_mode = 2
+columns = 5
+
+[node name="ButtonTemplate" type="Button" parent="MainUI/ProductionUI/ScrollContainer/GridContainer" unique_id=1489032007]
+visible = false
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_a7rub")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_863k2")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_y5plf")
+theme_override_styles/hover = ExtResource("3_a7rub")
+theme_override_styles/disabled = ExtResource("5_8kplt")
+text = "Resource"
 
 [node name="SMilestoneUI" type="Panel" parent="MainUI" unique_id=1176063982]
 offset_left = 123.0

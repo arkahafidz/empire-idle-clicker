@@ -32,6 +32,17 @@ var selfwork_pickaxe_damage: float = 1.0
 var selfwork_stone_durability: float = 5.0
 var selfwork_hit: bool = false
 
+var resources: Dictionary = {
+	1: {
+		"name": "food",
+		"pconvert": 100.0
+	},
+	2: {
+		"name": "water",
+		"pconvert": 150.0
+	}
+}
+
 # INCIDENTS/EVENTS
 var current_event_id: int = 0
 var incident_data: Dictionary = {

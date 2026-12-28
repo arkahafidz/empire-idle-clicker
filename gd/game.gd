@@ -5,6 +5,14 @@ extends CanvasLayer
 @onready var cps_label: Label = $WorkUI/CPSLabel
 @onready var chance_work_label: Label = $WorkUI/VBoxContainer/ChanceLabel
 @onready var efficiency_work_label: Label = $WorkUI/VBoxContainer/EfficiencyLabel
+@onready var resource_label: Label = $WorkUI/ResourceLabel
+@onready var resource_progress: ProgressBar = $WorkUI/ResourceProgress
+
+var production_buttons: Dictionary = {}
+@onready var production_panel: Panel = $ProductionUI
+@onready var production_close: Button = $ProductionUI/CloseButton
+@onready var production_list: GridContainer = $ProductionUI/ScrollContainer/GridContainer
+@onready var resource_template: Button = $ProductionUI/ScrollContainer/GridContainer/ButtonTemplate
 
 @onready var pickaxe: Label = $Pickaxe
 @onready var pickaxe_particles: CPUParticles2D = $CPUParticles2D
@@ -355,6 +363,7 @@ func _ready() -> void:
 	setup_military_buttons()
 	dynamic_miletstone_ui()
 	dynamic_upgrades_ui()
+	dynamic_production_ui()
 	refresh_all_ui()
 	
 	await get_tree().create_timer(2.0).timeout
@@ -1099,3 +1108,56 @@ func spawn_caravan() -> void:
 		tween.parallel().tween_property(dup, "position:x", 800, 30.0)
 		tween.tween_property(dup, "modulate:a", 0.0, 1.0)
 		tween.tween_callback(dup.queue_free)
+		
+# PRODUCTION LOGIC
+func dynamic_production_ui() -> void:
+	for id in production_buttons:
+		var button = production_buttons[id].get("root")
+		if is_instance_valid(button):
+			button.queue_free()
+		production_buttons.clear()
+		
+	for id in Events.resources:
+		var data: Dictionary = Events.resources[id]
+		var button = resource_template.duplicate()
+		button.name = str(id)
+		button.visible = true
+		button.text = str(data.get("name", id))
+		production_list.add_child(button)
+		
+		production_buttons[id] = {
+			"btn": button
+		}
+		
+func dynamic_miletstone_uiaaa() -> void:
+	for id in milestone_cards:
+		var card = milestone_cards[id].get("root")
+		if is_instance_valid(card):
+			card.queue_free()
+	milestone_cards.clear()
+	
+	for id in Events.milestones:
+		var data: Dictionary = Events.milestones[id]
+		var card = milestone_template.duplicate()
+		card.name = str(id)
+		card.visible = true
+		milestone_list.add_child(card)
+		
+		var title_label = card.get_node("MilestoneLabel")
+		var reward_label = card.get_node("RewardsLabel")
+		var claim_button = card.get_node("ClaimButton")
+		var focus_button = card.get_node("FocusButton")
+		
+		var title = str(data.get("title", id))
+		var reward = float(data.get("rewards", 0.0))
+		
+		title_label.text = title
+		reward_label.text = "Rewards: $" + str(reward)
+		
+		claim_button.pressed.connect(Events.claim_milestone.bind(id))
+		focus_button.pressed.connect(set_focused_milestone.bind(id))
+		milestone_cards[id] = {
+			"root": card,
+			"btn": claim_button,
+			"focus": focus_button
+		}
