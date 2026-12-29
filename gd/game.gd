@@ -76,7 +76,7 @@ var p_upgrades_cards: Dictionary = {}
 @onready var tree_confirm_desc: Label = $TreeUI/TreeConfirmUI/InfoLabel
 @onready var tree_confirm_effect: Label = $TreeUI/TreeConfirmUI/EffectLabel
 
-@onready var tree_buttons = {
+@onready var tree_buttons: Dictionary = {
 	"open_market": $TreeUI/Control/Control/AFocusTreeBtn1,
 	"invest_economy": $TreeUI/Control/Control/AFocusTreeBtn2,
 	"give_absolute_freedom": $TreeUI/Control/Control/AFocusTreeBtn3,
@@ -108,7 +108,7 @@ var p_upgrades_cards: Dictionary = {}
 	$LawUI/HBoxContainer3/Military3
 ]
 
-@onready var advisor_buttons = {
+@onready var advisor_buttons: Dictionary = {
 	"ad1": {
 		"hirebtn": $AdvisorUI/GridContainer/Advisor1/HireButton,
 		"info": $AdvisorUI/GridContainer/Advisor1/InfoLabel
@@ -183,7 +183,7 @@ var milestone_cards: Dictionary = {}
 @onready var tier_empire5: Node2D = $"../Empire/Tier5"
 
 # UI PANELS
-@onready var panels = {
+@onready var panels: Dictionary = {
 	"overview": $OverviewUI,
 	"law": $LawUI,
 	"work": $WorkUI,
@@ -192,7 +192,7 @@ var milestone_cards: Dictionary = {}
 }
 
 # NAVIGATION BUTTONS
-@onready var nav_buttons = {
+@onready var nav_buttons: Dictionary = {
 	"overview": $NavigationUI/HBoxContainer/OverviewButton,
 	"law": $NavigationUI/HBoxContainer/LawButton,
 	"work": $NavigationUI/HBoxContainer/WorkButton,
@@ -207,9 +207,9 @@ var upgrades_cards: Dictionary = {}
 
 # SOUNDS
 @onready var asp: AudioStreamPlayer = $"../AudioStreamPlayer"
-@onready var pickaxe_sfx = preload("res://sfx/floraphonic-metal-hit-73-193332.mp3")
-@onready var upgrade_sfx = preload("res://sfx/spinopel-hammer-nails-442325.mp3")
-@onready var coins_sfx = preload("res://sfx/freesound_gamestudio-drop-coin-384921 (1).mp3")
+@onready var pickaxe_sfx: AudioStream = preload("res://sfx/floraphonic-metal-hit-73-193332.mp3")
+@onready var upgrade_sfx: AudioStream = preload("res://sfx/spinopel-hammer-nails-442325.mp3")
+@onready var coins_sfx: AudioStream = preload("res://sfx/freesound_gamestudio-drop-coin-384921 (1).mp3")
 
 
 
@@ -266,23 +266,23 @@ func _ready() -> void:
 		)
 		
 	for id in upgrades_cards:
-		var btn = upgrades_cards[id]["btn"]
+		var btn: Button = upgrades_cards[id]["btn"]
 		btn.pressed.connect(func() -> void:
-			var amt = get_bulk_amount(id)
+			var amt: int = get_bulk_amount(id)
 			if Events.buy_upgrade_bulk(id, amt):
 				play_sfx(upgrade_sfx)
 			)
 			
 	for id in p_upgrades_cards:
-		var btn = p_upgrades_cards[id]["btn"]
+		var btn: Button = p_upgrades_cards[id]["btn"]
 		btn.pressed.connect(func() -> void:
 			if Events.buy_prestige_upgrade(id):
 				play_sfx(upgrade_sfx)
 			)
 		
 	for id in milestone_cards:
-		var btn = milestone_cards[id]["btn"]
-		var fbtn = milestone_cards[id]["focus"]
+		var btn: Button = milestone_cards[id]["btn"]
+		var fbtn: Button = milestone_cards[id]["focus"]
 		btn.pressed.connect(func() -> void:
 			Events.claim_milestone(id)
 			)
@@ -352,7 +352,7 @@ func _ready() -> void:
 	produce_button.pressed.connect(Events.convert_prod_reso)
 		
 	for id in advisor_buttons:
-		var btn = advisor_buttons[id]["hirebtn"]
+		var btn: Button = advisor_buttons[id]["hirebtn"]
 		btn.pressed.connect(func() -> void:
 			Events.hire_advisor(id)
 		)
@@ -382,7 +382,7 @@ func _physics_process(delta: float) -> void:
 	
 	tick_cd += delta
 	if tick_cd >= 1.0:
-		var ips = Events.get_ips()
+		var ips: float = Events.get_ips()
 		tick_cd = 0.0
 		check_winlose()
 		check_milestones()
@@ -469,10 +469,10 @@ func refresh_all_ui() -> void:
 		for id in upgrades_cards:
 			var u: Dictionary = Events.upgrades[id]
 			var ui: Dictionary = upgrades_cards[id]
-			var amt = get_bulk_amount(id)
-			var qty = amt
-			var cost = Events.get_bulk_cost(float(u["cost"]), float(u["costx"]), qty)
-			var can_afford = Events.treasury >= cost
+			var amt: int = get_bulk_amount(id)
+			var qty: int = amt
+			var cost: float = Events.get_bulk_cost(float(u["cost"]), float(u["costx"]), qty)
+			var can_afford: bool = Events.treasury >= cost
 			ui["qty"].text = "x" + str(u["qty"])
 			ui["btn"].disabled = not can_afford
 			if can_afford == true:
@@ -485,8 +485,8 @@ func refresh_all_ui() -> void:
 		for id in p_upgrades_cards:
 			var u: Dictionary = Events.prestige_upgrades[id]
 			var ui: Dictionary = p_upgrades_cards[id]
-			var cost = int(u["cost"])
-			var can_afford = Events.prestige_points >= cost
+			var cost: int = int(u["cost"])
+			var can_afford: bool = Events.prestige_points >= cost
 			ui["qty"].text = "x" + str(u["qty"])
 			ui["btn"].disabled = not can_afford
 			if can_afford == true:
@@ -548,10 +548,10 @@ func refresh_all_ui() -> void:
 			tier_empire5.visible = true
 			
 		if Events.treasury >= Events.prestige_cost and Events.stability >= 75:
-			var button = nav_buttons["prestige"]
-			var style = button.get_theme_stylebox("normal")
-			var style2 = button.get_theme_stylebox("pressed")
-			var style3 = button.get_theme_stylebox("hover")
+			var button: Button = nav_buttons["prestige"]
+			var style: StyleBoxFlat = button.get_theme_stylebox("normal")
+			var style2: StyleBoxFlat = button.get_theme_stylebox("pressed")
+			var style3: StyleBoxFlat = button.get_theme_stylebox("hover")
 			style.set_border_width_all(3)
 			style.border_color = Color(1.0, 0.347, 0.28, 1.0)
 			style2.set_border_width_all(3)
@@ -610,11 +610,11 @@ func selfwork() -> void:
 		spawn_pickaxe_particles()
 		Events.register_work_production()
 		
-		var tween = create_tween()
+		var tween: Tween = create_tween()
 		tween.tween_property(work_button, "scale", Vector2(1.5, 1.5), 0.05)
 		tween.tween_property(work_button, "scale", Vector2(1., 1), 0.1)
 		
-		var total_gained = 0
+		var total_gained: float = 0.0
 		Events.selfwork_stone_durability -= Events.get_efficiency()
 		stone_dur.value = Events.selfwork_stone_durability
 		if Events.selfwork_stone_durability <= 0.0:
@@ -641,12 +641,12 @@ func combo_selfwork() -> void:
 	combo_progress.value = combo_selfwork_cd
 
 func swing_pickaxe() -> void:
-	var tween = create_tween()
+	var tween: Tween = create_tween()
 	tween.tween_property(pickaxe, "rotation_degrees", -68.5, 0.05)
 	tween.tween_property(pickaxe, "rotation_degrees", 0, 0.2).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	
 func spawn_pickaxe_particles() -> void:
-	var dup = pickaxe_particles.duplicate()
+	var dup: CPUParticles2D = pickaxe_particles.duplicate()
 	pickaxe_particles.get_parent().add_child(dup)
 	dup.emitting = true
 	await get_tree().create_timer(1.0).timeout
@@ -655,7 +655,7 @@ func spawn_pickaxe_particles() -> void:
 # SETUP LOGIC
 func setup_nav_buttons() -> void:
 	for key in nav_buttons:
-		var btn = nav_buttons[key]
+		var btn: Button = nav_buttons[key]
 		btn.toggle_mode = true
 		btn.pressed.connect(toggle_panel.bind(key))
 	sync_nav_buttons()
@@ -663,7 +663,7 @@ func setup_nav_buttons() -> void:
 func setup_military_buttons() -> void:
 	var lvls = [Events.military_level.low, Events.military_level.medium, Events.military_level.high]
 	for a in range(military_buttons.size()):
-		var btn = military_buttons[a]
+		var btn: Button = military_buttons[a]
 		var lvl: Events.military_level = lvls[a]
 		btn.toggle_mode = true
 		btn.pressed.connect(func() -> void:
@@ -675,7 +675,7 @@ func setup_military_buttons() -> void:
 func setup_tax_buttos() -> void:
 	var lvls = [Events.tax_level.low, Events.tax_level.medium, Events.tax_level.high]
 	for a in range(tax_buttons.size()):
-		var btn = tax_buttons[a]
+		var btn: Button = tax_buttons[a]
 		var lvl: Events.tax_level = lvls[a]
 		btn.toggle_mode = true
 		btn.pressed.connect(func() -> void:
@@ -687,13 +687,13 @@ func setup_tax_buttos() -> void:
 # SYNC LOGIC
 func sync_nav_buttons() -> void:
 	for key in nav_buttons:
-		var btn = nav_buttons[key]
+		var btn: Button = nav_buttons[key]
 		btn.set_pressed_no_signal(key == active_panel)
 		
 func sync_tax_buttons() -> void:
 	var lvls = [Events.tax_level.low, Events.tax_level.medium, Events.tax_level.high]
 	for a in range(tax_buttons.size()):
-		var btn = tax_buttons[a]
+		var btn: Button = tax_buttons[a]
 		var is_active = (lvls[a] == Events.current_tax)
 		btn.set_pressed_no_signal(is_active)
 		btn.disabled = is_active
@@ -701,42 +701,38 @@ func sync_tax_buttons() -> void:
 func sync_military_buttons() -> void:
 	var lvls = [Events.military_level.low, Events.military_level.medium, Events.military_level.high]
 	for a in range(military_buttons.size()):
-		var btn = military_buttons[a]
+		var btn: Button = military_buttons[a]
 		var is_active = (lvls[a] == Events.current_military)
 		btn.set_pressed_no_signal(is_active)
 		btn.disabled = is_active
 
-func sync_advisor_hiring() -> void:
-	pass
-
 func sync_law_advisor_slot() -> void:
 	for a in range(law_advisor_slot.size()):
-		var slot = law_advisor_slot[a]
-		var info = advisor_info[a]
+		var slot: Button = law_advisor_slot[a]
+		var info: Label = advisor_info[a]
 		if a < Events.hired_advisors.size():
 			var ad_id: String = Events.hired_advisors[a]
 			var data: Dictionary = Events.advisors.get(ad_id, {})
-			var stab_ps = str(data.get("stab_ps", ad_id))
-			var pp_ps = str(data.get("pp_ps", ad_id))
+			var stab_ps: String = str(data.get("stab_ps", ad_id))
+			var pp_ps: String = str(data.get("pp_ps", ad_id))
 			slot.text = str(Events.advisors.get(ad_id, {}).get("name", ad_id))
 			info.text = "stabiliy: +" + str(stab_ps) + "/s
 			political power: 
 			" + str(pp_ps) + "/s"
-			
 		else:
 			slot.text = "vacant"
 			info.text = ""
 			
 func sync_focused_milestone() -> void:
-	var id = current_focus
+	var id: String = current_focus
 	if id == "":
 		s_milestone_label.text = "no focus yet"
 		s_progress.value = 0.0
 	else:
 		var m: Dictionary = Events.milestones[id]
-		var type = str(m.get("type"))
-		var target = float(m.get("target", 0.0))
-		var ips = Events.get_ips()
+		var type: String = str(m.get("type"))
+		var target: float = float(m.get("target", 0.0))
+		var ips: float = Events.get_ips()
 		s_milestone_label.text = str(m.get("title", id))
 		s_progress.max_value = target
 		if type == "treasury":
@@ -764,18 +760,18 @@ func toggle_panel(key: String) -> void:
 	
 # FLOATING LOGIC
 func spawn_floating_income(type: int) -> void:
-	var dup = effect_label.duplicate()
+	var dup: Label = effect_label.duplicate()
 	effect_label.get_parent().add_child(dup)
 	dup.text = "+$" + str(type)
-	var tween = create_tween()
-	var tween_opa = create_tween()
+	var tween: Tween = create_tween()
+	var tween_opa: Tween = create_tween()
 	tween.tween_property(dup, "position:y", 200, 3.0)
 	tween_opa.tween_property(dup, "modulate:a", 0.0, 3.0)
 	await tween.finished
 	dup.queue_free()
 		
 func spawn_floating_label() -> void:
-	var dup = stone_label.duplicate()
+	var dup: Label = stone_label.duplicate()
 	stone_label.get_parent().add_child(dup)
 	dup.position = Vector2(randi_range(250, 300), randi_range(540, 580))
 	
@@ -788,8 +784,8 @@ func spawn_floating_label() -> void:
 		elif Events.selfwork_hit == false:
 			dup.text = "miss"
 			dup.label_settings.font_color = Color(0.606, 0.0, 0.0, 1.0)
-	var tween = create_tween()
-	var tween_opa = create_tween()
+	var tween: Tween = create_tween()
+	var tween_opa: Tween = create_tween()
 	tween.tween_property(dup, "position:y", 300, 3.0)
 	tween_opa.tween_property(dup, "modulate:a", 0.0, 3.0)
 	await tween.finished
@@ -804,13 +800,13 @@ func trigger_incident_ui() -> void:
 		pause_button.text = "▶"
 		pause_label.text = "paused"
 
-	var data = Events.pick_indidents(randi_range(1, 3))
+	var data: Dictionary = Events.pick_indidents(randi_range(1, 3))
 	incidents_label.text = str(data.get("text", ""))
 	var opts: Array = data.get("options", [])
 	for a in range (option_buttons.size()):
-		var has_opt = a < opts.size() and str(opts[a]) != ""
-		var opt = opts[a]
-		var text = str(opt.get("label", ""))
+		var has_opt: bool = a < opts.size() and str(opts[a]) != ""
+		var opt: Dictionary = opts[a]
+		var text: String = str(opt.get("label", ""))
 		option_buttons[a].visible = has_opt
 		if has_opt:
 			option_buttons[a].text = text

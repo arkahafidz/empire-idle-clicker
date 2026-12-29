@@ -18,10 +18,10 @@ var res_food: float = 100.0
 var res_water: float = 100.0
 
 # OFFLINE
-const offline_min = 60.0
-const offline_max = 14400
-var pending_offline_gain = 0
-var pending_offline = 0
+const offline_min: float = 60.0
+const offline_max: float = 14400.0
+var pending_offline_gain: float = 0.0
+var pending_offline: int = 0
 
 # GAME STATE
 var game_running: bool = true
@@ -76,7 +76,7 @@ var incident_data: Dictionary = {
 }
 
 # UPGRADES
-const upgrade_base_costs = {
+const upgrade_base_costs: Dictionary = {
 	"ui1": 15.0,
 	"ui2": 50.0,
 	"ui3": 5.0,
@@ -94,8 +94,8 @@ var upgrades: Dictionary = {
 
 # PRESTIGE UPGRADES
 var prestige_upgrades: Dictionary = {
-	"p1": {"type": "cps_mult", "effect": 1.2, "cost": 1.0, "qty": 0, "costx": 2.0},
-	"p2": {"type": "ips_mult", "effect": 1.2, "cost": 1.0, "qty": 0, "costx": 2.0}
+	"p1": {"title": "2x CPS", "type": "cps_mult", "effect": 1.2, "cost": 1.0, "qty": 0, "costx": 2.0},
+	"p2": {"title": "2x IPS", "type": "ips_mult", "effect": 1.2, "cost": 1.0, "qty": 0, "costx": 2.0}
 }
 
 # LAW
@@ -103,7 +103,7 @@ var current_tax: tax_level = tax_level.medium
 var current_military: military_level = military_level.medium
 var hired_advisors: Array[String] = []
 
-const tax_conf = {
+const tax_conf: Dictionary = {
 	tax_level.low: {
 		"ips_mult": 0.4
 	},
@@ -115,7 +115,7 @@ const tax_conf = {
 	}
 }
 
-const military_conf = {
+const military_conf: Dictionary = {
 	military_level.low: {
 		"ips_mult": 1.0
 	},
@@ -127,7 +127,7 @@ const military_conf = {
 	}
 }
 
-const advisors = {
+const advisors: Dictionary = {
 	"ad1": {
 		"name": "Anthonny",
 		"cost": 150,
@@ -154,7 +154,7 @@ var tree_research_time: float = 0.0
 var tree_research_started: bool = false
 var researching_tree_id: String = ""
 
-const trees = {
+const trees: Dictionary = {
 	"open_market": {
 		"name": "embrace open market",
 		"desc": "the power of market, we believe it will brings the good for our empire's future",
@@ -215,7 +215,7 @@ const trees = {
 # MILESTONE
 var claimed_milestones: Array[String] = []
 
-const milestones = {
+const milestones: Dictionary = {
 	"m1": {
 		"title": "First $1K!",
 		"type": "treasury",
@@ -334,7 +334,7 @@ func get_military_mult() -> float:
 # UPGRADES LOGIC
 func buy_prestige_upgrade(id: String) -> bool:
 	var u: Dictionary = prestige_upgrades[id]
-	var cost = int(u["cost"])
+	var cost: int = int(u["cost"])
 	if prestige_points < cost:
 		return false
 	prestige_points -= cost
@@ -354,10 +354,10 @@ func buy_upgrade_bulk(id: String, amount: int) -> int:
 	if amount <= 0:
 		return 0
 	var u: Dictionary = upgrades[id]
-	var base = float(u["cost"])
-	var mult = float(u["costx"])
+	var base: float = float(u["cost"])
+	var mult: float = float(u["costx"])
 	
-	var total_cost = get_bulk_cost(base, mult, amount)
+	var total_cost: float = get_bulk_cost(base, mult, amount)
 	if treasury < total_cost:
 		return 0
 	treasury -= total_cost
@@ -368,7 +368,7 @@ func buy_upgrade_bulk(id: String, amount: int) -> int:
 	
 # PRESTIGE LOGIC
 func trigger_rebirth() -> bool:
-	var cost = int(prestige_cost)
+	var cost: int = int(prestige_cost)
 	if treasury < cost and stability < 75.0:
 		return false
 	treasury = 0
@@ -455,24 +455,24 @@ func tree_stability_penalty() -> void:
 	
 # FORMAT NUMBER LOGIC
 func format_number(val: float) -> String:
-	var sign = "-" if val < 0.0 else ""
-	var n = absf(val)
+	var sign_number: String = "-" if val < 0.0 else ""
+	var n: float = absf(val)
 	
 	if n < 1000.0:
-		return sign + str(int(n))
+		return sign_number + str(int(n))
 		
-	var belakangnya = ["", "K", "M", "B", "T", "Qa", "Qi"]
-	var idx = 0
+	var belakangnya: Array[String] = ["", "K", "M", "B", "T", "Qa", "Qi"]
+	var idx: int = 0
 	while n >= 1000.0 and idx < belakangnya.size() - 1:
 		n /= 1000.0
 		idx += 1
 
 	if n < 100.0:
-		var rounded = snappedf(n, 0.1)
+		var rounded: float = snappedf(n, 0.1)
 		if is_equal_approx(rounded, floor(rounded)):
-			return sign + str(int(rounded)) + belakangnya[idx]
-		return sign + str(rounded) + belakangnya[idx]
-	return sign + str(int(round(n))) + belakangnya[idx]
+			return sign_number + str(int(rounded)) + belakangnya[idx]
+		return sign_number + str(rounded) + belakangnya[idx]
+	return sign_number + str(int(round(n))) + belakangnya[idx]
 
 # SET LOGIC
 func set_tax_level(lvl: tax_level) -> void:
@@ -508,7 +508,7 @@ func choose_tree(id: String) -> bool:
 func tick_research(delta: float) -> void:
 	tree_research_time += delta
 	if tree_research_time >= 10.0:
-		var done = researching_tree_id
+		var done: String = researching_tree_id
 		tree_research_started = false
 		tree_research_time = 0.0
 		researching_tree_id = ""
@@ -544,7 +544,7 @@ func has_advisor(id: String) -> bool:
 	
 func hire_advisor(id: String) -> bool:
 	var data: Dictionary = advisors[id]
-	var cost = int(data.get("cost", 0))
+	var cost: int = int(data.get("cost", 0))
 	if treasury < cost:
 		return false
 	treasury -= cost
@@ -564,17 +564,17 @@ func advisor_effect() -> void:
 		political_power -= 0.4
 # OFFLINE LOGIC
 func apply_offline_progress(last_saved: float) -> void:
-	var rn = Time.get_unix_time_from_system()
-	var elapsed = rn - last_saved
+	var rn: float = Time.get_unix_time_from_system()
+	var elapsed: float = rn - last_saved
 	if elapsed < offline_min:
 		return
 	elapsed = minf(elapsed, offline_max)
 	
-	var ips = get_ips()
+	var ips: float = get_ips()
 	if ips <= 0:
 		return
 	
-	var gain = int(round(elapsed * float(ips) * 0.3))
+	var gain: int = int(round(elapsed * float(ips) * 0.3))
 	if gain <= 0:
 		return
 	
@@ -586,7 +586,7 @@ func apply_offline_progress(last_saved: float) -> void:
 # MILESTONE LOGIC
 func is_milestone_unlocked(id: String) -> bool:
 	var m: Dictionary = milestones.get(id, {})
-	var ips = get_ips()
+	var ips: float = get_ips()
 	match str(m.get("type", "")):
 		"treasury":
 			return treasury >= float(m.get("target", 0.0))
@@ -603,7 +603,7 @@ func can_claim_milestone(id: String) -> bool:
 	return is_milestone_unlocked(id) and not is_milestone_claimed(id)
 	
 func get_claimable_notification() -> int:
-	var count = 0
+	var count: int = 0
 	for id in milestones:
 		if can_claim_milestone(id):
 			count += 1
@@ -632,9 +632,9 @@ func convert_prod_reso() -> bool:
 	if not can_convert():
 		return false
 	var reso: Dictionary = resources[added_resource]
-	var reso_name = str(reso.get("name", ""))
-	var pconvert = float(reso.get("pconvert", 0.0))
-	var amt = pconvert
+	var reso_name: String = str(reso.get("name", ""))
+	var pconvert: float = float(reso.get("pconvert", 0.0))
+	var amt: float = pconvert
 	
 	if reso_name == "food":
 		res_food += amt
