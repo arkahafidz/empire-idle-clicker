@@ -171,6 +171,11 @@ var milestone_cards: Dictionary = {}
 @onready var sfx_slider: HSlider = $SettingsUI/SFXSlider
 @onready var bgm_slider: HSlider = $SettingsUI/BGMSlider
 
+# CREDIT
+@onready var open_credit: Button = $CreditButton
+@onready var close_credit: Button = $CreditUI/CloseButton
+@onready var credit_panel: Panel = $CreditUI
+
 # BACKGROUND VISUALS
 @onready var people: Node2D = $"../People"
 @onready var person: Node2D = $"../People/Person"
@@ -327,6 +332,12 @@ func _ready() -> void:
 		)
 	production_close.pressed.connect(func() -> void: 
 		production_panel.visible = false
+		)
+	open_credit.pressed.connect(func() -> void: 
+		credit_panel.visible = true
+		)
+	close_credit.pressed.connect(func() -> void: 
+		credit_panel.visible = false
 		)
 		
 	restart_button.pressed.connect(restart)
@@ -1076,10 +1087,10 @@ func spawn_person() -> void:
 		var dup: Node2D = person.duplicate()
 		people.add_child(dup)
 		dup.visible = true
-		dup.position.x = randi_range(-50, 450)
+		dup.position.x = randi_range(-50, 900)
 		var tween: Tween = create_tween()
 		tween.tween_property(dup, "modulate:a", 1.0, 1.0)
-		tween.parallel().tween_property(dup, "position:x", randi_range(-50, 450), 25.0)
+		tween.parallel().tween_property(dup, "position:x", randi_range(-50, 900), 25.0)
 		tween.tween_property(dup, "modulate:a", 0.0, 1.0)
 		tween.tween_callback(dup.queue_free)
 		
@@ -1100,7 +1111,7 @@ func spawn_caravan() -> void:
 		dup.position.x = -50
 		var tween: Tween = create_tween()
 		tween.tween_property(dup, "modulate:a", 1.0, 1.0)
-		tween.parallel().tween_property(dup, "position:x", 800, 30.0)
+		tween.parallel().tween_property(dup, "position:x", 870, 30.0)
 		tween.tween_property(dup, "modulate:a", 0.0, 1.0)
 		tween.tween_callback(dup.queue_free)
 		

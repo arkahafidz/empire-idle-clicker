@@ -6,12 +6,11 @@
 [ext_resource type="StyleBox" uid="uid://bx7swoahiw5b5" path="res://assets/panel_flat_new.tres" id="3_8wxc5"]
 [ext_resource type="StyleBox" uid="uid://dsgn0opiswcop" path="res://assets/button.tres" id="3_a7rub"]
 [ext_resource type="StyleBox" uid="uid://bqr4k5c8ofy8b" path="res://assets/btn_disabled.tres" id="5_8kplt"]
-[ext_resource type="AudioStream" uid="uid://c03nwk8apkgxi" path="res://sfx/Kevin MacLeod Sneaky Snitch - Kevin MacLeod Archive.mp3" id="5_g6ans"]
-[ext_resource type="Texture2D" uid="uid://uqcxhu4t6lwr" path="res://assets/dove.png" id="6_d2uin"]
 [ext_resource type="Texture2D" uid="uid://co6yt41opb4wg" path="res://assets/drop-silhouette.png" id="7_bnc66"]
 [ext_resource type="Texture2D" uid="uid://bss1eh1f0v73v" path="res://assets/healthy-food.png" id="8_uf0e4"]
 [ext_resource type="Texture2D" uid="uid://b6gq14woai88c" path="res://assets/political-science.png" id="9_hegun"]
 [ext_resource type="Texture2D" uid="uid://cp52yidhtudvf" path="res://assets/multiple-users-silhouette.png" id="10_mn6q8"]
+[ext_resource type="AudioStream" uid="uid://buclch3slkmye" path="res://sfx/deuslower-medieval-ambient-236809.mp3" id="11_mn4ff"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_863k2"]
 bg_color = Color(0.9647059, 0.84313726, 0.69803923, 1)
@@ -33,6 +32,11 @@ corner_radius_top_left = 100
 corner_radius_top_right = 100
 corner_radius_bottom_right = 100
 corner_radius_bottom_left = 100
+
+[sub_resource type="LabelSettings" id="LabelSettings_kn363"]
+font = ExtResource("2_a7rub")
+font_size = 11
+font_color = Color(0, 0, 0, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_ao1ln"]
 font = ExtResource("2_a7rub")
@@ -250,19 +254,25 @@ thickness = 5
 color = Color(1, 1, 1, 1)
 thickness = 5
 
+[sub_resource type="LabelSettings" id="LabelSettings_v2qau"]
+font = ExtResource("2_a7rub")
+font_size = 20
+font_color = Color(0, 0, 0, 1)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_314kn"]
 bg_color = Color(0.33275607, 0.22287771, 0.08923606, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jivgt"]
 bg_color = Color(0.68544316, 0.8304824, 0.94905525, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_66cgr"]
-bg_color = Color(0.6313726, 0.7764706, 0.7647059, 1)
-corner_radius_top_left = 100
-corner_radius_top_right = 100
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_118j0"]
+bg_color = Color(0.6655976, 0.79144603, 0.75278205, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_13evn"]
 bg_color = Color(0.7137255, 0.827451, 0.7921569, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qtvrf"]
+bg_color = Color(0.5661222, 0.70720977, 0.664686, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qaw6y"]
 bg_color = Color(0.9236325, 0.9250255, 0.71233696, 1)
@@ -441,6 +451,25 @@ theme_override_styles/hover = ExtResource("3_a7rub")
 theme_override_styles/disabled = ExtResource("5_8kplt")
 text = "⚙︎"
 
+[node name="CreditButton" type="Button" parent="MainUI" unique_id=747455660]
+z_index = 3
+offset_left = 1095.0
+offset_top = 601.0
+offset_right = 1138.0
+offset_bottom = 638.05884
+tooltip_text = "pause/resume the game"
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_a7rub")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_863k2")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_y5plf")
+theme_override_styles/hover = ExtResource("3_a7rub")
+theme_override_styles/disabled = ExtResource("5_8kplt")
+text = "???"
+
 [node name="MilestoneButton" type="Button" parent="MainUI" unique_id=833267327]
 z_index = 3
 offset_left = 21.0
@@ -463,19 +492,19 @@ text = "Objective"
 [node name="MilestoneCircle" type="Panel" parent="MainUI" unique_id=1615777254]
 visible = false
 z_index = 3
-offset_left = 90.0
-offset_top = 66.0
-offset_right = 119.0
-offset_bottom = 95.0
+offset_left = 93.0
+offset_top = 68.0
+offset_right = 108.0
+offset_bottom = 83.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_sqsrg")
 
 [node name="MilestoneLabel" type="Label" parent="MainUI/MilestoneCircle" unique_id=1748228205]
 z_index = 3
 layout_mode = 0
-offset_right = 29.0
-offset_bottom = 29.0
+offset_right = 15.0
+offset_bottom = 14.916668
 text = "1"
-label_settings = SubResource("LabelSettings_ao1ln")
+label_settings = SubResource("LabelSettings_kn363")
 horizontal_alignment = 1
 vertical_alignment = 3
 
@@ -1468,7 +1497,7 @@ custom_minimum_size = Vector2(0, 30)
 layout_mode = 0
 offset_left = 8.0
 offset_top = 7.0
-offset_right = 113.0
+offset_right = 100.0
 offset_bottom = 43.0
 tooltip_text = "click to open your empire's tier stats, reach to the end of tier to win"
 theme_override_colors/font_color = Color(0, 0, 0, 1)
@@ -1485,18 +1514,18 @@ text = "Tier: 1"
 
 [node name="Panel" type="Panel" parent="MainUI/StatsUI" unique_id=2017402255]
 layout_mode = 0
-offset_left = 121.0
+offset_left = 119.0
 offset_top = 7.0
-offset_right = 200.0
+offset_right = 198.0
 offset_bottom = 44.0
 tooltip_text = "your treasury"
 theme_override_styles/panel = SubResource("StyleBoxFlat_qtm2r")
 
 [node name="Panel2" type="Panel" parent="MainUI/StatsUI" unique_id=1104719258]
 layout_mode = 0
-offset_left = 208.0
+offset_left = 206.0
 offset_top = 7.0
-offset_right = 285.0
+offset_right = 283.0
 offset_bottom = 44.0
 tooltip_text = "your income per second"
 theme_override_styles/panel = SubResource("StyleBoxFlat_qtm2r")
@@ -1512,18 +1541,18 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_qtm2r")
 
 [node name="Panel4" type="Panel" parent="MainUI/StatsUI" unique_id=196080033]
 layout_mode = 0
-offset_left = 292.0
+offset_left = 289.0
 offset_top = 7.0
-offset_right = 335.0
+offset_right = 339.0
 offset_bottom = 44.0
 tooltip_text = "your empire's stability, each level has a penalty keep it above 1% else you will lose"
 theme_override_styles/panel = SubResource("StyleBoxFlat_qtm2r")
 
 [node name="TreasuryLabel" type="Label" parent="MainUI/StatsUI" unique_id=762053530]
 layout_mode = 0
-offset_left = 121.0
+offset_left = 119.0
 offset_top = 11.0
-offset_right = 200.0
+offset_right = 198.0
 offset_bottom = 37.0
 text = "0$"
 label_settings = SubResource("LabelSettings_agxn6")
@@ -1532,9 +1561,9 @@ horizontal_alignment = 1
 [node name="EffectLabel" type="Label" parent="MainUI/StatsUI" unique_id=255295336]
 z_index = 5
 layout_mode = 0
-offset_left = 131.0
+offset_left = 129.0
 offset_top = 29.0
-offset_right = 190.0
+offset_right = 188.0
 offset_bottom = 55.0
 label_settings = SubResource("LabelSettings_g6ans")
 horizontal_alignment = 1
@@ -1552,9 +1581,9 @@ horizontal_alignment = 1
 
 [node name="IncomePSLabel" type="Label" parent="MainUI/StatsUI" unique_id=1787509360]
 layout_mode = 0
-offset_left = 208.0
+offset_left = 206.0
 offset_top = 11.0
-offset_right = 285.0
+offset_right = 283.0
 offset_bottom = 37.0
 text = "0/s"
 label_settings = SubResource("LabelSettings_agxn6")
@@ -1562,9 +1591,9 @@ horizontal_alignment = 1
 
 [node name="StabilityLabel" type="Label" parent="MainUI/StatsUI" unique_id=1437912606]
 layout_mode = 0
-offset_left = 308.0
+offset_left = 289.0
 offset_top = 11.0
-offset_right = 335.0
+offset_right = 339.0
 offset_bottom = 37.0
 text = "0"
 label_settings = SubResource("LabelSettings_mn4ff")
@@ -1572,18 +1601,18 @@ horizontal_alignment = 1
 
 [node name="Panel5" type="Panel" parent="MainUI/StatsUI" unique_id=851737350]
 layout_mode = 0
-offset_left = 341.0
+offset_left = 344.0
 offset_top = 7.0
-offset_right = 384.0
+offset_right = 394.0
 offset_bottom = 44.0
 tooltip_text = "your empire's population"
 theme_override_styles/panel = SubResource("StyleBoxFlat_qtm2r")
 
 [node name="PopulationLabel" type="Label" parent="MainUI/StatsUI" unique_id=170954150]
 layout_mode = 0
-offset_left = 358.0
+offset_left = 362.0
 offset_top = 11.0
-offset_right = 384.0
+offset_right = 394.0
 offset_bottom = 37.0
 tooltip_text = "your empire's population"
 text = "0"
@@ -1592,18 +1621,18 @@ horizontal_alignment = 1
 
 [node name="Panel6" type="Panel" parent="MainUI/StatsUI" unique_id=1497501215]
 layout_mode = 0
-offset_left = 391.0
+offset_left = 398.0
 offset_top = 7.0
-offset_right = 434.0
+offset_right = 448.0
 offset_bottom = 44.0
 tooltip_text = "your empire's food stocks"
 theme_override_styles/panel = SubResource("StyleBoxFlat_qtm2r")
 
 [node name="FoodLabel" type="Label" parent="MainUI/StatsUI" unique_id=1350039567]
 layout_mode = 0
-offset_left = 409.0
+offset_left = 416.0
 offset_top = 11.0
-offset_right = 434.0
+offset_right = 448.0
 offset_bottom = 37.0
 tooltip_text = "your empire's food stocks"
 text = "0"
@@ -1612,18 +1641,18 @@ horizontal_alignment = 1
 
 [node name="Panel7" type="Panel" parent="MainUI/StatsUI" unique_id=163330688]
 layout_mode = 0
-offset_left = 441.0
+offset_left = 453.0
 offset_top = 7.0
-offset_right = 484.0
+offset_right = 503.0
 offset_bottom = 44.0
 tooltip_text = "your empire's water stock"
 theme_override_styles/panel = SubResource("StyleBoxFlat_qtm2r")
 
 [node name="WaterLabel" type="Label" parent="MainUI/StatsUI" unique_id=1440041870]
 layout_mode = 0
-offset_left = 453.0
+offset_left = 466.0
 offset_top = 11.0
-offset_right = 484.0
+offset_right = 503.0
 offset_bottom = 37.0
 tooltip_text = "your empire's water stock"
 text = "0"
@@ -1632,46 +1661,41 @@ horizontal_alignment = 1
 
 [node name="Panel8" type="Panel" parent="MainUI/StatsUI" unique_id=883972296]
 layout_mode = 0
-offset_left = 492.0
+offset_left = 508.0
 offset_top = 7.0
-offset_right = 535.0
+offset_right = 558.0
 offset_bottom = 44.0
 tooltip_text = "your empire's political power"
 theme_override_styles/panel = SubResource("StyleBoxFlat_qtm2r")
 
 [node name="PoliticalPowerLabel" type="Label" parent="MainUI/StatsUI" unique_id=246829777]
 layout_mode = 0
-offset_left = 505.0
+offset_left = 525.0
 offset_top = 11.0
-offset_right = 535.0
+offset_right = 558.0
 offset_bottom = 37.0
 tooltip_text = "your empire's political power"
 text = "0"
 label_settings = SubResource("LabelSettings_8wxc5")
 horizontal_alignment = 1
 
-[node name="Dove" type="Sprite2D" parent="MainUI/StatsUI" unique_id=365110896]
-position = Vector2(300, 25)
-scale = Vector2(0.03, 0.03)
-texture = ExtResource("6_d2uin")
-
 [node name="DropSilhouette" type="Sprite2D" parent="MainUI/StatsUI" unique_id=696563249]
-position = Vector2(448, 24.999998)
+position = Vector2(461, 24.999998)
 scale = Vector2(0.03, 0.03)
 texture = ExtResource("7_bnc66")
 
 [node name="HealthyFood" type="Sprite2D" parent="MainUI/StatsUI" unique_id=655342016]
-position = Vector2(401, 25)
+position = Vector2(408, 25)
 scale = Vector2(0.03, 0.03)
 texture = ExtResource("8_uf0e4")
 
 [node name="PoliticalScience" type="Sprite2D" parent="MainUI/StatsUI" unique_id=1122543582]
-position = Vector2(500, 24)
+position = Vector2(517, 25)
 scale = Vector2(0.03, 0.03)
 texture = ExtResource("9_hegun")
 
 [node name="MultipleUsersSilhouette" type="Sprite2D" parent="MainUI/StatsUI" unique_id=1145492556]
-position = Vector2(350, 25.999998)
+position = Vector2(354, 24.999998)
 scale = Vector2(0.03, 0.03)
 texture = ExtResource("10_mn6q8")
 
@@ -2739,6 +2763,52 @@ theme_override_styles/hover = ExtResource("3_a7rub")
 theme_override_styles/disabled = ExtResource("5_8kplt")
 text = "X"
 
+[node name="CreditUI" type="Panel" parent="MainUI" unique_id=1055855341]
+visible = false
+z_index = 3
+offset_left = 102.0
+offset_top = 173.0
+offset_right = 597.7143
+offset_bottom = 520.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_8wxc5")
+
+[node name="Label" type="Label" parent="MainUI/CreditUI" unique_id=1144527965]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 53.0
+offset_right = 455.0
+offset_bottom = 133.5
+text = "thanks to DeusLower for the BGM
+and fellow pixabay creators for sfx's :D
+
+thanks to flaticon for image resources :)
+
+
+
+
+please enjoy this calming idle clicker game ^^"
+label_settings = SubResource("LabelSettings_v2qau")
+autowrap_mode = 3
+
+[node name="CloseButton" type="Button" parent="MainUI/CreditUI" unique_id=1422610668]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 0
+offset_left = 454.0
+offset_top = 9.0
+offset_right = 482.0
+offset_bottom = 39.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_a7rub")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_863k2")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_y5plf")
+theme_override_styles/hover = ExtResource("3_a7rub")
+theme_override_styles/disabled = ExtResource("5_8kplt")
+text = "X"
+
 [node name="Camera" type="Camera2D" parent="." unique_id=535889692]
 position = Vector2(576, 324)
 limit_smoothed = true
@@ -2766,45 +2836,51 @@ offset_right = 1203.0
 offset_bottom = 690.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_jivgt")
-
-[node name="Panel" type="Panel" parent="Visuals" unique_id=1045967418]
-offset_left = 494.0
-offset_top = 379.0
-offset_right = 694.0
-offset_bottom = 483.0
-scale = Vector2(1.575254, 1.3861054)
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_66cgr")
-
-[node name="Panel30" type="Panel" parent="Visuals" unique_id=1075467127]
-offset_left = 834.0
-offset_top = 195.0
-offset_right = 942.9662
-offset_bottom = 334.94415
-rotation = 0.7853982
-scale = Vector2(2.7863379, 2.4517684)
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_13evn")
+metadata/_edit_lock_ = true
 
 [node name="Panel58" type="Panel" parent="Visuals" unique_id=1430458449]
 offset_left = 1009.2275
 offset_top = 272.77252
 offset_right = 1118.1936
-offset_bottom = 405.3493
+offset_bottom = 300.87915
+rotation = 0.7853982
+scale = Vector2(2.7863379, 2.4517684)
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_118j0")
+metadata/_edit_lock_ = true
+
+[node name="Panel30" type="Panel" parent="Visuals" unique_id=1075467127]
+offset_left = 834.0
+offset_top = 195.0
+offset_right = 944.64404
+offset_bottom = 366.58008
 rotation = 0.7853982
 scale = Vector2(2.7863379, 2.4517684)
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_13evn")
+metadata/_edit_lock_ = true
+
+[node name="Panel31" type="Panel" parent="Visuals" unique_id=96014404]
+offset_left = 1050.0001
+offset_top = 410.9999
+offset_right = 1095.8368
+offset_bottom = 507.90463
+rotation = 0.7853982
+scale = Vector2(2.7863379, 2.4517684)
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_13evn")
+metadata/_edit_lock_ = true
 
 [node name="Panel59" type="Panel" parent="Visuals" unique_id=116691769]
 offset_left = 600.0
 offset_top = 297.0
-offset_right = 708.9662
-offset_bottom = 414.40903
+offset_right = 633.49854
+offset_bottom = 412.04523
 rotation = 0.7853982
 scale = Vector2(2.7863379, 2.4517684)
 mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_13evn")
+theme_override_styles/panel = SubResource("StyleBoxFlat_qtvrf")
+metadata/_edit_lock_ = true
 
 [node name="Panel24" type="Panel" parent="Visuals" unique_id=1478716255]
 offset_left = 1031.0
@@ -2813,6 +2889,7 @@ offset_right = 1097.0
 offset_bottom = 155.19188
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_qaw6y")
+metadata/_edit_lock_ = true
 
 [node name="Panel55" type="Panel" parent="Visuals" unique_id=2106446155]
 offset_left = 1056.0
@@ -2821,6 +2898,7 @@ offset_right = 1063.0
 offset_bottom = 487.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_0k61o")
+metadata/_edit_lock_ = true
 
 [node name="Panel71" type="Panel" parent="Visuals" unique_id=917253289]
 offset_left = 587.0
@@ -2829,6 +2907,7 @@ offset_right = 594.0
 offset_bottom = 486.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_0k61o")
+metadata/_edit_lock_ = true
 
 [node name="Panel72" type="Panel" parent="Visuals" unique_id=1099862496]
 offset_left = 590.0
@@ -2837,6 +2916,7 @@ offset_right = 597.0
 offset_bottom = 487.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_0k61o")
+metadata/_edit_lock_ = true
 
 [node name="Panel73" type="Panel" parent="Visuals" unique_id=1461227564]
 offset_left = 529.0
@@ -2845,6 +2925,7 @@ offset_right = 536.0
 offset_bottom = 487.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_0k61o")
+metadata/_edit_lock_ = true
 
 [node name="Panel74" type="Panel" parent="Visuals" unique_id=1623219026]
 offset_left = 369.0
@@ -2853,6 +2934,7 @@ offset_right = 376.0
 offset_bottom = 487.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_0k61o")
+metadata/_edit_lock_ = true
 
 [node name="Panel75" type="Panel" parent="Visuals" unique_id=1321263866]
 offset_left = 454.0
@@ -2861,6 +2943,7 @@ offset_right = 461.0
 offset_bottom = 488.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_0k61o")
+metadata/_edit_lock_ = true
 
 [node name="Panel56" type="Panel" parent="Visuals" unique_id=1721129045]
 offset_left = 1071.0
@@ -2869,6 +2952,7 @@ offset_right = 1078.0
 offset_bottom = 487.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_0k61o")
+metadata/_edit_lock_ = true
 
 [node name="Panel57" type="Panel" parent="Visuals" unique_id=1664644302]
 offset_left = 883.0
@@ -2878,6 +2962,7 @@ offset_bottom = 481.00003
 scale = Vector2(2.4152594, 2.4152594)
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_0k61o")
+metadata/_edit_lock_ = true
 
 [node name="Panel69" type="Panel" parent="Visuals" unique_id=1184420780]
 offset_left = 891.0
@@ -2887,6 +2972,7 @@ offset_bottom = 484.0
 scale = Vector2(2.4152594, 2.4152594)
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_0k61o")
+metadata/_edit_lock_ = true
 
 [node name="Panel70" type="Panel" parent="Visuals" unique_id=1717281442]
 offset_left = 759.0
@@ -2896,6 +2982,7 @@ offset_bottom = 484.0
 scale = Vector2(2.4152594, 2.4152594)
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_0k61o")
+metadata/_edit_lock_ = true
 
 [node name="Panel13" type="Panel" parent="Visuals" unique_id=1426917088]
 offset_left = -48.0
@@ -2904,6 +2991,7 @@ offset_right = 1203.0
 offset_bottom = 690.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_s3ifu")
+metadata/_edit_lock_ = true
 
 [node name="Panel25" type="Panel" parent="Visuals" unique_id=888077850]
 offset_left = 344.0
@@ -2912,6 +3000,7 @@ offset_right = 396.0
 offset_bottom = 599.9286
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_ao1ln")
+metadata/_edit_lock_ = true
 
 [node name="Panel26" type="Panel" parent="Visuals" unique_id=1293352972]
 offset_left = 358.0
@@ -2920,6 +3009,7 @@ offset_right = 406.0
 offset_bottom = 612.8572
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_ao1ln")
+metadata/_edit_lock_ = true
 
 [node name="Panel27" type="Panel" parent="Visuals" unique_id=1483886250]
 offset_left = 321.0
@@ -2928,6 +3018,7 @@ offset_right = 369.0
 offset_bottom = 612.8572
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_ao1ln")
+metadata/_edit_lock_ = true
 
 [node name="Panel28" type="Panel" parent="Visuals" unique_id=1833369971]
 offset_left = 342.0
@@ -2936,6 +3027,7 @@ offset_right = 374.0
 offset_bottom = 616.5715
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_ao1ln")
+metadata/_edit_lock_ = true
 
 [node name="Panel29" type="Panel" parent="Visuals" unique_id=1903791966]
 offset_left = 308.0
@@ -2944,6 +3036,7 @@ offset_right = 431.0
 offset_bottom = 617.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_18iqq")
+metadata/_edit_lock_ = true
 
 [node name="Empire" type="Node2D" parent="." unique_id=1036527595]
 z_index = 1
@@ -3675,6 +3768,7 @@ mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hegun")
 
 [node name="Flag" type="Node2D" parent="." unique_id=78362848]
+metadata/_edit_lock_ = true
 
 [node name="Panel6" type="Panel" parent="Flag" unique_id=599332960]
 offset_left = 93.0
@@ -4281,7 +4375,7 @@ max_polyphony = 9999
 bus = &"SFX"
 
 [node name="AudioStreamPlayer2" type="AudioStreamPlayer" parent="." unique_id=278115304]
-stream = ExtResource("5_g6ans")
+stream = ExtResource("11_mn4ff")
 autoplay = true
 max_polyphony = 9999
 bus = &"BGM"
