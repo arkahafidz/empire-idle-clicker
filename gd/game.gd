@@ -424,7 +424,7 @@ func _physics_process(delta: float) -> void:
 	combo_selfwork_cd -= delta
 	combo_progress.value -= delta
 	if combo_selfwork_cd <= 0.0:
-		current_combo = 1
+		current_combo = 0
 		combo_progress.value = 0.0
 		combo_selfwork_cd = 0.0
 		combo_label.text = ""
@@ -455,7 +455,7 @@ func refresh_all_ui() -> void:
 		gi_label.text = "$" + str(Events.get_gross_income())
 		expenses_label.text = "$" + str(Events.get_expenses())
 		ni_label.text = "$" + str(Events.get_ips())
-		population_label.text = "👥" + Events.format_number(Events.population)
+		population_label.text = Events.format_number(Events.population)
 		food_label.text = Events.format_number(Events.res_food)
 		water_label.text = Events.format_number(Events.res_water)
 		politicalpower_label.text = str(Events.political_power)
@@ -634,7 +634,7 @@ func selfwork() -> void:
 
 func combo_selfwork() -> void:
 	combo_selfwork_cd = 0.5
-	current_combo += +1
+	current_combo += 1
 	if current_combo > 4:
 		current_combo = 4
 	combo_label.text = str(current_combo) + "x"
@@ -837,25 +837,25 @@ func stabilize() -> void:
 # MILESTONE LOGIC
 func dynamic_miletstone_ui() -> void:
 	for id in milestone_cards:
-		var card = milestone_cards[id].get("root")
+		var card: Control = milestone_cards[id].get("root")
 		if is_instance_valid(card):
 			card.queue_free()
 	milestone_cards.clear()
 	
 	for id in Events.milestones:
 		var data: Dictionary = Events.milestones[id]
-		var card = milestone_template.duplicate()
+		var card: Control = milestone_template.duplicate()
 		card.name = str(id)
 		card.visible = true
 		milestone_list.add_child(card)
 		
-		var title_label = card.get_node("MilestoneLabel")
-		var reward_label = card.get_node("RewardsLabel")
-		var claim_button = card.get_node("ClaimButton")
-		var focus_button = card.get_node("FocusButton")
+		var title_label: Label = card.get_node("MilestoneLabel")
+		var reward_label: Label = card.get_node("RewardsLabel")
+		var claim_button: Button = card.get_node("ClaimButton")
+		var focus_button: Button = card.get_node("FocusButton")
 		
-		var title = str(data.get("title", id))
-		var reward = float(data.get("rewards", 0.0))
+		var title: String = str(data.get("title", id))
+		var reward: float = float(data.get("rewards", 0.0))
 		
 		title_label.text = title
 		reward_label.text = "Rewards: $" + str(reward)
@@ -869,14 +869,14 @@ func dynamic_miletstone_ui() -> void:
 		}
 
 func check_milestones() -> void:
-	var count = Events.get_claimable_notification()
+	var count: int = Events.get_claimable_notification()
 	milestone_circle.visible = count > 0
 	milestone_circle_label.text = str(count)
 	
 	for id in milestone_cards:
 		var card: Dictionary = milestone_cards[id]
 		
-		var btn = card["btn"]
+		var btn: Button = card["btn"]
 		if Events.is_milestone_claimed(id):
 			btn.text = "claimed"
 			btn.disabled = true
@@ -894,7 +894,7 @@ func set_focused_milestone(id: String) -> void:
 func get_milestone_progress(id: String) -> float:
 	var m: Dictionary = Events.milestones.get(id, {})
 	var target = float(m.get("target", 0.0))
-	var ips = Events.get_ips()
+	var ips: float = Events.get_ips()
 	if target <= 0.0:
 		return 0.0
 	match str(m.get("type", "")):
@@ -910,7 +910,7 @@ func get_milestone_progress(id: String) -> float:
 func offline_popup() -> void:
 	if Events.pending_offline_gain <= 0:
 		return
-	var time = int(Events.pending_offline / 60.0)
+	var time: int = int(Events.pending_offline / 60.0)
 	offline_panel.visible = true
 	time_offline_label.text = "not playing game for " + str(time) + " mins"
 	acumulated_label.text = "you got $" + str(Events.pending_offline_gain)
@@ -960,9 +960,9 @@ func on_tree_input(event: InputEvent) -> void:
 		last_mouse_pos = event.position
 			
 func zoom_at(fr: float, anchor: Vector2) -> void:
-	var old = tree_zoom_level
+	var old: float = tree_zoom_level
 	tree_zoom_level = clampf(tree_zoom_level * fr, min_zoom, max_zoom)
-	var ratio = tree_zoom_level / old
+	var ratio: float = tree_zoom_level / old
 	tree_canvas.scale = Vector2.ONE * tree_zoom_level
 	tree_canvas.position = anchor - (anchor - tree_canvas.position) * ratio
 	
@@ -981,13 +981,13 @@ func build_tree_lines() -> void:
 				continue
 			var parent_btn: Button = tree_buttons[req_id]
 			
-			var line = Line2D.new()
+			var line: Line2D = Line2D.new()
 			line.width = 2.0
 			line.default_color = Color.BLACK
 			
-			var start = parent_btn.position + Vector2(parent_btn.size.x * 0.5, parent_btn.size.y)
-			var end = child_btn.position + Vector2(child_btn.size.x * 0.5, 0.0)
-			var mid = (start.y + end.y) * 0.5
+			var start: Vector2 = parent_btn.position + Vector2(parent_btn.size.x * 0.5, parent_btn.size.y)
+			var end: Vector2 = child_btn.position + Vector2(child_btn.size.x * 0.5, 0.0)
+			var mid: float = (start.y + end.y) * 0.5
 			
 			line.add_point(start)
 			line.add_point(Vector2(start.x, mid))
@@ -1006,7 +1006,7 @@ func open_tree_confirm(id: String) -> void:
 	tree_confirm_desc.text = str(data.get("desc", ""))
 	tree_confirm_effect.text = str(data.get("effect", ""))
 	
-	var can_pick = Events.can_choose_tree(id)
+	var can_pick: bool = Events.can_choose_tree(id)
 	tree_confirm_research.disabled = can_pick == false
 	tree_confirm_panel.visible = true
 	
@@ -1022,34 +1022,34 @@ func confirm_tree_research() -> void:
 # UPGRADES LOGIC
 func dynamic_upgrades_ui() -> void:
 	for id in upgrades_cards:
-		var card = upgrades_cards[id].get("root")
+		var card: Control = upgrades_cards[id].get("root")
 		if is_instance_valid(card):
 			card.queue_free()
 	upgrades_cards.clear()
 	
 	for id in Events.upgrades:
 		var data: Dictionary = Events.upgrades[id]
-		var card = upgrade_templates.duplicate()
+		var card: Control = upgrade_templates.duplicate()
 		card.name = str(id)
 		card.visible = true
 		upgrade_lists.add_child(card)
 		
-		var title_label = card.get_node("UpgradeLabel")
-		var cost_label = card.get_node("CostLabel")
-		var qty_label = card.get_node("QuantityLabel")
-		var upgrade_button = card.get_node("UpgradeButton")
-		var bulk_edit = card.get_node("BulkEdit")
+		var title_label: Label = card.get_node("UpgradeLabel")
+		var cost_label: Label = card.get_node("CostLabel")
+		var qty_label: Label = card.get_node("QuantityLabel")
+		var upgrade_button: Button = card.get_node("UpgradeButton")
+		var bulk_edit: LineEdit = card.get_node("BulkEdit")
 		
-		var title = str(data.get("title", id))
-		var cost = float(data.get("cost", 0.0))
-		var qty = float(data.get("qty"))
+		var title: String = str(data.get("title", id))
+		var cost: float = float(data.get("cost", 0.0))
+		var qty: float = float(data.get("qty"))
 		
 		title_label.text = title
 		cost_label.text = "Cost: $" + str(cost)
 		qty_label.text = str(qty) + "x"
 		
 		upgrade_button.pressed.connect(func() -> void:
-			var amount = get_bulk_amount(id)
+			var amount: int = get_bulk_amount(id)
 			if Events.buy_upgrade_bulk(id, amount) > 0:
 				play_sfx(upgrade_sfx)
 			)
@@ -1062,18 +1062,18 @@ func dynamic_upgrades_ui() -> void:
 		}
 
 func get_bulk_amount(id: String) -> int:
-	var bulk = upgrades_cards[id].get("bulk")
+	var bulk: LineEdit = upgrades_cards[id].get("bulk")
 	if bulk == null:
 		return 1
-	var raw = bulk.text.strip_edges().to_lower()
+	var raw: String = bulk.text.strip_edges().to_lower()
 	if not raw.is_valid_int():
 		return 1
-	var val = raw.to_int()
+	var val: int = raw.to_int()
 	return 1 if val <= 0 else val
 
 # SOUNDS LOGIC
 func play_sfx(sfx: AudioStream) -> void:
-	var playback = asp.get_stream_playback() as AudioStreamPlaybackPolyphonic
+	var playback: AudioStreamPlaybackPolyphonic = asp.get_stream_playback()
 	if playback:
 		playback.play_stream(sfx)
 		
@@ -1085,20 +1085,20 @@ func set_bgm_volume(value: float) -> void:
 	
 # VISUALS LOGIC
 func spawn_person() -> void:
-	var g = people.get_child_count()
+	var g: int = people.get_child_count()
 	if g < Events.population * 0.1:
-		var dup = person.duplicate()
+		var dup: Node2D = person.duplicate()
 		people.add_child(dup)
 		dup.visible = true
 		dup.position.x = randi_range(-50, 450)
-		var tween = create_tween()
+		var tween: Tween = create_tween()
 		tween.tween_property(dup, "modulate:a", 1.0, 1.0)
 		tween.parallel().tween_property(dup, "position:x", randi_range(-50, 450), 25.0)
 		tween.tween_property(dup, "modulate:a", 0.0, 1.0)
 		tween.tween_callback(dup.queue_free)
 		
 func spawn_caravan() -> void:
-	var r = randi_range(1, 5)
+	var r: int = randi_range(1, 5)
 	if r == 1:
 		return
 	elif r == 2:
@@ -1108,11 +1108,11 @@ func spawn_caravan() -> void:
 	elif r == 4:
 		return
 	elif r == 5:
-		var dup = caravan.duplicate()
+		var dup: Node2D = caravan.duplicate()
 		people.add_child(dup)
 		dup.visible = true
 		dup.position.x = -50
-		var tween = create_tween()
+		var tween: Tween = create_tween()
 		tween.tween_property(dup, "modulate:a", 1.0, 1.0)
 		tween.parallel().tween_property(dup, "position:x", 800, 30.0)
 		tween.tween_property(dup, "modulate:a", 0.0, 1.0)
@@ -1121,14 +1121,14 @@ func spawn_caravan() -> void:
 # PRODUCTION LOGIC
 func dynamic_production_ui() -> void:
 	for id in production_buttons:
-		var button = production_buttons[id].get("root")
+		var button: Button = production_buttons[id].get("root")
 		if is_instance_valid(button):
 			button.queue_free()
 	production_buttons.clear()
 		
 	for id in Events.resources:
 		var data: Dictionary = Events.resources[id]
-		var button = resource_template.duplicate()
+		var button: Button = resource_template.duplicate()
 		button.name = str(id)
 		button.visible = true
 		button.text = str(data.get("name", id))
@@ -1152,26 +1152,26 @@ func apply_resources() -> void:
 # REBIRTH LOGIC
 func dynamic_p_upgrades_ui() -> void:
 	for id in p_upgrades_cards:
-		var card = p_upgrades_cards[id].get("root")
+		var card: Control = p_upgrades_cards[id].get("root")
 		if is_instance_valid(card):
 			card.queue_free()
 	p_upgrades_cards.clear()
 	
 	for id in Events.prestige_upgrades:
 		var data: Dictionary = Events.prestige_upgrades[id]
-		var card = p_upgrade_templates.duplicate()
+		var card: Control = p_upgrade_templates.duplicate()
 		card.name = str(id)
 		card.visible = true
 		p_upgrade_lists.add_child(card)
 		
-		var title_label = card.get_node("UpgradeLabel")
-		var cost_label = card.get_node("CostLabel")
-		var qty_label = card.get_node("QuantityLabel")
-		var upgrade_button = card.get_node("UpgradeButton")
+		var title_label: Label = card.get_node("UpgradeLabel")
+		var cost_label: Label = card.get_node("CostLabel")
+		var qty_label: Label = card.get_node("QuantityLabel")
+		var upgrade_button: Button = card.get_node("UpgradeButton")
 		
-		var title = str(data.get("title", id))
-		var cost = float(data.get("cost", 0.0))
-		var qty = float(data.get("qty"))
+		var title: String = str(data.get("title", id))
+		var cost: float = float(data.get("cost", 0.0))
+		var qty: float = float(data.get("qty"))
 		
 		title_label.text = title
 		cost_label.text = "Cost: " + str(cost) + " PP"
@@ -1187,4 +1187,3 @@ func dynamic_p_upgrades_ui() -> void:
 			"qty": qty_label,
 			"cost": cost_label,
 		}
-	

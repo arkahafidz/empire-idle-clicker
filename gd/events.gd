@@ -14,8 +14,8 @@ var prestige: int = 1
 var prestige_cost: float = 50000.0
 var prestige_points: int = 0
 var population: int = 100
-var res_food: float = 100.0
-var res_water: float = 100.0
+var res_food: float = 500.0
+var res_water: float = 1000.0
 
 # OFFLINE
 const offline_min: float = 60.0
@@ -34,7 +34,7 @@ var selfwork_hit: bool = false
 
 var work_count: int = 0
 var production_points: float = 0.0
-var added_resource: int = 0
+var added_resource: int = 1
 var resources: Dictionary = {
 	1: {
 		"name": "food",
@@ -640,6 +640,8 @@ func convert_prod_reso() -> bool:
 		res_food += amt
 	elif reso_name == "water":
 		res_water += amt
+	else:
+		print("error")
 	
 	production_points = 0.0
 	ui_changed.emit()
