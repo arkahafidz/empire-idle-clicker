@@ -175,6 +175,9 @@ var milestone_cards: Dictionary = {}
 @onready var people: Node2D = $"../People"
 @onready var person: Node2D = $"../People/Person"
 @onready var caravan: Node2D = $"../People/Caravan"
+@onready var clouds: Node2D = $"../Clouds"
+@onready var cloud: Node2D = $"../Clouds/Cloud"
+@onready var trees: Node2D = $"../Trees"
 
 @onready var tier_empire1: Node2D = $"../Empire/Tier1"
 @onready var tier_empire2: Node2D = $"../Empire/Tier2"
@@ -364,7 +367,7 @@ func _physics_process(delta: float) -> void:
 		check_winlose()
 		check_milestones()
 		
-		Events.political_power += 0.1
+		Events.political_power += (0.1 * Events.stability_penalty_political())
 		var consumption: float = float(Events.population) * 0.05
 		Events.res_food -= consumption
 		Events.res_water -= consumption
@@ -386,6 +389,8 @@ func _physics_process(delta: float) -> void:
 
 		spawn_person()
 		spawn_caravan()
+		spawn_and_move_clouds()
+		sway_trees()
 		if Events.stability > 100:
 			Events.stability = 100
 		refresh_all_ui()
@@ -1095,6 +1100,31 @@ func spawn_caravan() -> void:
 		tween.parallel().tween_property(dup, "position:x", 800, 30.0)
 		tween.tween_property(dup, "modulate:a", 0.0, 1.0)
 		tween.tween_callback(dup.queue_free)
+		
+func spawn_and_move_clouds() -> void:
+	var r: int = randi_range(1, 5)
+	if r == 1:
+		return
+	elif r == 2:
+		return
+	elif r == 3:
+		return
+	elif r == 4:
+		return
+	elif r == 5:
+		var dup: Node2D = cloud.duplicate()
+		clouds.add_child(dup)
+		dup.position.y = randi_range(0, 100)
+		dup.visible = true
+		var tween: Tween = create_tween()
+		tween.tween_property(dup, "modulate:a", 1.0, 1.0)
+		tween.parallel().tween_property(dup, "position:x", 1100.0, randf_range(30.0, 60.0))
+		tween.tween_property(dup, "modulate:a", 0.0, 1.0)
+		tween.tween_callback(dup.queue_free)
+		
+func sway_trees() -> void:
+	for tree: Node2D in trees.get_children():
+		var tween: Tween = create_tween()
 		
 # PRODUCTION LOGIC
 func dynamic_production_ui() -> void:

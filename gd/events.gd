@@ -294,7 +294,7 @@ func get_gross_income() -> float:
 	return round((base + pop_bonus) * p_mult)
 	
 func get_income_mult() -> float:
-	var mult: float = stability_penalty() * get_tax_mult() * get_military_mult()
+	var mult: float = stability_penalty_economy() * get_tax_mult() * get_military_mult()
 	if has_tree("open_market"):
 		print("yess")
 		mult *= 1.1
@@ -418,7 +418,7 @@ func apply_incident_effects(choice: int) -> void:
 	ui_changed.emit()
 	
 # PENALTY LOGIC
-func stability_penalty() -> float:
+func stability_penalty_economy() -> float:
 	if Events.stability >= 70:
 		print("2x")
 		return 1.3
@@ -428,6 +428,18 @@ func stability_penalty() -> float:
 	elif Events.stability <= 30:
 		print("0.5x")
 		return 0.4
+	return 1.0
+	
+func stability_penalty_political() -> float:
+	if Events.stability >= 70:
+		print("2x")
+		return 1.5
+	elif Events.stability >= 31:
+		print("1x")
+		return 1.0
+	elif Events.stability <= 30:
+		print("0.5x")
+		return 0.5
 	return 1.0
 	
 func tax_penalty() -> void:

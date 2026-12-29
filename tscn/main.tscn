@@ -264,9 +264,6 @@ corner_radius_top_right = 100
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_13evn"]
 bg_color = Color(0.7137255, 0.827451, 0.7921569, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8kplt"]
-bg_color = Color(0.9129679, 0.90673614, 0.9025874, 1)
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qaw6y"]
 bg_color = Color(0.9236325, 0.9250255, 0.71233696, 1)
 corner_radius_top_left = 100
@@ -285,12 +282,6 @@ anti_aliasing = false
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s3ifu"]
 bg_color = Color(0.42199075, 0.62256914, 0.45209652, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mcx0q"]
-bg_color = Color(0.5309746, 0.4418154, 0.335213, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6sltt"]
-bg_color = Color(0.33225718, 0.4555837, 0.3614723, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ao1ln"]
 bg_color = Color(0.3311895, 0.3091861, 0.30212513, 1)
@@ -373,6 +364,15 @@ corner_radius_bottom_right = 100
 corner_radius_bottom_left = 100
 anti_aliasing = false
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8kplt"]
+bg_color = Color(0.9129679, 0.90673614, 0.9025874, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mcx0q"]
+bg_color = Color(0.5309746, 0.4418154, 0.335213, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6sltt"]
+bg_color = Color(0.33225718, 0.4555837, 0.3614723, 1)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wtxsa"]
 bg_color = Color(0.2628654, 0.17378792, 0.06489938, 1)
 
@@ -401,6 +401,7 @@ font_color = Color(0, 0, 0, 1)
 [node name="Node2D" type="Node2D" unique_id=358139003]
 
 [node name="MainUI" type="CanvasLayer" parent="." unique_id=335895361]
+visible = false
 script = ExtResource("1_8kplt")
 
 [node name="PauseButton" type="Button" parent="MainUI" unique_id=698038151]
@@ -2766,7 +2767,6 @@ offset_right = 1203.0
 offset_bottom = 690.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_jivgt")
-metadata/_edit_lock_ = true
 
 [node name="Panel" type="Panel" parent="Visuals" unique_id=1045967418]
 offset_left = 494.0
@@ -2776,7 +2776,6 @@ offset_bottom = 483.0
 scale = Vector2(1.575254, 1.3861054)
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_66cgr")
-metadata/_edit_lock_ = true
 
 [node name="Panel30" type="Panel" parent="Visuals" unique_id=1075467127]
 offset_left = 834.0
@@ -2787,7 +2786,6 @@ rotation = 0.7853982
 scale = Vector2(2.7863379, 2.4517684)
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_13evn")
-metadata/_edit_lock_ = true
 
 [node name="Panel58" type="Panel" parent="Visuals" unique_id=1430458449]
 offset_left = 1009.2275
@@ -2798,7 +2796,6 @@ rotation = 0.7853982
 scale = Vector2(2.7863379, 2.4517684)
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_13evn")
-metadata/_edit_lock_ = true
 
 [node name="Panel59" type="Panel" parent="Visuals" unique_id=116691769]
 offset_left = 600.0
@@ -2809,61 +2806,6 @@ rotation = 0.7853982
 scale = Vector2(2.7863379, 2.4517684)
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_13evn")
-metadata/_edit_lock_ = true
-
-[node name="Panel4" type="Panel" parent="Visuals" unique_id=71770582]
-offset_left = 100.0
-offset_top = 151.0
-offset_right = 143.0
-offset_bottom = 165.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_8kplt")
-metadata/_edit_lock_ = true
-
-[node name="Panel5" type="Panel" parent="Visuals" unique_id=1238502571]
-offset_left = 121.0
-offset_top = 137.0
-offset_right = 164.0
-offset_bottom = 151.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_8kplt")
-metadata/_edit_lock_ = true
-
-[node name="Panel6" type="Panel" parent="Visuals" unique_id=687847006]
-offset_left = 143.0
-offset_top = 151.0
-offset_right = 186.0
-offset_bottom = 165.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_8kplt")
-metadata/_edit_lock_ = true
-
-[node name="Panel7" type="Panel" parent="Visuals" unique_id=409689653]
-offset_left = 404.0
-offset_top = 186.0
-offset_right = 447.0
-offset_bottom = 200.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_8kplt")
-metadata/_edit_lock_ = true
-
-[node name="Panel8" type="Panel" parent="Visuals" unique_id=896341920]
-offset_left = 426.0
-offset_top = 172.0
-offset_right = 469.0
-offset_bottom = 186.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_8kplt")
-metadata/_edit_lock_ = true
-
-[node name="Panel9" type="Panel" parent="Visuals" unique_id=896420102]
-offset_left = 447.0
-offset_top = 186.0
-offset_right = 490.0
-offset_bottom = 200.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_8kplt")
-metadata/_edit_lock_ = true
 
 [node name="Panel24" type="Panel" parent="Visuals" unique_id=1478716255]
 offset_left = 1031.0
@@ -2872,61 +2814,6 @@ offset_right = 1097.0
 offset_bottom = 155.19188
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_qaw6y")
-metadata/_edit_lock_ = true
-
-[node name="Panel10" type="Panel" parent="Visuals" unique_id=1931689174]
-offset_left = 670.0
-offset_top = 115.0
-offset_right = 713.0
-offset_bottom = 129.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_8kplt")
-metadata/_edit_lock_ = true
-
-[node name="Panel11" type="Panel" parent="Visuals" unique_id=1201068701]
-offset_left = 713.0
-offset_top = 115.0
-offset_right = 756.0
-offset_bottom = 129.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_8kplt")
-metadata/_edit_lock_ = true
-
-[node name="Panel12" type="Panel" parent="Visuals" unique_id=1183749451]
-offset_left = 693.0
-offset_top = 101.0
-offset_right = 736.0
-offset_bottom = 115.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_8kplt")
-metadata/_edit_lock_ = true
-
-[node name="Panel14" type="Panel" parent="Visuals" unique_id=1661273774]
-offset_left = 894.0
-offset_top = 155.0
-offset_right = 937.0
-offset_bottom = 169.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_8kplt")
-metadata/_edit_lock_ = true
-
-[node name="Panel15" type="Panel" parent="Visuals" unique_id=33727490]
-offset_left = 937.0
-offset_top = 155.0
-offset_right = 980.0
-offset_bottom = 169.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_8kplt")
-metadata/_edit_lock_ = true
-
-[node name="Panel16" type="Panel" parent="Visuals" unique_id=1554834243]
-offset_left = 917.0
-offset_top = 141.0
-offset_right = 960.0
-offset_bottom = 155.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_8kplt")
-metadata/_edit_lock_ = true
 
 [node name="Panel55" type="Panel" parent="Visuals" unique_id=2106446155]
 offset_left = 1056.0
@@ -2935,7 +2822,6 @@ offset_right = 1063.0
 offset_bottom = 487.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_0k61o")
-metadata/_edit_lock_ = true
 
 [node name="Panel71" type="Panel" parent="Visuals" unique_id=917253289]
 offset_left = 587.0
@@ -2944,7 +2830,6 @@ offset_right = 594.0
 offset_bottom = 486.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_0k61o")
-metadata/_edit_lock_ = true
 
 [node name="Panel72" type="Panel" parent="Visuals" unique_id=1099862496]
 offset_left = 590.0
@@ -2953,7 +2838,6 @@ offset_right = 597.0
 offset_bottom = 487.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_0k61o")
-metadata/_edit_lock_ = true
 
 [node name="Panel73" type="Panel" parent="Visuals" unique_id=1461227564]
 offset_left = 529.0
@@ -2962,7 +2846,6 @@ offset_right = 536.0
 offset_bottom = 487.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_0k61o")
-metadata/_edit_lock_ = true
 
 [node name="Panel74" type="Panel" parent="Visuals" unique_id=1623219026]
 offset_left = 369.0
@@ -2971,7 +2854,6 @@ offset_right = 376.0
 offset_bottom = 487.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_0k61o")
-metadata/_edit_lock_ = true
 
 [node name="Panel75" type="Panel" parent="Visuals" unique_id=1321263866]
 offset_left = 454.0
@@ -2980,7 +2862,6 @@ offset_right = 461.0
 offset_bottom = 488.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_0k61o")
-metadata/_edit_lock_ = true
 
 [node name="Panel56" type="Panel" parent="Visuals" unique_id=1721129045]
 offset_left = 1071.0
@@ -2989,7 +2870,6 @@ offset_right = 1078.0
 offset_bottom = 487.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_0k61o")
-metadata/_edit_lock_ = true
 
 [node name="Panel57" type="Panel" parent="Visuals" unique_id=1664644302]
 offset_left = 883.0
@@ -2999,7 +2879,6 @@ offset_bottom = 481.00003
 scale = Vector2(2.4152594, 2.4152594)
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_0k61o")
-metadata/_edit_lock_ = true
 
 [node name="Panel69" type="Panel" parent="Visuals" unique_id=1184420780]
 offset_left = 891.0
@@ -3009,7 +2888,6 @@ offset_bottom = 484.0
 scale = Vector2(2.4152594, 2.4152594)
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_0k61o")
-metadata/_edit_lock_ = true
 
 [node name="Panel70" type="Panel" parent="Visuals" unique_id=1717281442]
 offset_left = 759.0
@@ -3019,7 +2897,6 @@ offset_bottom = 484.0
 scale = Vector2(2.4152594, 2.4152594)
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_0k61o")
-metadata/_edit_lock_ = true
 
 [node name="Panel13" type="Panel" parent="Visuals" unique_id=1426917088]
 offset_left = -48.0
@@ -3028,303 +2905,6 @@ offset_right = 1203.0
 offset_bottom = 690.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_s3ifu")
-metadata/_edit_lock_ = true
-
-[node name="Panel22" type="Panel" parent="Visuals" unique_id=870727978]
-offset_left = 511.0
-offset_top = 441.0
-offset_right = 521.0
-offset_bottom = 483.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_mcx0q")
-metadata/_edit_lock_ = true
-
-[node name="Panel23" type="Panel" parent="Visuals" unique_id=257300073]
-offset_left = 500.0
-offset_top = 418.0
-offset_right = 533.0
-offset_bottom = 453.33334
-scale = Vector2(1, 1.2)
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_6sltt")
-metadata/_edit_lock_ = true
-
-[node name="Panel42" type="Panel" parent="Visuals" unique_id=64889557]
-offset_left = 504.0
-offset_top = 398.0
-offset_right = 529.0
-offset_bottom = 418.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_6sltt")
-metadata/_edit_lock_ = true
-
-[node name="Panel43" type="Panel" parent="Visuals" unique_id=1335800719]
-offset_left = 508.0
-offset_top = 378.0
-offset_right = 525.0
-offset_bottom = 398.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_6sltt")
-metadata/_edit_lock_ = true
-
-[node name="Panel31" type="Panel" parent="Visuals" unique_id=1799137553]
-offset_left = 550.0
-offset_top = 441.0
-offset_right = 560.0
-offset_bottom = 483.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_mcx0q")
-metadata/_edit_lock_ = true
-
-[node name="Panel32" type="Panel" parent="Visuals" unique_id=1028991490]
-offset_left = 539.0
-offset_top = 418.0
-offset_right = 572.0
-offset_bottom = 453.33334
-scale = Vector2(1, 1.2)
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_6sltt")
-metadata/_edit_lock_ = true
-
-[node name="Panel44" type="Panel" parent="Visuals" unique_id=443990103]
-offset_left = 543.0
-offset_top = 398.0
-offset_right = 568.0
-offset_bottom = 418.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_6sltt")
-metadata/_edit_lock_ = true
-
-[node name="Panel45" type="Panel" parent="Visuals" unique_id=969800012]
-offset_left = 547.0
-offset_top = 378.0
-offset_right = 564.0
-offset_bottom = 398.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_6sltt")
-metadata/_edit_lock_ = true
-
-[node name="Panel33" type="Panel" parent="Visuals" unique_id=1601967609]
-offset_left = 647.0
-offset_top = 441.0
-offset_right = 657.0
-offset_bottom = 483.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_mcx0q")
-metadata/_edit_lock_ = true
-
-[node name="Panel34" type="Panel" parent="Visuals" unique_id=157590237]
-offset_left = 636.0
-offset_top = 418.0
-offset_right = 669.0
-offset_bottom = 453.33334
-scale = Vector2(1, 1.2)
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_6sltt")
-metadata/_edit_lock_ = true
-
-[node name="Panel46" type="Panel" parent="Visuals" unique_id=496652398]
-offset_left = 640.0
-offset_top = 398.0
-offset_right = 665.0
-offset_bottom = 418.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_6sltt")
-metadata/_edit_lock_ = true
-
-[node name="Panel47" type="Panel" parent="Visuals" unique_id=1045297633]
-offset_left = 644.0
-offset_top = 378.0
-offset_right = 661.0
-offset_bottom = 398.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_6sltt")
-metadata/_edit_lock_ = true
-
-[node name="Panel35" type="Panel" parent="Visuals" unique_id=431721438]
-offset_left = 805.0
-offset_top = 441.0
-offset_right = 815.0
-offset_bottom = 483.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_mcx0q")
-metadata/_edit_lock_ = true
-
-[node name="Panel36" type="Panel" parent="Visuals" unique_id=816404668]
-offset_left = 794.0
-offset_top = 418.0
-offset_right = 827.0
-offset_bottom = 453.33334
-scale = Vector2(1, 1.2)
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_6sltt")
-metadata/_edit_lock_ = true
-
-[node name="Panel48" type="Panel" parent="Visuals" unique_id=1382848209]
-offset_left = 798.0
-offset_top = 398.0
-offset_right = 823.0
-offset_bottom = 418.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_6sltt")
-metadata/_edit_lock_ = true
-
-[node name="Panel49" type="Panel" parent="Visuals" unique_id=348023901]
-offset_left = 802.0
-offset_top = 378.0
-offset_right = 819.0
-offset_bottom = 398.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_6sltt")
-metadata/_edit_lock_ = true
-
-[node name="Panel37" type="Panel" parent="Visuals" unique_id=1138215171]
-offset_left = 848.0
-offset_top = 441.0
-offset_right = 858.0
-offset_bottom = 483.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_mcx0q")
-metadata/_edit_lock_ = true
-
-[node name="Panel38" type="Panel" parent="Visuals" unique_id=616397843]
-offset_left = 837.0
-offset_top = 418.0
-offset_right = 870.0
-offset_bottom = 453.33334
-scale = Vector2(1, 1.2)
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_6sltt")
-metadata/_edit_lock_ = true
-
-[node name="Panel50" type="Panel" parent="Visuals" unique_id=1946948608]
-offset_left = 841.0
-offset_top = 398.0
-offset_right = 866.0
-offset_bottom = 418.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_6sltt")
-metadata/_edit_lock_ = true
-
-[node name="Panel51" type="Panel" parent="Visuals" unique_id=1499544354]
-offset_left = 845.0
-offset_top = 378.0
-offset_right = 862.0
-offset_bottom = 398.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_6sltt")
-metadata/_edit_lock_ = true
-
-[node name="Panel39" type="Panel" parent="Visuals" unique_id=99668350]
-offset_left = 962.0
-offset_top = 441.0
-offset_right = 972.0
-offset_bottom = 483.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_mcx0q")
-metadata/_edit_lock_ = true
-
-[node name="Panel40" type="Panel" parent="Visuals" unique_id=236872771]
-offset_left = 951.0
-offset_top = 418.0
-offset_right = 984.0
-offset_bottom = 453.33334
-scale = Vector2(1, 1.2)
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_6sltt")
-metadata/_edit_lock_ = true
-
-[node name="Panel60" type="Panel" parent="Visuals" unique_id=961276074]
-offset_left = 955.0
-offset_top = 398.0
-offset_right = 980.0
-offset_bottom = 418.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_6sltt")
-metadata/_edit_lock_ = true
-
-[node name="Panel61" type="Panel" parent="Visuals" unique_id=456491490]
-offset_left = 959.0
-offset_top = 378.0
-offset_right = 976.0
-offset_bottom = 398.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_6sltt")
-metadata/_edit_lock_ = true
-
-[node name="Panel41" type="Panel" parent="Visuals" unique_id=2033486736]
-offset_left = 1000.0
-offset_top = 441.0
-offset_right = 1010.0
-offset_bottom = 483.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_mcx0q")
-metadata/_edit_lock_ = true
-
-[node name="Panel62" type="Panel" parent="Visuals" unique_id=143783602]
-offset_left = 989.0
-offset_top = 418.0
-offset_right = 1022.0
-offset_bottom = 453.33334
-scale = Vector2(1, 1.2)
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_6sltt")
-metadata/_edit_lock_ = true
-
-[node name="Panel63" type="Panel" parent="Visuals" unique_id=311220874]
-offset_left = 993.0
-offset_top = 398.0
-offset_right = 1018.0
-offset_bottom = 418.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_6sltt")
-metadata/_edit_lock_ = true
-
-[node name="Panel64" type="Panel" parent="Visuals" unique_id=1473601060]
-offset_left = 997.0
-offset_top = 378.0
-offset_right = 1014.0
-offset_bottom = 398.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_6sltt")
-metadata/_edit_lock_ = true
-
-[node name="Panel65" type="Panel" parent="Visuals" unique_id=1954255649]
-offset_left = 1128.0
-offset_top = 442.0
-offset_right = 1138.0
-offset_bottom = 484.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_mcx0q")
-metadata/_edit_lock_ = true
-
-[node name="Panel66" type="Panel" parent="Visuals" unique_id=444308586]
-offset_left = 1117.0
-offset_top = 419.0
-offset_right = 1150.0
-offset_bottom = 454.33334
-scale = Vector2(1, 1.2)
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_6sltt")
-metadata/_edit_lock_ = true
-
-[node name="Panel67" type="Panel" parent="Visuals" unique_id=482334764]
-offset_left = 1121.0
-offset_top = 399.0
-offset_right = 1146.0
-offset_bottom = 419.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_6sltt")
-metadata/_edit_lock_ = true
-
-[node name="Panel68" type="Panel" parent="Visuals" unique_id=1192468210]
-offset_left = 1125.0
-offset_top = 379.0
-offset_right = 1142.0
-offset_bottom = 399.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_6sltt")
-metadata/_edit_lock_ = true
 
 [node name="Panel25" type="Panel" parent="Visuals" unique_id=888077850]
 offset_left = 344.0
@@ -3333,7 +2913,6 @@ offset_right = 396.0
 offset_bottom = 599.9286
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_ao1ln")
-metadata/_edit_lock_ = true
 
 [node name="Panel26" type="Panel" parent="Visuals" unique_id=1293352972]
 offset_left = 358.0
@@ -3342,7 +2921,6 @@ offset_right = 406.0
 offset_bottom = 612.8572
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_ao1ln")
-metadata/_edit_lock_ = true
 
 [node name="Panel27" type="Panel" parent="Visuals" unique_id=1483886250]
 offset_left = 321.0
@@ -3351,7 +2929,6 @@ offset_right = 369.0
 offset_bottom = 612.8572
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_ao1ln")
-metadata/_edit_lock_ = true
 
 [node name="Panel28" type="Panel" parent="Visuals" unique_id=1833369971]
 offset_left = 342.0
@@ -3360,7 +2937,6 @@ offset_right = 374.0
 offset_bottom = 616.5715
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_ao1ln")
-metadata/_edit_lock_ = true
 
 [node name="Panel29" type="Panel" parent="Visuals" unique_id=1903791966]
 offset_left = 308.0
@@ -3369,7 +2945,6 @@ offset_right = 431.0
 offset_bottom = 617.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_18iqq")
-metadata/_edit_lock_ = true
 
 [node name="Empire" type="Node2D" parent="." unique_id=1036527595]
 z_index = 1
@@ -4284,6 +3859,77 @@ offset_right = 316.0
 offset_bottom = 474.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_v2qau")
+
+[node name="Clouds" type="Node2D" parent="." unique_id=1424077924]
+
+[node name="Cloud" type="Node2D" parent="Clouds" unique_id=819357602]
+visible = false
+modulate = Color(1, 1, 1, 0)
+position = Vector2(-99, 42)
+
+[node name="Panel4" type="Panel" parent="Clouds/Cloud" unique_id=71770582]
+offset_left = 28.0
+offset_top = 38.0
+offset_right = 71.0
+offset_bottom = 52.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_8kplt")
+
+[node name="Panel5" type="Panel" parent="Clouds/Cloud" unique_id=1238502571]
+offset_left = 49.0
+offset_top = 24.0
+offset_right = 92.0
+offset_bottom = 38.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_8kplt")
+
+[node name="Panel6" type="Panel" parent="Clouds/Cloud" unique_id=687847006]
+offset_left = 71.0
+offset_top = 38.0
+offset_right = 114.0
+offset_bottom = 52.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_8kplt")
+
+[node name="Trees" type="Node2D" parent="." unique_id=596523310]
+
+[node name="Tree" type="Node2D" parent="Trees" unique_id=1662516655]
+
+[node name="Panel22" type="Panel" parent="Trees/Tree" unique_id=1741333071]
+offset_left = 511.0
+offset_top = 441.0
+offset_right = 521.0
+offset_bottom = 483.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_mcx0q")
+
+[node name="Leaf" type="Node2D" parent="Trees/Tree" unique_id=978751440]
+position = Vector2(516, 450)
+
+[node name="Panel23" type="Panel" parent="Trees/Tree/Leaf" unique_id=1211779790]
+offset_left = -16.0
+offset_top = -32.0
+offset_right = 17.0
+offset_bottom = 3.3333435
+scale = Vector2(1, 1.2)
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_6sltt")
+
+[node name="Panel42" type="Panel" parent="Trees/Tree/Leaf" unique_id=1911160521]
+offset_left = -12.0
+offset_top = -52.0
+offset_right = 13.0
+offset_bottom = -32.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_6sltt")
+
+[node name="Panel43" type="Panel" parent="Trees/Tree/Leaf" unique_id=1920965097]
+offset_left = -8.0
+offset_top = -72.0
+offset_right = 9.0
+offset_bottom = -52.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_6sltt")
 
 [node name="Border" type="Panel" parent="." unique_id=1173872874]
 offset_left = -73.0
