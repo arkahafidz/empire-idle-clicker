@@ -1562,7 +1562,7 @@ horizontal_alignment = 1
 
 [node name="StabilityLabel" type="Label" parent="MainUI/StatsUI" unique_id=1437912606]
 layout_mode = 0
-offset_left = 292.0
+offset_left = 308.0
 offset_top = 11.0
 offset_right = 335.0
 offset_bottom = 37.0
@@ -1581,7 +1581,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_qtm2r")
 
 [node name="PopulationLabel" type="Label" parent="MainUI/StatsUI" unique_id=170954150]
 layout_mode = 0
-offset_left = 341.0
+offset_left = 358.0
 offset_top = 11.0
 offset_right = 384.0
 offset_bottom = 37.0
@@ -1601,7 +1601,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_qtm2r")
 
 [node name="FoodLabel" type="Label" parent="MainUI/StatsUI" unique_id=1350039567]
 layout_mode = 0
-offset_left = 391.0
+offset_left = 409.0
 offset_top = 11.0
 offset_right = 434.0
 offset_bottom = 37.0
@@ -1621,7 +1621,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_qtm2r")
 
 [node name="WaterLabel" type="Label" parent="MainUI/StatsUI" unique_id=1440041870]
 layout_mode = 0
-offset_left = 441.0
+offset_left = 453.0
 offset_top = 11.0
 offset_right = 484.0
 offset_bottom = 37.0
@@ -1641,7 +1641,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_qtm2r")
 
 [node name="PoliticalPowerLabel" type="Label" parent="MainUI/StatsUI" unique_id=246829777]
 layout_mode = 0
-offset_left = 492.0
+offset_left = 505.0
 offset_top = 11.0
 offset_right = 535.0
 offset_bottom = 37.0
@@ -1651,28 +1651,28 @@ label_settings = SubResource("LabelSettings_8wxc5")
 horizontal_alignment = 1
 
 [node name="Dove" type="Sprite2D" parent="MainUI/StatsUI" unique_id=365110896]
-position = Vector2(295, 24)
-scale = Vector2(0.05, 0.05)
+position = Vector2(300, 25)
+scale = Vector2(0.03, 0.03)
 texture = ExtResource("6_d2uin")
 
 [node name="DropSilhouette" type="Sprite2D" parent="MainUI/StatsUI" unique_id=696563249]
-position = Vector2(441, 21.999998)
-scale = Vector2(0.05, 0.05)
+position = Vector2(448, 24.999998)
+scale = Vector2(0.03, 0.03)
 texture = ExtResource("7_bnc66")
 
 [node name="HealthyFood" type="Sprite2D" parent="MainUI/StatsUI" unique_id=655342016]
-position = Vector2(393, 25)
-scale = Vector2(0.05, 0.05)
+position = Vector2(401, 25)
+scale = Vector2(0.03, 0.03)
 texture = ExtResource("8_uf0e4")
 
 [node name="PoliticalScience" type="Sprite2D" parent="MainUI/StatsUI" unique_id=1122543582]
-position = Vector2(488, 23.999996)
-scale = Vector2(0.05, 0.05)
+position = Vector2(500, 24)
+scale = Vector2(0.03, 0.03)
 texture = ExtResource("9_hegun")
 
 [node name="MultipleUsersSilhouette" type="Sprite2D" parent="MainUI/StatsUI" unique_id=1145492556]
-position = Vector2(341, 23.999998)
-scale = Vector2(0.05, 0.05)
+position = Vector2(350, 25.999998)
+scale = Vector2(0.03, 0.03)
 texture = ExtResource("10_mn6q8")
 
 [node name="TreeUI" type="Panel" parent="MainUI" unique_id=920759205]

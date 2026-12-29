@@ -289,8 +289,9 @@ func get_cps() -> float:
 	
 func get_gross_income() -> float:
 	var base: int = upgrades["ui2"]["qty"] * upgrades["ui2"]["effect"]
+	var pop_bonus: float = float(get_population_growth()) * 2.0
 	var p_mult: float = float(prestige) * pow(prestige_upgrades["p2"]["effect"], prestige_upgrades["p2"]["qty"])
-	return round(base * p_mult)
+	return round((base + pop_bonus) * p_mult)
 	
 func get_income_mult() -> float:
 	var mult: float = stability_penalty() * get_tax_mult() * get_military_mult()
@@ -331,6 +332,21 @@ func get_tax_mult() -> float:
 func get_military_mult() -> float:
 	return float(military_conf[current_military]["ips_mult"])
 	
+func get_population_growth() -> int:
+	var f_surplus: bool = res_food > population * 0.2
+	var w_surplus: bool = res_water > population * 0.2
+	if not f_surplus and w_surplus:
+		return 0
+	
+	var growth: float = 1.0
+	if w_surplus:
+		growth += 0.5
+	if f_surplus:
+		growth += 0.5
+	if current_tax == tax_level.high:
+		growth *= 0.3
+	return maxi(0, int(round(growth)))
+	
 # UPGRADES LOGIC
 func buy_prestige_upgrade(id: String) -> bool:
 	var u: Dictionary = prestige_upgrades[id]
@@ -369,7 +385,7 @@ func buy_upgrade_bulk(id: String, amount: int) -> int:
 # PRESTIGE LOGIC
 func trigger_rebirth() -> bool:
 	var cost: int = int(prestige_cost)
-	if treasury < cost and stability < 75.0:
+	if treasury < cost or stability < 75.0:
 		return false
 	treasury = 0
 	for id in upgrades:

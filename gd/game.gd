@@ -179,7 +179,7 @@ var milestone_cards: Dictionary = {}
 @onready var tier_empire1: Node2D = $"../Empire/Tier1"
 @onready var tier_empire2: Node2D = $"../Empire/Tier2"
 @onready var tier_empire3: Node2D = $"../Empire/Tier3"
-@onready var tier_empire4: Node2D = $"../Empire/Tier5"
+@onready var tier_empire4: Node2D = $"../Empire/Tier4"
 @onready var tier_empire5: Node2D = $"../Empire/Tier5"
 
 # UI PANELS
@@ -264,29 +264,6 @@ func _ready() -> void:
 			print("test")
 			print(Events.prestige)
 		)
-		
-	for id in upgrades_cards:
-		var btn: Button = upgrades_cards[id]["btn"]
-		btn.pressed.connect(func() -> void:
-			var amt: int = get_bulk_amount(id)
-			if Events.buy_upgrade_bulk(id, amt):
-				play_sfx(upgrade_sfx)
-			)
-			
-	for id in p_upgrades_cards:
-		var btn: Button = p_upgrades_cards[id]["btn"]
-		btn.pressed.connect(func() -> void:
-			if Events.buy_prestige_upgrade(id):
-				play_sfx(upgrade_sfx)
-			)
-		
-	for id in milestone_cards:
-		var btn: Button = milestone_cards[id]["btn"]
-		var fbtn: Button = milestone_cards[id]["focus"]
-		btn.pressed.connect(func() -> void:
-			Events.claim_milestone(id)
-			)
-		fbtn.pressed.connect(set_focused_milestone.bind(id))
 		
 	for a in range(option_buttons.size()):
 		option_buttons[a].pressed.connect(option_triggered.bind(a))
@@ -388,10 +365,11 @@ func _physics_process(delta: float) -> void:
 		check_milestones()
 		
 		Events.political_power += 0.1
-		Events.res_food -= 5
-		Events.res_water -= 5
-		if Events.res_food > Events.population * 0.1 or Events.res_water > Events.population * 0.1:
-			Events.population += 1
+		var consumption: float = float(Events.population) * 0.05
+		Events.res_food -= consumption
+		Events.res_water -= consumption
+		if Events.get_population_growth() > 0:
+			Events.population += Events.get_population_growth()
 		Events.res_food += Events.get_res_food()
 		Events.res_water += Events.get_res_water()
 		if ips > 0:
@@ -580,14 +558,14 @@ func refresh_all_ui() -> void:
 		else:
 			open_tree.text = "empire's focus"
 				
-		if Events.treasury < Events.prestige_cost and Events.stability < 75.0:
+		if Events.treasury < Events.prestige_cost or Events.stability < 75.0:
 			rebirth_button.text = "not enough"
 			rebirth_button.disabled = true
 		else:
 			rebirth_button.text = "prestige now"
 			rebirth_button.disabled = false
 			
-		if Events.convert_prod_reso() == false:
+		if Events.can_convert() == false:
 			produce_button.disabled = true
 			produce_button.text = "not enough"
 		else:
@@ -599,7 +577,6 @@ func refresh_all_ui() -> void:
 		sync_focused_milestone()
 		sync_law_advisor_slot()
 		apply_resources()
-		Savemanager.save_g()
 		
 # WORK LOGIC
 func selfwork() -> void:
@@ -631,6 +608,7 @@ func selfwork() -> void:
 				spawn_floating_label()
 		Events.selfwork_hit = false
 		refresh_all_ui()
+		Savemanager.save_g()
 
 func combo_selfwork() -> void:
 	combo_selfwork_cd = 0.5
@@ -759,7 +737,7 @@ func toggle_panel(key: String) -> void:
 	sync_nav_buttons()
 	
 # FLOATING LOGIC
-func spawn_floating_income(type: int) -> void:
+func spawn_floating_income(type: float) -> void:
 	var dup: Label = effect_label.duplicate()
 	effect_label.get_parent().add_child(dup)
 	dup.text = "+$" + str(type)
