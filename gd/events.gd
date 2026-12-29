@@ -94,8 +94,8 @@ var upgrades: Dictionary = {
 
 # PRESTIGE UPGRADES
 var prestige_upgrades: Dictionary = {
-	"p1": {"title": "2x CPS", "type": "cps_mult", "effect": 1.2, "cost": 1.0, "qty": 0, "costx": 2.0},
-	"p2": {"title": "2x IPS", "type": "ips_mult", "effect": 1.2, "cost": 1.0, "qty": 0, "costx": 2.0}
+	"p1": {"title": "2x CPS", "type": "cps_mult", "effect": 2.0, "cost": 1.0, "qty": 0, "costx": 2.0},
+	"p2": {"title": "2x IPS", "type": "ips_mult", "effect": 2.0, "cost": 1.0, "qty": 0, "costx": 2.0}
 }
 
 # LAW
@@ -335,13 +335,13 @@ func get_military_mult() -> float:
 func get_population_growth() -> int:
 	var f_surplus: bool = res_food > population * 0.2
 	var w_surplus: bool = res_water > population * 0.2
-	if not f_surplus and w_surplus:
+	if not f_surplus or not w_surplus:
 		return 0
 	
 	var growth: float = 1.0
-	if w_surplus:
+	if w_surplus == true:
 		growth += 0.5
-	if f_surplus:
+	if f_surplus == true:
 		growth += 0.5
 	if current_tax == tax_level.high:
 		growth *= 0.3

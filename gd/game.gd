@@ -752,7 +752,11 @@ func toggle_panel(key: String) -> void:
 		active_panel = key
 		
 	for k in panels:
-		panels[k].visible = (k == active_panel)
+		var p: Panel = panels[k]
+		if k == active_panel:
+			show_panel(p)
+		else:
+			hide_panel(p)
 	sync_nav_buttons()
 	
 # FLOATING LOGIC
@@ -1220,3 +1224,17 @@ func dynamic_p_upgrades_ui() -> void:
 			"qty": qty_label,
 			"cost": cost_label,
 		}
+
+# UI PANEL TWEEN
+func show_panel(panel: Panel) -> void:
+	panel.visible = true
+	panel.pivot_offset = Vector2(panel.size.x * 0.5, 0.0)
+	panel.scale = Vector2(0.95, 0.95)
+	var tween: Tween = create_tween()
+	tween.parallel().tween_property(panel, "scale", Vector2(1.0, 1.0), 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	
+func hide_panel(panel: Panel) -> void:
+	var tween: Tween = create_tween()
+	tween.parallel().tween_property(panel, "scale", Vector2(0.0, 0.0), 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tween.tween_callback(func() -> void:
+		panel.visible = false)

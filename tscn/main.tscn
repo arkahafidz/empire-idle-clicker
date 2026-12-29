@@ -35,7 +35,7 @@ corner_radius_bottom_left = 100
 
 [sub_resource type="LabelSettings" id="LabelSettings_kn363"]
 font = ExtResource("2_a7rub")
-font_size = 11
+font_size = 15
 font_color = Color(0, 0, 0, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_ao1ln"]
@@ -54,11 +54,6 @@ corner_radius_bottom_left = 10
 [sub_resource type="LabelSettings" id="LabelSettings_fco5v"]
 font = ExtResource("2_a7rub")
 font_size = 15
-font_color = Color(0, 0, 0, 1)
-
-[sub_resource type="LabelSettings" id="LabelSettings_a7rub"]
-font = ExtResource("2_a7rub")
-font_size = 32
 font_color = Color(0, 0, 0, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_agxn6"]
@@ -265,6 +260,14 @@ bg_color = Color(0.33275607, 0.22287771, 0.08923606, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jivgt"]
 bg_color = Color(0.68544316, 0.8304824, 0.94905525, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qaw6y"]
+bg_color = Color(0.9236325, 0.9250255, 0.71233696, 1)
+corner_radius_top_left = 100
+corner_radius_top_right = 100
+corner_radius_bottom_right = 100
+corner_radius_bottom_left = 100
+anti_aliasing = false
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_118j0"]
 bg_color = Color(0.6655976, 0.79144603, 0.75278205, 1)
 
@@ -273,14 +276,6 @@ bg_color = Color(0.7137255, 0.827451, 0.7921569, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qtvrf"]
 bg_color = Color(0.5661222, 0.70720977, 0.664686, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qaw6y"]
-bg_color = Color(0.9236325, 0.9250255, 0.71233696, 1)
-corner_radius_top_left = 100
-corner_radius_top_right = 100
-corner_radius_bottom_right = 100
-corner_radius_bottom_left = 100
-anti_aliasing = false
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0k61o"]
 bg_color = Color(0.37410855, 0.36319038, 0.36948118, 1)
@@ -434,9 +429,9 @@ text = "⏸"
 
 [node name="SettingsButton" type="Button" parent="MainUI" unique_id=1963536218]
 z_index = 3
-offset_left = 705.0
+offset_left = 712.0
 offset_top = 20.0
-offset_right = 740.0
+offset_right = 747.0
 offset_bottom = 57.058826
 tooltip_text = "pause/resume the game"
 theme_override_colors/font_color = Color(0, 0, 0, 1)
@@ -453,10 +448,10 @@ text = "⚙︎"
 
 [node name="CreditButton" type="Button" parent="MainUI" unique_id=747455660]
 z_index = 3
-offset_left = 1095.0
+offset_left = 18.0
 offset_top = 601.0
-offset_right = 1138.0
-offset_bottom = 638.05884
+offset_right = 85.0
+offset_bottom = 630.05884
 tooltip_text = "pause/resume the game"
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
@@ -468,7 +463,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_863k2")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_y5plf")
 theme_override_styles/hover = ExtResource("3_a7rub")
 theme_override_styles/disabled = ExtResource("5_8kplt")
-text = "???"
+text = "Credits"
 
 [node name="MilestoneButton" type="Button" parent="MainUI" unique_id=833267327]
 z_index = 3
@@ -492,17 +487,17 @@ text = "Objective"
 [node name="MilestoneCircle" type="Panel" parent="MainUI" unique_id=1615777254]
 visible = false
 z_index = 3
-offset_left = 93.0
+offset_left = 88.0
 offset_top = 68.0
 offset_right = 108.0
-offset_bottom = 83.0
+offset_bottom = 88.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_sqsrg")
 
 [node name="MilestoneLabel" type="Label" parent="MainUI/MilestoneCircle" unique_id=1748228205]
 z_index = 3
 layout_mode = 0
-offset_right = 15.0
-offset_bottom = 14.916668
+offset_right = 20.0
+offset_bottom = 20.0
 text = "1"
 label_settings = SubResource("LabelSettings_kn363")
 horizontal_alignment = 1
@@ -571,15 +566,6 @@ text = "Cost: $1"
 label_settings = SubResource("LabelSettings_fco5v")
 horizontal_alignment = 1
 
-[node name="TitleLabel" type="Label" parent="MainUI/RebirthUI" unique_id=1015652957]
-layout_mode = 0
-offset_left = 100.0
-offset_top = 12.0
-offset_right = 286.0
-offset_bottom = 53.0
-text = "empire idle clicker"
-label_settings = SubResource("LabelSettings_a7rub")
-
 [node name="VBoxContainer" type="VBoxContainer" parent="MainUI/RebirthUI" unique_id=486902821]
 layout_mode = 0
 offset_left = 9.0
@@ -646,15 +632,6 @@ offset_left = 750.0
 offset_right = 1152.0
 offset_bottom = 648.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_8wxc5")
-
-[node name="TitleLabel" type="Label" parent="MainUI/UpgradeUI" unique_id=1808330266]
-layout_mode = 0
-offset_left = 100.0
-offset_top = 12.0
-offset_right = 286.0
-offset_bottom = 53.0
-text = "empire idle clicker"
-label_settings = SubResource("LabelSettings_a7rub")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MainUI/UpgradeUI" unique_id=1252364837]
 layout_mode = 0
@@ -2838,6 +2815,15 @@ mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_jivgt")
 metadata/_edit_lock_ = true
 
+[node name="Sun" type="Panel" parent="Visuals" unique_id=1478716255]
+offset_left = 879.0
+offset_top = 157.0
+offset_right = 1063.0
+offset_bottom = 341.53494
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_qaw6y")
+metadata/_edit_lock_ = true
+
 [node name="Panel58" type="Panel" parent="Visuals" unique_id=1430458449]
 offset_left = 1009.2275
 offset_top = 272.77252
@@ -2880,15 +2866,6 @@ rotation = 0.7853982
 scale = Vector2(2.7863379, 2.4517684)
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_qtvrf")
-metadata/_edit_lock_ = true
-
-[node name="Panel24" type="Panel" parent="Visuals" unique_id=1478716255]
-offset_left = 1031.0
-offset_top = 89.0
-offset_right = 1097.0
-offset_bottom = 155.19188
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_qaw6y")
 metadata/_edit_lock_ = true
 
 [node name="Panel55" type="Panel" parent="Visuals" unique_id=2106446155]
