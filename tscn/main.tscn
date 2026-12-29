@@ -312,9 +312,6 @@ bg_color = Color(0.46229059, 0.46229059, 0.46229059, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bnc66"]
 bg_color = Color(0, 0, 0, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uf0e4"]
-bg_color = Color(0.5924475, 2.201982e-06, 4.3317675e-07, 1)
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hegun"]
 bg_color = Color(0.29219002, 0.29219005, 0.29219002, 1)
 
@@ -323,6 +320,9 @@ bg_color = Color(0.29411766, 0.29411766, 0.29411766, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tfptk"]
 bg_color = Color(0.29411766, 0.29411766, 0.29411766, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uf0e4"]
+bg_color = Color(0.5924475, 2.201982e-06, 4.3317675e-07, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kn363"]
 bg_color = Color(0.18359044, 0.18359044, 0.18359044, 1)
@@ -401,7 +401,6 @@ font_color = Color(0, 0, 0, 1)
 [node name="Node2D" type="Node2D" unique_id=358139003]
 
 [node name="MainUI" type="CanvasLayer" parent="." unique_id=335895361]
-visible = false
 script = ExtResource("1_8kplt")
 
 [node name="PauseButton" type="Button" parent="MainUI" unique_id=698038151]
@@ -3003,14 +3002,6 @@ offset_bottom = 370.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_bnc66")
 
-[node name="Panel6" type="Panel" parent="Empire/Tier1" unique_id=599332960]
-offset_left = 93.0
-offset_top = 269.0
-offset_right = 122.0
-offset_bottom = 287.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_uf0e4")
-
 [node name="Panel8" type="Panel" parent="Empire/Tier1" unique_id=1500592717]
 offset_left = 257.0
 offset_top = 449.0
@@ -3078,14 +3069,6 @@ offset_right = 93.0
 offset_bottom = 370.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_bnc66")
-
-[node name="Panel6" type="Panel" parent="Empire/Tier2" unique_id=1490551108]
-offset_left = 93.0
-offset_top = 269.0
-offset_right = 122.0
-offset_bottom = 287.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_uf0e4")
 
 [node name="Panel9" type="Panel" parent="Empire/Tier2" unique_id=1759533084]
 offset_left = 42.0
@@ -3202,14 +3185,6 @@ offset_right = 93.0
 offset_bottom = 370.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_bnc66")
-
-[node name="Panel6" type="Panel" parent="Empire/Tier3" unique_id=480164336]
-offset_left = 93.0
-offset_top = 269.0
-offset_right = 122.0
-offset_bottom = 287.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_uf0e4")
 
 [node name="Panel9" type="Panel" parent="Empire/Tier3" unique_id=1475331094]
 offset_left = 42.0
@@ -3375,14 +3350,6 @@ offset_bottom = 370.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_bnc66")
 
-[node name="Panel6" type="Panel" parent="Empire/Tier4" unique_id=177752675]
-offset_left = 93.0
-offset_top = 269.0
-offset_right = 122.0
-offset_bottom = 287.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_uf0e4")
-
 [node name="Panel9" type="Panel" parent="Empire/Tier4" unique_id=1192726062]
 offset_left = 42.0
 offset_top = 359.0
@@ -3418,24 +3385,6 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_d2uin")
 [node name="Tier5" type="Node2D" parent="Empire" unique_id=509575709]
 visible = false
 metadata/_edit_lock_ = true
-
-[node name="Panel36" type="Panel" parent="Empire/Tier5" unique_id=2028660910]
-offset_left = 321.0
-offset_top = 238.0
-offset_right = 323.0
-offset_bottom = 339.0
-rotation = 0.7853982
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_bnc66")
-
-[node name="Panel37" type="Panel" parent="Empire/Tier5" unique_id=1085522000]
-offset_left = 323.0
-offset_top = 238.0
-offset_right = 352.0
-offset_bottom = 256.0
-rotation = 0.7853982
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_uf0e4")
 
 [node name="Panel" type="Panel" parent="Empire/Tier5" unique_id=617207756]
 offset_left = 33.0
@@ -3669,14 +3618,6 @@ offset_bottom = 370.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_bnc66")
 
-[node name="Panel6" type="Panel" parent="Empire/Tier5" unique_id=605608730]
-offset_left = 93.0
-offset_top = 269.0
-offset_right = 122.0
-offset_bottom = 287.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_uf0e4")
-
 [node name="Panel9" type="Panel" parent="Empire/Tier5" unique_id=939705]
 offset_left = 42.0
 offset_top = 359.0
@@ -3732,6 +3673,16 @@ offset_right = 264.0
 offset_bottom = 373.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hegun")
+
+[node name="Flag" type="Node2D" parent="." unique_id=78362848]
+
+[node name="Panel6" type="Panel" parent="Flag" unique_id=599332960]
+offset_left = 93.0
+offset_top = 269.0
+offset_right = 122.0
+offset_bottom = 287.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_uf0e4")
 
 [node name="People" type="Node2D" parent="." unique_id=744745239]
 metadata/_edit_lock_ = true
@@ -3861,6 +3812,7 @@ mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_v2qau")
 
 [node name="Clouds" type="Node2D" parent="." unique_id=1424077924]
+metadata/_edit_lock_ = true
 
 [node name="Cloud" type="Node2D" parent="Clouds" unique_id=819357602]
 visible = false
@@ -3892,6 +3844,7 @@ mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_8kplt")
 
 [node name="Trees" type="Node2D" parent="." unique_id=596523310]
+metadata/_edit_lock_ = true
 
 [node name="Tree" type="Node2D" parent="Trees" unique_id=1662516655]
 
@@ -3924,6 +3877,279 @@ mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_6sltt")
 
 [node name="Panel43" type="Panel" parent="Trees/Tree/Leaf" unique_id=1920965097]
+offset_left = -8.0
+offset_top = -72.0
+offset_right = 9.0
+offset_bottom = -52.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_6sltt")
+
+[node name="Tree2" type="Node2D" parent="Trees" unique_id=1832885844]
+position = Vector2(48, 0)
+
+[node name="Panel22" type="Panel" parent="Trees/Tree2" unique_id=1507025073]
+offset_left = 511.0
+offset_top = 441.0
+offset_right = 521.0
+offset_bottom = 483.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_mcx0q")
+
+[node name="Leaf" type="Node2D" parent="Trees/Tree2" unique_id=1343527038]
+position = Vector2(516, 450)
+
+[node name="Panel23" type="Panel" parent="Trees/Tree2/Leaf" unique_id=76437013]
+offset_left = -16.0
+offset_top = -32.0
+offset_right = 17.0
+offset_bottom = 3.3333435
+scale = Vector2(1, 1.2)
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_6sltt")
+
+[node name="Panel42" type="Panel" parent="Trees/Tree2/Leaf" unique_id=915423873]
+offset_left = -12.0
+offset_top = -52.0
+offset_right = 13.0
+offset_bottom = -32.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_6sltt")
+
+[node name="Panel43" type="Panel" parent="Trees/Tree2/Leaf" unique_id=767396139]
+offset_left = -8.0
+offset_top = -72.0
+offset_right = 9.0
+offset_bottom = -52.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_6sltt")
+
+[node name="Tree3" type="Node2D" parent="Trees" unique_id=610774467]
+position = Vector2(179, 0)
+
+[node name="Panel22" type="Panel" parent="Trees/Tree3" unique_id=1859996638]
+offset_left = 511.0
+offset_top = 441.0
+offset_right = 521.0
+offset_bottom = 483.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_mcx0q")
+
+[node name="Leaf" type="Node2D" parent="Trees/Tree3" unique_id=593176212]
+position = Vector2(516, 450)
+
+[node name="Panel23" type="Panel" parent="Trees/Tree3/Leaf" unique_id=244123585]
+offset_left = -16.0
+offset_top = -32.0
+offset_right = 17.0
+offset_bottom = 3.3333435
+scale = Vector2(1, 1.2)
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_6sltt")
+
+[node name="Panel42" type="Panel" parent="Trees/Tree3/Leaf" unique_id=1835912821]
+offset_left = -12.0
+offset_top = -52.0
+offset_right = 13.0
+offset_bottom = -32.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_6sltt")
+
+[node name="Panel43" type="Panel" parent="Trees/Tree3/Leaf" unique_id=2113271924]
+offset_left = -8.0
+offset_top = -72.0
+offset_right = 9.0
+offset_bottom = -52.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_6sltt")
+
+[node name="Tree4" type="Node2D" parent="Trees" unique_id=1911372030]
+position = Vector2(139, 0)
+
+[node name="Panel22" type="Panel" parent="Trees/Tree4" unique_id=733037831]
+offset_left = 511.0
+offset_top = 441.0
+offset_right = 521.0
+offset_bottom = 483.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_mcx0q")
+
+[node name="Leaf" type="Node2D" parent="Trees/Tree4" unique_id=485217033]
+position = Vector2(516, 450)
+
+[node name="Panel23" type="Panel" parent="Trees/Tree4/Leaf" unique_id=1392885664]
+offset_left = -16.0
+offset_top = -32.0
+offset_right = 17.0
+offset_bottom = 3.3333435
+scale = Vector2(1, 1.2)
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_6sltt")
+
+[node name="Panel42" type="Panel" parent="Trees/Tree4/Leaf" unique_id=816659577]
+offset_left = -12.0
+offset_top = -52.0
+offset_right = 13.0
+offset_bottom = -32.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_6sltt")
+
+[node name="Panel43" type="Panel" parent="Trees/Tree4/Leaf" unique_id=2031145892]
+offset_left = -8.0
+offset_top = -72.0
+offset_right = 9.0
+offset_bottom = -52.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_6sltt")
+
+[node name="Tree5" type="Node2D" parent="Trees" unique_id=169464090]
+position = Vector2(466, 0)
+
+[node name="Panel22" type="Panel" parent="Trees/Tree5" unique_id=496117416]
+offset_left = 511.0
+offset_top = 441.0
+offset_right = 521.0
+offset_bottom = 483.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_mcx0q")
+
+[node name="Leaf" type="Node2D" parent="Trees/Tree5" unique_id=1714379090]
+position = Vector2(516, 450)
+
+[node name="Panel23" type="Panel" parent="Trees/Tree5/Leaf" unique_id=1214804672]
+offset_left = -16.0
+offset_top = -32.0
+offset_right = 17.0
+offset_bottom = 3.3333435
+scale = Vector2(1, 1.2)
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_6sltt")
+
+[node name="Panel42" type="Panel" parent="Trees/Tree5/Leaf" unique_id=934657874]
+offset_left = -12.0
+offset_top = -52.0
+offset_right = 13.0
+offset_bottom = -32.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_6sltt")
+
+[node name="Panel43" type="Panel" parent="Trees/Tree5/Leaf" unique_id=1090441609]
+offset_left = -8.0
+offset_top = -72.0
+offset_right = 9.0
+offset_bottom = -52.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_6sltt")
+
+[node name="Tree6" type="Node2D" parent="Trees" unique_id=1089880091]
+position = Vector2(518, 0)
+
+[node name="Panel22" type="Panel" parent="Trees/Tree6" unique_id=1885131211]
+offset_left = 511.0
+offset_top = 441.0
+offset_right = 521.0
+offset_bottom = 483.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_mcx0q")
+
+[node name="Leaf" type="Node2D" parent="Trees/Tree6" unique_id=1438728749]
+position = Vector2(516, 450)
+
+[node name="Panel23" type="Panel" parent="Trees/Tree6/Leaf" unique_id=1146303888]
+offset_left = -16.0
+offset_top = -32.0
+offset_right = 17.0
+offset_bottom = 3.3333435
+scale = Vector2(1, 1.2)
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_6sltt")
+
+[node name="Panel42" type="Panel" parent="Trees/Tree6/Leaf" unique_id=1431608601]
+offset_left = -12.0
+offset_top = -52.0
+offset_right = 13.0
+offset_bottom = -32.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_6sltt")
+
+[node name="Panel43" type="Panel" parent="Trees/Tree6/Leaf" unique_id=933158711]
+offset_left = -8.0
+offset_top = -72.0
+offset_right = 9.0
+offset_bottom = -52.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_6sltt")
+
+[node name="Tree7" type="Node2D" parent="Trees" unique_id=20635453]
+position = Vector2(587, 0)
+
+[node name="Panel22" type="Panel" parent="Trees/Tree7" unique_id=27105408]
+offset_left = 511.0
+offset_top = 441.0
+offset_right = 521.0
+offset_bottom = 483.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_mcx0q")
+
+[node name="Leaf" type="Node2D" parent="Trees/Tree7" unique_id=711360965]
+position = Vector2(516, 450)
+
+[node name="Panel23" type="Panel" parent="Trees/Tree7/Leaf" unique_id=581547327]
+offset_left = -16.0
+offset_top = -32.0
+offset_right = 17.0
+offset_bottom = 3.3333435
+scale = Vector2(1, 1.2)
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_6sltt")
+
+[node name="Panel42" type="Panel" parent="Trees/Tree7/Leaf" unique_id=1045744811]
+offset_left = -12.0
+offset_top = -52.0
+offset_right = 13.0
+offset_bottom = -32.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_6sltt")
+
+[node name="Panel43" type="Panel" parent="Trees/Tree7/Leaf" unique_id=1025439396]
+offset_left = -8.0
+offset_top = -72.0
+offset_right = 9.0
+offset_bottom = -52.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_6sltt")
+
+[node name="Tree8" type="Node2D" parent="Trees" unique_id=834383416]
+position = Vector2(354, 0)
+
+[node name="Panel22" type="Panel" parent="Trees/Tree8" unique_id=2048348031]
+offset_left = 511.0
+offset_top = 441.0
+offset_right = 521.0
+offset_bottom = 483.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_mcx0q")
+
+[node name="Leaf" type="Node2D" parent="Trees/Tree8" unique_id=484635217]
+position = Vector2(516, 450)
+
+[node name="Panel23" type="Panel" parent="Trees/Tree8/Leaf" unique_id=888581985]
+offset_left = -16.0
+offset_top = -32.0
+offset_right = 17.0
+offset_bottom = 3.3333435
+scale = Vector2(1, 1.2)
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_6sltt")
+
+[node name="Panel42" type="Panel" parent="Trees/Tree8/Leaf" unique_id=1676393872]
+offset_left = -12.0
+offset_top = -52.0
+offset_right = 13.0
+offset_bottom = -32.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_6sltt")
+
+[node name="Panel43" type="Panel" parent="Trees/Tree8/Leaf" unique_id=270069346]
 offset_left = -8.0
 offset_top = -72.0
 offset_right = 9.0

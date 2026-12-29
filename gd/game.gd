@@ -185,6 +185,8 @@ var milestone_cards: Dictionary = {}
 @onready var tier_empire4: Node2D = $"../Empire/Tier4"
 @onready var tier_empire5: Node2D = $"../Empire/Tier5"
 
+@onready var empire_flag: Panel = $"../Flag/Panel6"
+
 # UI PANELS
 @onready var panels: Dictionary = {
 	"overview": $OverviewUI,
@@ -344,6 +346,8 @@ func _ready() -> void:
 	dynamic_upgrades_ui()
 	dynamic_production_ui()
 	dynamic_p_upgrades_ui()
+	sway_trees()
+	wave_empire_flag()
 	refresh_all_ui()
 	
 	await get_tree().create_timer(2.0).timeout
@@ -390,7 +394,6 @@ func _physics_process(delta: float) -> void:
 		spawn_person()
 		spawn_caravan()
 		spawn_and_move_clouds()
-		sway_trees()
 		if Events.stability > 100:
 			Events.stability = 100
 		refresh_all_ui()
@@ -1124,7 +1127,18 @@ func spawn_and_move_clouds() -> void:
 		
 func sway_trees() -> void:
 	for tree: Node2D in trees.get_children():
-		var tween: Tween = create_tween()
+		var leaf: Node2D = tree.get_node_or_null("Leaf")
+		var tween: Tween = create_tween().set_loops()
+		tween.tween_property(leaf, "rotation_degrees", randf_range(0.5, 3.5), randf_range(1.5, 3.0)).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		tween.tween_property(leaf, "rotation_degrees", randf_range(-0.5, -3.5), randf_range(1.5, 3.0)).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		
+func wave_empire_flag() -> void:
+	empire_flag.pivot_offset = Vector2(0.0, empire_flag.size.y * 0.5)
+	var tween: Tween = create_tween().set_loops()
+	tween.tween_property(empire_flag, "scale:x", randf_range(0.0, 0.88), randf_range(2.0, 5.0))
+	tween.parallel().tween_property(empire_flag, "rotation_degrees", 4.0, randf_range(2.0, 5.0))
+	tween.tween_property(empire_flag, "scale:x", 1.0, randf_range(2.0, 5.0))
+	tween.parallel().tween_property(empire_flag, "rotation_degrees", 0.0, randf_range(2.0, 5.0))
 		
 # PRODUCTION LOGIC
 func dynamic_production_ui() -> void:
