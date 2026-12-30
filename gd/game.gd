@@ -220,6 +220,8 @@ var upgrades_cards: Dictionary = {}
 ]
 @onready var revolt_ongoing: Panel = $RevoltOngoingUI
 @onready var battle_progress: ProgressBar = $RevoltOngoingUI/BattleProgress
+@onready var military_number_label: Label = $RevoltOngoingUI/MilitaryNumber
+@onready var people_number_label: Label = $RevoltOngoingUI/PeopleNumber
 
 # SOUNDS
 @onready var asp: AudioStreamPlayer = $"../AudioStreamPlayer"
@@ -235,6 +237,7 @@ var game_lose: bool = false
 
 # COOLDOWNS
 var tick_cd: float = 0.0
+var tickk_cd: float = 0.0
 var incidents_cd: float = 0.0
 var stabilize_cd: float = 0.0
 var combo_selfwork_cd: float = 0.0
@@ -264,6 +267,9 @@ var bgm_bus: int
 var current_focus: String = ""
 
 func _ready() -> void:
+	open_revolt_battle()
+	
+	
 	sfx_bus = AudioServer.get_bus_index("SFX")
 	bgm_bus = AudioServer.get_bus_index("BGM")
 	sfx_slider.value = db_to_linear(AudioServer.get_bus_volume_db(sfx_bus))
@@ -380,9 +386,22 @@ func _unhandled_input(event: InputEvent) -> void:
 		selfwork()
 	
 func _physics_process(delta: float) -> void:
+	if Events.revolt_active == true:
+		tickk_cd += delta
+		if tickk_cd >= 0.1:
+			tickk_cd = 0.0
+			var result: String = Events.tick_revolt()
+			battle_progress.value = Events.revolt_battle_progress
+			military_number_label.text = str(Events.military_size)
+			people_number_label.text = str(Events.revolt_enemy_size)
+			if result == "win":
+				revolt_ongoing.visible = false
+				Events.game_running = true
+				Events.revolt_active = false
+
 	if Events.game_running == false:
 		return
-	
+		
 	tick_cd += delta
 	if tick_cd >= 1.0:
 		var ips: float = Events.get_ips()
@@ -417,7 +436,7 @@ func _physics_process(delta: float) -> void:
 		if Events.stability > 100:
 			Events.stability = 100
 		refresh_all_ui()
-	
+
 	selfwork_space_cd -= delta
 	if selfwork_space_cd <= 0.0:
 		selfwork_space_cd = 0.0
@@ -1344,6 +1363,7 @@ func r_option_triggered(choice: int) -> void:
 	revolt_panel.visible = false
 	if choice == 0:
 		Events.game_running = true
+		open_revolt_battle()
 	if choice == 1:
 		Events.game_running = false
 		game_lose = true
@@ -1353,5 +1373,5 @@ func r_option_triggered(choice: int) -> void:
 		
 func open_revolt_battle() -> void:
 	Events.start_revolt_battle()
-	
-		
+	battle_progress.value = Events.revolt_battle_progress
+	revolt_ongoing.visible = true

@@ -17,7 +17,7 @@ var population: int = 100
 var res_food: float = 500.0
 var res_water: float = 1000.0
 
-var military_size: float = 0.0
+var military_size: float = 1000.0
 var military_cost_base: float = 1.0
 var military_cost_recruit: float = military_cost_base * (treasury * 0.25)
 
@@ -293,9 +293,10 @@ const milestones: Dictionary = {
 }
 
 # REVOLT
-var revolt_active: bool = false
+var revolt_active: bool = true
 var revolt_battle_progress: float = 50.0
 var revolt_enemy_size: float = 0.0
+var revolt_enemy_size_last: float = 0.0
 var revolt_buffer_cd: float = 60.0
 var revolt_data: Dictionary = {
 	1: {
@@ -765,15 +766,19 @@ func convert_prod_reso() -> bool:
 # REVOLT LOGIC
 func start_revolt_battle() -> void:
 	revolt_active = true
+	game_running = false
 	revolt_battle_progress = 50.0
 	revolt_enemy_size = maxf(10.0, military_size * 0.8)
+	revolt_enemy_size_last = revolt_enemy_size
 	ui_changed.emit()
 	
 func tick_revolt() -> String:
 	var empire_power: float = maxf(1.0, military_size)
-	var ratio: float = empire_power / (empire_power + revolt_enemy_size)
-	var shift: float = (ratio - 0.5) * 30.0
-	revolt_battle_progress = clampf(revolt_battle_progress + shift, 0.0, 100.0)
+	var casualties: float = 1.0 - (revolt_enemy_size / revolt_enemy_size_last)
+	revolt_battle_progress = clampf(casualties * 100.0, 0.0, 100.0)
+	
+	military_size = maxf(0.0, military_size - (revolt_enemy_size * 0.01))
+	revolt_enemy_size = maxf(0.0, revolt_enemy_size - (empire_power * 0.01))
 	
 	if revolt_battle_progress >= 100.0:
 		revolt_active = false
