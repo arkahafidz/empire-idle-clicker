@@ -152,11 +152,10 @@ var milestone_cards: Dictionary = {}
 @onready var winlose_label: Label = $WinLoseUI/WinLoseLabel
 
 # PAUSE
-@onready var pause_button: Button = $PauseButton
-@onready var pause_label: Label = $PauseLabel
+@onready var pause_button: Button = $NavigationUI/VBoxContainer/PauseButton
 
 # SETTINGS
-@onready var open_settings: Button = $SettingsButton
+@onready var open_settings: Button = $NavigationUI/VBoxContainer/SettingsButton
 @onready var close_settings: Button = $SettingsUI/CloseButton
 @onready var settings_panel: Panel = $SettingsUI
 @onready var sfx_slider: HSlider = $SettingsUI/SFXSlider
@@ -194,11 +193,11 @@ var milestone_cards: Dictionary = {}
 
 # NAVIGATION BUTTONS
 @onready var nav_buttons: Dictionary = {
-	"overview": $NavigationUI/HBoxContainer/OverviewButton,
-	"law": $NavigationUI/HBoxContainer/LawButton,
-	"work": $NavigationUI/HBoxContainer/WorkButton,
-	"upgrade": $NavigationUI/HBoxContainer/UpgradeButton,
-	"prestige": $NavigationUI/HBoxContainer/RebirthButton
+	"overview": $NavigationUI/VBoxContainer/OverviewButton,
+	"law": $NavigationUI/VBoxContainer/LawButton,
+	"work": $NavigationUI/VBoxContainer/WorkButton,
+	"upgrade": $NavigationUI/VBoxContainer/UpgradeButton,
+	"prestige": $NavigationUI/VBoxContainer/RebirthButton
 }
 
 # UPGRADES
@@ -806,12 +805,11 @@ func spawn_floating_label() -> void:
 func trigger_incident_ui() -> void:
 	if Events.game_running == true:
 		pause_button.text = "⏸"
-		pause_label.text = ""
 	elif Events.game_running == false:
-		pause_button.text = "▶"
-		pause_label.text = "paused"
+		pause_button.text = "▶ \n paused"
 
-	var data: Dictionary = Events.pick_indidents(randi_range(1, 3))
+	var picked_id: int = Events.pick_random_incidents()
+	var data: Dictionary = Events.pick_indidents(picked_id)
 	incidents_label.text = str(data.get("text", ""))
 	var opts: Array = data.get("options", [])
 	for a in range (option_buttons.size()):
@@ -828,7 +826,7 @@ func option_triggered(choice: int) -> void:
 	if Events.game_running == false:
 		pause_button.text = "⏸"
 	elif Events.game_running == true:
-		pause_button.text = "▶"
+		pause_button.text = "▶ \n paused"
 	
 	Events.apply_incident_effects(choice)
 	incidents_ui.visible = false
@@ -947,12 +945,10 @@ func restart() -> void:
 func play_pause() -> void:
 	if incidents_cd > 0.0:
 		if Events.game_running == true:
-			pause_button.text = "▶"
-			pause_label.text = "paused"
+			pause_button.text = "▶ \n paused"
 			Events.game_running = false
 		elif Events.game_running == false:
 			pause_button.text = "⏸"
-			pause_label.text = ""
 			Events.game_running = true
 			
 # FOCUS TREE LOGIC

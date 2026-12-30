@@ -427,6 +427,19 @@ func apply_incident_effects(choice: int) -> void:
 	current_event_id = 0
 	ui_changed.emit()
 	
+func pick_random_incidents() -> int:
+	var total: int = 0
+	for id in incident_data:
+		total += int(incident_data[id].get("weight", 1))
+		
+	var roll: int = randi_range(1, total)
+	var current: int = 0
+	for id in incident_data:
+		current += int(incident_data[id].get("weight", 1))
+		if roll <= current:
+			return id
+	return 00
+	
 # PENALTY LOGIC
 func stability_penalty_economy() -> float:
 	if Events.stability >= 70:
