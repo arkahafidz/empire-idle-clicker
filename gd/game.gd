@@ -205,6 +205,11 @@ var upgrades_cards: Dictionary = {}
 @onready var upgrade_templates: Panel = $UpgradeUI/VBoxContainer/UpgradeTemplate
 @onready var upgrade_lists: VBoxContainer = $UpgradeUI/VBoxContainer
 
+# MILITARY
+@onready var recruit_button: Button = $MilitaryUI/RecruitButton
+@onready var military_number: Label = $MilitaryUI/NumberLabel
+@onready var military_cost_ph: Label = $MilitaryUI/ConsumeLabel
+
 # SOUNDS
 @onready var asp: AudioStreamPlayer = $"../AudioStreamPlayer"
 @onready var pickaxe_sfx: AudioStream = preload("res://sfx/floraphonic-metal-hit-73-193332.mp3")
@@ -336,6 +341,7 @@ func _ready() -> void:
 	restart_button.pressed.connect(restart)
 	pause_button.pressed.connect(play_pause)
 	produce_button.pressed.connect(Events.convert_prod_reso)
+	recruit_button.pressed.connect(recruit_military)
 		
 	Events.ui_changed.connect(refresh_all_ui)
 	setup_tax_buttos()
@@ -370,6 +376,7 @@ func _physics_process(delta: float) -> void:
 		check_winlose()
 		check_milestones()
 		
+		Events.treasury -= Events.get_military_cost_ps()
 		Events.political_power += (0.1 * Events.stability_penalty_political())
 		var consumption: float = float(Events.population) * 0.05
 		Events.res_food -= consumption
@@ -446,6 +453,9 @@ func refresh_all_ui() -> void:
 		politicalpower_label.text = str(Events.political_power)
 		resource_progress.value = Events.production_points
 		specialization_progress.value = Events.production_specialization
+		military_number.text = Events.format_number(Events.military_size)
+		military_cost_ph.text = "$" + Events.format_number(Events.get_military_cost_ps()) + "/s"
+		recruit_button.text = "recruit \n$" + Events.format_number(Events.get_military_cost())
 		
 		if Events.treasury >= 3.0:
 			infolabel_stab_one.text = "Cost: $" + str(stabilize_cost)
@@ -1285,3 +1295,11 @@ func fire_advisor(button_index: int) -> void:
 		return
 	var ad_id: String = Events.hired_advisors[button_index]
 	Events.fire_advisor(ad_id)
+	
+# MILITARY LOGIC
+func recruit_military() -> void:
+	if Events.treasury >= Events.get_military_cost():
+		Events.military_size += 100.0
+		Events.military_cost_base *= 1.2
+		Events.treasury -= Events.military_cost_recruit
+	refresh_all_ui()

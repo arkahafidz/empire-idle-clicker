@@ -17,6 +17,10 @@ var population: int = 100
 var res_food: float = 500.0
 var res_water: float = 1000.0
 
+var military_size: float = 0.0
+var military_cost_base: float = 1.0
+var military_cost_recruit: float = military_cost_base * (treasury * 0.25)
+
 # OFFLINE
 const offline_min: float = 60.0
 const offline_max: float = 14400.0
@@ -356,6 +360,17 @@ func get_population_growth() -> int:
 	if current_tax == tax_level.high:
 		growth *= 0.3
 	return maxi(0, int(round(growth)))
+	
+func get_military_cost() -> float:
+	return military_cost_base * (treasury * 0.25)
+	
+func get_military_cost_ps() -> float:
+	return (military_size * 0.05)
+	
+func get_military_satisfaction() -> float:
+	if current_military == military_level.high:
+		return 90.0
+	elif 
 	
 # UPGRADES LOGIC
 func buy_prestige_upgrade(id: String) -> bool:
