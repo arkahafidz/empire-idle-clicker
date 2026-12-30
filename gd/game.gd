@@ -15,6 +15,8 @@ var production_buttons: Dictionary = {}
 @onready var production_list: GridContainer = $ProductionUI/ScrollContainer/GridContainer
 @onready var resource_template: Button = $ProductionUI/ScrollContainer/GridContainer/ButtonTemplate
 @onready var produce_button: Button = $WorkUI/ProduceButton
+@onready var specialization_label: Label = $WorkUI/SpecializationLabel
+@onready var specialization_progress: ProgressBar = $WorkUI/SpecializationProgress
 
 @onready var pickaxe: Label = $"../Pickaxe"
 @onready var pickaxe_particles: CPUParticles2D = $"../CPUParticles2D"
@@ -444,6 +446,7 @@ func refresh_all_ui() -> void:
 		water_label.text = Events.format_number(Events.res_water)
 		politicalpower_label.text = str(Events.political_power)
 		resource_progress.value = Events.production_points
+		specialization_progress.value = Events.production_specialization
 		
 		if Events.treasury >= 3.0:
 			infolabel_stab_one.text = "Cost: $" + str(stabilize_cost)
@@ -596,6 +599,10 @@ func selfwork() -> void:
 		var total_gained: float = 0.0
 		Events.selfwork_stone_durability -= Events.get_efficiency()
 		stone_dur.value = Events.selfwork_stone_durability
+		Events.work_count += 1
+		if Events.work_count >= 10:
+			Events.work_count = 0
+			Events.production_specialization += 1.0
 		if Events.selfwork_stone_durability <= 0.0:
 			Events.selfwork_stone_durability = 5.0
 			stone_dur.value = Events.selfwork_stone_durability
@@ -1185,7 +1192,8 @@ func dynamic_production_ui() -> void:
 func apply_resources() -> void:
 	if Events.resources.has(Events.added_resource):
 		var reso: Dictionary = Events.resources[Events.added_resource]
-		resource_label.text = str(reso.get("name", "")) + " " + str( Events.production_points) + "/100"
+		resource_label.text = str(reso.get("name", "")) + " " + str(Events.production_points) + "/100"
+		specialization_label.text = str(reso.get("name", "")) + " " + str(Events.production_specialization) + "/100"
 	else:
 		resource_label.text = "none " + str( Events.production_points) + "/100"
 		

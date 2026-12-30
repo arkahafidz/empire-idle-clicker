@@ -718,7 +718,6 @@ middle_mouse_paste_enabled = false
 drag_and_drop_selection_enabled = false
 
 [node name="WorkUI" type="Panel" parent="MainUI" unique_id=774302830]
-visible = false
 z_index = 3
 offset_left = 750.0
 offset_right = 1152.0
@@ -875,7 +874,30 @@ theme_override_styles/background = SubResource("StyleBoxFlat_a7rub")
 theme_override_styles/fill = SubResource("StyleBoxFlat_g6ans")
 show_percentage = false
 
+[node name="SpecializationLabel" type="Label" parent="MainUI/WorkUI" unique_id=1943119766]
+layout_mode = 0
+offset_left = 59.0
+offset_top = 589.0
+offset_right = 222.0
+offset_bottom = 615.0
+tooltip_text = "production points max = can produce"
+text = "Specialization: food 10%"
+label_settings = SubResource("LabelSettings_agxn6")
+
+[node name="SpecializationProgress" type="ProgressBar" parent="MainUI/WorkUI" unique_id=981655315]
+z_index = 3
+layout_mode = 0
+offset_left = 40.0
+offset_top = 617.0
+offset_right = 367.0
+offset_bottom = 628.0
+tooltip_text = "reach 100.0 points to produce your selected resource"
+theme_override_styles/background = SubResource("StyleBoxFlat_a7rub")
+theme_override_styles/fill = SubResource("StyleBoxFlat_g6ans")
+show_percentage = false
+
 [node name="LawUI" type="Panel" parent="MainUI" unique_id=1317705041]
+visible = false
 z_index = 3
 offset_left = 750.0
 offset_right = 1152.0

@@ -34,6 +34,7 @@ var selfwork_hit: bool = false
 
 var work_count: int = 0
 var production_points: float = 0.0
+var production_specialization: float = 0.0
 var added_resource: int = 1
 var resources: Dictionary = {
 	1: {
@@ -51,6 +52,7 @@ var current_event_id: int = 0
 var incident_data: Dictionary = {
 	1: {
 		"text": "the famine haunts the empire", 
+		"weight": 66,
 		"options": [
 			{"label": "help", "effect": -0.4, "stability": 5.0},
 			{"label": "help but half", "effect": -0.55, "stability": 2.0},
@@ -59,6 +61,7 @@ var incident_data: Dictionary = {
 	},
 	2: {
 		"text": "sudden explosions within the empire", 
+		"weight": 33,
 		"options": [
 			{"label": "tackle the victims and repair the damages", "effect": -0.8, "stability": 15.0},
 			{"label": "repair the damages only", "effect": -0.5, "stability": 8.0},
@@ -67,6 +70,7 @@ var incident_data: Dictionary = {
 	},
 	3: {
 		"text": "the people wants our commitment", 
+		"weight": 11,
 		"options": [
 			{"label": "help them", "effect": -0.5, "stability": 11.0},
 			{"label": "tell them to wait", "effect": 0, "stability": 1.0},
@@ -662,7 +666,11 @@ func claim_milestone(id: String) -> bool:
 	return true
 	
 func add_resource_to_prod(id: int) -> void:
+	if added_resource == id:
+		return
 	added_resource = id
+	production_specialization = 0.0
+	work_count = 0
 	ui_changed.emit()
 	
 func register_work_production() -> void:
@@ -678,10 +686,11 @@ func convert_prod_reso() -> bool:
 	var reso: Dictionary = resources[added_resource]
 	var reso_name: String = str(reso.get("name", ""))
 	var pconvert: float = float(reso.get("pconvert", 0.0))
-	var amt: float = pconvert
+	var multi: float = 1.0 + (production_specialization / 100.0)
+	var amt: float = pconvert * multi
 	
 	if reso_name == "food":
-		res_food += amt
+		res_food += amt 
 	elif reso_name == "water":
 		res_water += amt
 	else:
