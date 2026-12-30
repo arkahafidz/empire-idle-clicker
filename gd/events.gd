@@ -130,18 +130,24 @@ const military_conf: Dictionary = {
 const advisors: Dictionary = {
 	"ad1": {
 		"name": "Anthonny",
+		"type": "economist",
+		"desc": "political power +5%",
 		"cost": 150,
 		"stab_ps": 0.1,
 		"pp_ps": 0.05
 	},
 	"ad2": {
 		"name": "John Sim",
+		"type": "economist",
+		"desc": "political power +5%",
 		"cost": 300,
 		"stab_ps": 0.3,
 		"pp_ps": 0.2
 	},
 	"ad3": {
 		"name": "Timothy",
+		"type": "economist",
+		"desc": "political power +5%",
 		"cost": 500,
 		"stab_ps": 0.6,
 		"pp_ps": 0.4
@@ -590,6 +596,12 @@ func advisor_effect() -> void:
 	if has_advisor("ad3"):
 		stability += 0.6
 		political_power -= 0.4
+
+func fire_advisor(id: String) -> bool:
+	hired_advisors.erase(id)
+	ui_changed.emit()
+	return true
+		
 # OFFLINE LOGIC
 func apply_offline_progress(last_saved: float) -> void:
 	var rn: float = Time.get_unix_time_from_system()

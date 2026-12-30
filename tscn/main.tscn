@@ -2207,7 +2207,6 @@ offset_bottom = 198.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_k0c2n")
 
 [node name="AdvisorUI" type="Panel" parent="MainUI" unique_id=1107612450]
-visible = false
 z_index = 3
 offset_left = 102.0
 offset_top = 173.0
@@ -2242,16 +2241,18 @@ offset_right = 482.0
 offset_bottom = 324.0
 columns = 4
 
-[node name="Advisor1" type="Panel" parent="MainUI/AdvisorUI/GridContainer" unique_id=971885222]
-custom_minimum_size = Vector2(100, 120)
+[node name="AdvisorTemplate" type="Panel" parent="MainUI/AdvisorUI/GridContainer" unique_id=971885222]
+visible = false
+custom_minimum_size = Vector2(131, 174)
 layout_mode = 2
 theme_override_styles/panel = ExtResource("3_8wxc5")
 
-[node name="HireButton" type="Button" parent="MainUI/AdvisorUI/GridContainer/Advisor1" unique_id=123637531]
+[node name="HireButton" type="Button" parent="MainUI/AdvisorUI/GridContainer/AdvisorTemplate" unique_id=123637531]
 layout_mode = 0
-offset_top = 80.0
-offset_right = 100.0
-offset_bottom = 119.0
+offset_left = 10.0
+offset_top = 128.0
+offset_right = 123.0
+offset_bottom = 167.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
 theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
@@ -2262,77 +2263,19 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_863k2")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_y5plf")
 theme_override_styles/hover = ExtResource("3_a7rub")
 theme_override_styles/disabled = ExtResource("5_8kplt")
-text = "Mr. Prabs"
+text = "hire"
 
-[node name="InfoLabel" type="Label" parent="MainUI/AdvisorUI/GridContainer/Advisor1" unique_id=2008462695]
+[node name="InfoLabel" type="Label" parent="MainUI/AdvisorUI/GridContainer/AdvisorTemplate" unique_id=2008462695]
 layout_mode = 0
-offset_top = 5.0
-offset_right = 100.0
-offset_bottom = 81.0
-text = "stability: 0.1/s
-cost 150"
-label_settings = SubResource("LabelSettings_xxyn0")
+offset_left = 10.0
+offset_top = 9.0
+offset_right = 123.0
+offset_bottom = 128.0
+text = "John Doe
+economist
 
-[node name="Advisor2" type="Panel" parent="MainUI/AdvisorUI/GridContainer" unique_id=830535367]
-custom_minimum_size = Vector2(100, 120)
-layout_mode = 2
-theme_override_styles/panel = ExtResource("3_8wxc5")
-
-[node name="HireButton" type="Button" parent="MainUI/AdvisorUI/GridContainer/Advisor2" unique_id=1440319160]
-layout_mode = 0
-offset_top = 80.0
-offset_right = 100.0
-offset_bottom = 119.0
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
-theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
-theme_override_colors/font_disabled_color = Color(0, 0, 0, 1)
-theme_override_fonts/font = ExtResource("2_a7rub")
-theme_override_font_sizes/font_size = 20
-theme_override_styles/normal = SubResource("StyleBoxFlat_863k2")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_y5plf")
-theme_override_styles/hover = ExtResource("3_a7rub")
-theme_override_styles/disabled = ExtResource("5_8kplt")
-text = "Mr. qepkui"
-
-[node name="InfoLabel" type="Label" parent="MainUI/AdvisorUI/GridContainer/Advisor2" unique_id=1370563583]
-layout_mode = 0
-offset_top = 5.0
-offset_right = 100.0
-offset_bottom = 81.0
-text = "stability: 0.3/s
-cost 300"
-label_settings = SubResource("LabelSettings_xxyn0")
-
-[node name="Advisor3" type="Panel" parent="MainUI/AdvisorUI/GridContainer" unique_id=1005785092]
-custom_minimum_size = Vector2(100, 120)
-layout_mode = 2
-theme_override_styles/panel = ExtResource("3_8wxc5")
-
-[node name="HireButton" type="Button" parent="MainUI/AdvisorUI/GridContainer/Advisor3" unique_id=863154691]
-layout_mode = 0
-offset_top = 80.0
-offset_right = 100.0
-offset_bottom = 119.0
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
-theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
-theme_override_colors/font_disabled_color = Color(0, 0, 0, 1)
-theme_override_fonts/font = ExtResource("2_a7rub")
-theme_override_font_sizes/font_size = 20
-theme_override_styles/normal = SubResource("StyleBoxFlat_863k2")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_y5plf")
-theme_override_styles/hover = ExtResource("3_a7rub")
-theme_override_styles/disabled = ExtResource("5_8kplt")
-text = "Uaawwaopop"
-
-[node name="InfoLabel" type="Label" parent="MainUI/AdvisorUI/GridContainer/Advisor3" unique_id=795039559]
-layout_mode = 0
-offset_top = 5.0
-offset_right = 100.0
-offset_bottom = 81.0
-text = "stability: 0.6/s
-cost 500"
+IPS +30%
+"
 label_settings = SubResource("LabelSettings_xxyn0")
 
 [node name="MilestoneUI" type="Panel" parent="MainUI" unique_id=2129449787]

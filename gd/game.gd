@@ -108,20 +108,9 @@ var p_upgrades_cards: Dictionary = {}
 	$LawUI/HBoxContainer3/Military3
 ]
 
-@onready var advisor_buttons: Dictionary = {
-	"ad1": {
-		"hirebtn": $AdvisorUI/GridContainer/Advisor1/HireButton,
-		"info": $AdvisorUI/GridContainer/Advisor1/InfoLabel
-	},
-	"ad2": {
-		"hirebtn": $AdvisorUI/GridContainer/Advisor2/HireButton,
-		"info": $AdvisorUI/GridContainer/Advisor2/InfoLabel
-	},
-	"ad3": {
-		"hirebtn": $AdvisorUI/GridContainer/Advisor3/HireButton,
-		"info": $AdvisorUI/GridContainer/Advisor3/InfoLabel
-	},
-}
+var advisor_cards: Dictionary = {}
+@onready var advisor_lists: GridContainer = $AdvisorUI/GridContainer
+@onready var advisor_template: Panel = $AdvisorUI/GridContainer/AdvisorTemplate
 
 @onready var law_advisor_slot: Array[Button] = [
 	$LawUI/HBoxContainer2/Panel/Button,
@@ -344,12 +333,6 @@ func _ready() -> void:
 	pause_button.pressed.connect(play_pause)
 	produce_button.pressed.connect(Events.convert_prod_reso)
 		
-	for id in advisor_buttons:
-		var btn: Button = advisor_buttons[id]["hirebtn"]
-		btn.pressed.connect(func() -> void:
-			Events.hire_advisor(id)
-		)
-		
 	Events.ui_changed.connect(refresh_all_ui)
 	setup_tax_buttos()
 	setup_military_buttons()
@@ -357,6 +340,7 @@ func _ready() -> void:
 	dynamic_upgrades_ui()
 	dynamic_production_ui()
 	dynamic_p_upgrades_ui()
+	dynamic_advisor_ui()
 	sway_trees()
 	wave_empire_flag()
 	refresh_all_ui()
@@ -493,18 +477,12 @@ func refresh_all_ui() -> void:
 				ui["cost"].text = "Cost: " + Events.format_number(cost) + " PP"
 				ui["btn"].text = "not enough"
 				
-		for id in advisor_buttons:
-			var btn: Button = advisor_buttons[id]["hirebtn"]
-			var info: Label = advisor_buttons[id]["info"]
-			var data: Dictionary = Events.advisors.get(id, {})
+		for id in advisor_cards:
+			var btn: Button = advisor_cards[id]["btn"]
 			if Events.has_advisor(id):
 				btn.text = "Hired"
-				info.text = id
 			else:
-				btn.text = str(data.get("name", id))
-				info.text = "stability: +" + str(data.get("stab_ps", id)) + "/s 
-				political power: 
-				" + str(data.get("pp_ps", id)) + "/s"
+				btn.text = "Hire"
 				
 		if Events.stability >= 70:
 			stability_label.label_settings.font_color = Color(0.0, 0.413, 0.0, 1.0)
@@ -710,12 +688,10 @@ func sync_law_advisor_slot() -> void:
 		if a < Events.hired_advisors.size():
 			var ad_id: String = Events.hired_advisors[a]
 			var data: Dictionary = Events.advisors.get(ad_id, {})
-			var stab_ps: String = str(data.get("stab_ps", ad_id))
-			var pp_ps: String = str(data.get("pp_ps", ad_id))
-			slot.text = str(Events.advisors.get(ad_id, {}).get("name", ad_id))
-			info.text = "stabiliy: +" + str(stab_ps) + "/s
-			political power: 
-			" + str(pp_ps) + "/s"
+			var ad_name: String = str(data.get("name", ad_id))
+			var ad_type: String = str(data.get("type", ad_id))
+			slot.text = "fire"
+			info.text = ad_name + "\n" + ad_type
 		else:
 			slot.text = "vacant"
 			info.text = ""
@@ -1238,3 +1214,37 @@ func hide_panel(panel: Panel) -> void:
 	tween.parallel().tween_property(panel, "scale", Vector2(0.0, 0.0), 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	tween.tween_callback(func() -> void:
 		panel.visible = false)
+
+# ADVISOR LOGIC
+func dynamic_advisor_ui() -> void:
+	for id in advisor_cards:
+		var card: Control = advisor_cards[id].get("root")
+		if is_instance_valid(card):
+			card.queue_free()
+	advisor_cards.clear()
+	
+	for id in Events.advisors:
+		var data: Dictionary = Events.advisors[id]
+		var card: Control = advisor_template.duplicate()
+		card.name = str(id)
+		card.visible = true
+		advisor_lists.add_child(card)
+		
+		var info_label: Label = card.get_node("InfoLabel")
+		var hire_button: Button = card.get_node("HireButton")
+
+		var ad_name: String = str(data.get("name", id))
+		var ad_type: String = str(data.get("type", id))
+		var cost: String = "Cost: $" + str(data.get("cost", id))
+		var desc: String = str(data.get("desc", id))
+		
+		info_label.text = ad_name + "\n" + ad_type + "\n" + desc + "\n" + cost
+		
+		hire_button.pressed.connect(func() -> void:
+			Events.hire_advisor(id)
+			)
+		advisor_cards[id] = {
+			"root": card,
+			"btn": hire_button,
+			"info": info_label,
+		}
