@@ -292,6 +292,27 @@ const milestones: Dictionary = {
 	}
 }
 
+# REVOLT
+var revolt_buffer_cd: float = 60.0
+var revolt_data: Dictionary = {
+	1: {
+		"text": "the people decides to revolt and take down our government.
+the military are willing to help us.", 
+		"options": [
+			{"label": "supress them down"},
+			{"label": "surrender (you'll lose)"}
+		]
+	},
+	2: {
+		"text": "the people decides to revolt and take down our government.
+the military are willing to help us.", 
+		"options": [
+			{"label": "supress them down"},
+			{"label": "surrender (you'll lose)"}
+		]
+	}
+}
+
 # GET LOGIC
 func get_cps() -> float:
 	var base: float = 1 + upgrades["ui1"]["qty"] * upgrades["ui1"]["effect"]
@@ -370,7 +391,18 @@ func get_military_cost_ps() -> float:
 func get_military_satisfaction() -> float:
 	if current_military == military_level.high:
 		return 90.0
-	elif 
+	elif current_military == military_level.medium:
+		return 50.0
+	elif current_military == military_level.low:
+		return 20.0
+	return 0.0
+	
+func get_revolt_id() -> int:
+	if get_military_satisfaction() <= 60.0:
+		return 1
+	elif get_military_satisfaction() <= 30.0:
+		return 2
+	return 0
 	
 # UPGRADES LOGIC
 func buy_prestige_upgrade(id: String) -> bool:

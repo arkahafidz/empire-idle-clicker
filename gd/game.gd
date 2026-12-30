@@ -209,6 +209,15 @@ var upgrades_cards: Dictionary = {}
 @onready var recruit_button: Button = $MilitaryUI/RecruitButton
 @onready var military_number: Label = $MilitaryUI/NumberLabel
 @onready var military_cost_ph: Label = $MilitaryUI/ConsumeLabel
+@onready var military_satisfaction: ProgressBar = $MilitaryUI/HappinessProgress
+
+# REVOLT
+@onready var revolt_panel: Panel = $RevoltUI
+@onready var revolt_label: Label = $RevoltUI/Label
+@onready var revolt_options: Array[Button] = [
+	$RevoltUI/VBoxContainer/Option1,
+	$RevoltUI/VBoxContainer/Option2,
+]
 
 # SOUNDS
 @onready var asp: AudioStreamPlayer = $"../AudioStreamPlayer"
@@ -456,6 +465,7 @@ func refresh_all_ui() -> void:
 		military_number.text = Events.format_number(Events.military_size)
 		military_cost_ph.text = "$" + Events.format_number(Events.get_military_cost_ps()) + "/s"
 		recruit_button.text = "recruit \n$" + Events.format_number(Events.get_military_cost())
+		military_satisfaction.value = Events.get_military_satisfaction()
 		
 		if Events.treasury >= 3.0:
 			infolabel_stab_one.text = "Cost: $" + str(stabilize_cost)
@@ -1303,3 +1313,29 @@ func recruit_military() -> void:
 		Events.military_cost_base *= 1.2
 		Events.treasury -= Events.military_cost_recruit
 	refresh_all_ui()
+	
+# REVOLT LOGIC
+func trigger_revolt() -> void:
+	var id: int = Events.get_revolt_id()
+	var data: Dictionary = Events.revolt_data[id]
+	revolt_label.text = str(data.get("text", ""))
+	
+	var opts: Array = data.get("options", [])
+	for a in range(revolt_options.size()):
+		var has_opt: bool = a < opts.size()
+		revolt_options[a].visible = has_opt
+		if has_opt == true:
+			revolt_options[a].text = str(opts[a].get("label", ""))
+			
+	revolt_panel.visible = true
+	Events.game_running = false
+	
+func r_option_triggered(choice: int) -> void:
+	if Events.game_running == false:
+		pause_button.text = "⏸"
+	elif Events.game_running == true:
+		pause_button.text = "▶ \n paused"
+	
+	revolt_panel.visible = false
+	if choice == 0:
+		Events.
