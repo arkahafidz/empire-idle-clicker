@@ -267,6 +267,9 @@ func _ready() -> void:
 	for a in range(option_buttons.size()):
 		option_buttons[a].pressed.connect(option_triggered.bind(a))
 		
+	for a in range(law_advisor_slot.size()):
+		law_advisor_slot[a].pressed.connect(fire_advisor.bind(a))
+		
 	build_tree_lines()
 	open_tree.pressed.connect(func() -> void: 
 		tree_panel.visible = true
@@ -481,8 +484,10 @@ func refresh_all_ui() -> void:
 			var btn: Button = advisor_cards[id]["btn"]
 			if Events.has_advisor(id):
 				btn.text = "Hired"
+				btn.disabled = true
 			else:
 				btn.text = "Hire"
+				btn.disabled = false
 				
 		if Events.stability >= 70:
 			stability_label.label_settings.font_color = Color(0.0, 0.413, 0.0, 1.0)
@@ -667,19 +672,39 @@ func sync_nav_buttons() -> void:
 		
 func sync_tax_buttons() -> void:
 	var lvls = [Events.tax_level.low, Events.tax_level.medium, Events.tax_level.high]
+	var name: Array[String] = ["low", "medium", "high"]
+	
 	for a in range(tax_buttons.size()):
 		var btn: Button = tax_buttons[a]
-		var is_active = (lvls[a] == Events.current_tax)
+		var is_active: bool = (lvls[a] == Events.current_tax)
+		var is_adj: bool = (absi(lvls[a] - Events.current_tax) == 1)
 		btn.set_pressed_no_signal(is_active)
 		btn.disabled = is_active
+		
+		if is_active == true:
+			btn.text = name[a]
+		elif is_adj == false:
+			btn.text = name[a] + "🔒"
+		else: 
+			btn.text = name[a]
 
 func sync_military_buttons() -> void:
 	var lvls = [Events.military_level.low, Events.military_level.medium, Events.military_level.high]
+	var name: Array[String] = ["low", "medium", "high"]
+	
 	for a in range(military_buttons.size()):
 		var btn: Button = military_buttons[a]
 		var is_active = (lvls[a] == Events.current_military)
+		var is_adj: bool = (absi(lvls[a] - Events.current_military) == 1)
 		btn.set_pressed_no_signal(is_active)
 		btn.disabled = is_active
+		
+		if is_active == true:
+			btn.text = name[a]
+		elif is_adj == false:
+			btn.text = name[a] + "🔒"
+		else: 
+			btn.text = name[a]
 
 func sync_law_advisor_slot() -> void:
 	for a in range(law_advisor_slot.size()):
@@ -691,9 +716,11 @@ func sync_law_advisor_slot() -> void:
 			var ad_name: String = str(data.get("name", ad_id))
 			var ad_type: String = str(data.get("type", ad_id))
 			slot.text = "fire"
+			slot.disabled = false
 			info.text = ad_name + "\n" + ad_type
 		else:
 			slot.text = "vacant"
+			slot.disabled = true
 			info.text = ""
 			
 func sync_focused_milestone() -> void:
@@ -1248,3 +1275,9 @@ func dynamic_advisor_ui() -> void:
 			"btn": hire_button,
 			"info": info_label,
 		}
+		
+func fire_advisor(button_index: int) -> void:
+	if button_index >= Events.hired_advisors.size():
+		return
+	var ad_id: String = Events.hired_advisors[button_index]
+	Events.fire_advisor(ad_id)

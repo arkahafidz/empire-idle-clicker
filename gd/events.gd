@@ -7,7 +7,7 @@ enum tax_level { low, medium, high}
 enum military_level {low, medium, high}
 
 # STATS
-var political_power: float = 0.0
+var political_power: float = 100.0
 var treasury: float = 0.0
 var stability: float = 50.0
 var prestige: int = 1
@@ -99,7 +99,7 @@ var prestige_upgrades: Dictionary = {
 }
 
 # LAW
-var current_tax: tax_level = tax_level.medium
+var current_tax: tax_level = tax_level.high
 var current_military: military_level = military_level.medium
 var hired_advisors: Array[String] = []
 
@@ -512,6 +512,8 @@ func format_number(val: float) -> String:
 func set_tax_level(lvl: tax_level) -> void:
 	if current_tax == lvl:
 		return
+	if absi(lvl - current_tax) != 1:
+		return
 	if political_power <= 3.0:
 		return
 	political_power -= 3.0
@@ -520,6 +522,8 @@ func set_tax_level(lvl: tax_level) -> void:
 	
 func set_military_level(lvl: military_level) -> void:
 	if current_military == lvl:
+		return
+	if absi(lvl - current_military) != 1:
 		return
 	if political_power <= 3.0:
 		return

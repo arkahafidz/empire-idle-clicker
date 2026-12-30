@@ -85,6 +85,13 @@ font = ExtResource("2_a7rub")
 font_size = 25
 font_color = Color(0, 0, 0, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mn4ff"]
+bg_color = Color(0.9647059, 0.84313726, 0.69803923, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
 [sub_resource type="LabelSettings" id="LabelSettings_tfptk"]
 font = ExtResource("2_a7rub")
 font_size = 15
@@ -221,7 +228,7 @@ font = ExtResource("2_a7rub")
 font_size = 30
 font_color = Color(0, 0, 0, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mn4ff"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_66cgr"]
 bg_color = Color(0, 0, 0, 1)
 corner_radius_top_left = 10
 corner_radius_top_right = 10
@@ -869,7 +876,6 @@ theme_override_styles/fill = SubResource("StyleBoxFlat_g6ans")
 show_percentage = false
 
 [node name="LawUI" type="Panel" parent="MainUI" unique_id=1317705041]
-visible = false
 z_index = 3
 offset_left = 750.0
 offset_right = 1152.0
@@ -904,7 +910,7 @@ theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
 theme_override_colors/font_disabled_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("2_a7rub")
 theme_override_font_sizes/font_size = 20
-theme_override_styles/normal = SubResource("StyleBoxFlat_863k2")
+theme_override_styles/normal = SubResource("StyleBoxFlat_mn4ff")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_y5plf")
 theme_override_styles/hover = ExtResource("3_a7rub")
 theme_override_styles/disabled = ExtResource("5_8kplt")
@@ -921,7 +927,7 @@ theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
 theme_override_colors/font_disabled_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("2_a7rub")
 theme_override_font_sizes/font_size = 20
-theme_override_styles/normal = SubResource("StyleBoxFlat_863k2")
+theme_override_styles/normal = SubResource("StyleBoxFlat_mn4ff")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_y5plf")
 theme_override_styles/hover = ExtResource("3_a7rub")
 theme_override_styles/disabled = ExtResource("5_8kplt")
@@ -939,7 +945,7 @@ theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
 theme_override_colors/font_disabled_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("2_a7rub")
 theme_override_font_sizes/font_size = 20
-theme_override_styles/normal = SubResource("StyleBoxFlat_863k2")
+theme_override_styles/normal = SubResource("StyleBoxFlat_mn4ff")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_y5plf")
 theme_override_styles/hover = ExtResource("3_a7rub")
 theme_override_styles/disabled = ExtResource("5_8kplt")
@@ -1029,23 +1035,23 @@ label_settings = SubResource("LabelSettings_tfptk")
 [node name="AdvisorLabel" type="Label" parent="MainUI/LawUI" unique_id=1718979647]
 layout_mode = 0
 offset_left = 165.0
-offset_top = 397.0
+offset_top = 372.0
 offset_right = 227.0
-offset_bottom = 429.29166
+offset_bottom = 404.29166
 tooltip_text = "empire's advisor that benefits the empire"
 text = "Advisor"
 label_settings = SubResource("LabelSettings_b7fts")
 
 [node name="HBoxContainer2" type="HBoxContainer" parent="MainUI/LawUI" unique_id=1095108171]
 layout_mode = 0
-offset_left = 44.0
-offset_top = 438.0
-offset_right = 352.0
-offset_bottom = 558.0
+offset_left = 26.0
+offset_top = 406.0
+offset_right = 367.0
+offset_bottom = 554.0
 tooltip_text = "empire's advisor that benefits the empire"
 
 [node name="Panel" type="Panel" parent="MainUI/LawUI/HBoxContainer2" unique_id=853011007]
-custom_minimum_size = Vector2(100, 120)
+custom_minimum_size = Vector2(111, 147.435)
 layout_mode = 2
 tooltip_text = "empire's advisor that benefits the empire"
 theme_override_styles/panel = ExtResource("3_8wxc5")
@@ -1053,9 +1059,10 @@ theme_override_styles/panel = ExtResource("3_8wxc5")
 [node name="Button" type="Button" parent="MainUI/LawUI/HBoxContainer2/Panel" unique_id=542262885]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 0
-offset_top = 82.0
-offset_right = 100.0
-offset_bottom = 119.0
+offset_left = 4.0
+offset_top = 106.0
+offset_right = 107.0
+offset_bottom = 143.0
 tooltip_text = "empire's advisor that benefits the empire"
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
@@ -1071,24 +1078,26 @@ text = "Empty"
 
 [node name="InfoLabel" type="Label" parent="MainUI/LawUI/HBoxContainer2/Panel" unique_id=153203522]
 layout_mode = 0
-offset_top = 5.0
-offset_right = 100.0
-offset_bottom = 81.0
+offset_left = 4.0
+offset_top = 7.0
+offset_right = 107.0
+offset_bottom = 106.0
 tooltip_text = "empire's advisor that benefits the empire"
 label_settings = SubResource("LabelSettings_agxn6")
 
-[node name="Panel2" type="Panel" parent="MainUI/LawUI/HBoxContainer2" unique_id=1409243302]
-custom_minimum_size = Vector2(100, 120)
+[node name="Panel2" type="Panel" parent="MainUI/LawUI/HBoxContainer2" unique_id=1796972932]
+custom_minimum_size = Vector2(111, 147.435)
 layout_mode = 2
 tooltip_text = "empire's advisor that benefits the empire"
 theme_override_styles/panel = ExtResource("3_8wxc5")
 
-[node name="Button" type="Button" parent="MainUI/LawUI/HBoxContainer2/Panel2" unique_id=1326765679]
+[node name="Button" type="Button" parent="MainUI/LawUI/HBoxContainer2/Panel2" unique_id=1454274038]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 0
-offset_top = 82.0
-offset_right = 100.0
-offset_bottom = 119.0
+offset_left = 4.0
+offset_top = 106.0
+offset_right = 107.0
+offset_bottom = 143.0
 tooltip_text = "empire's advisor that benefits the empire"
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
@@ -1102,26 +1111,28 @@ theme_override_styles/hover = ExtResource("3_a7rub")
 theme_override_styles/disabled = ExtResource("5_8kplt")
 text = "Empty"
 
-[node name="InfoLabel" type="Label" parent="MainUI/LawUI/HBoxContainer2/Panel2" unique_id=1844679806]
+[node name="InfoLabel" type="Label" parent="MainUI/LawUI/HBoxContainer2/Panel2" unique_id=1893889018]
 layout_mode = 0
-offset_top = 5.0
-offset_right = 100.0
-offset_bottom = 81.0
+offset_left = 4.0
+offset_top = 7.0
+offset_right = 107.0
+offset_bottom = 106.0
 tooltip_text = "empire's advisor that benefits the empire"
 label_settings = SubResource("LabelSettings_agxn6")
 
-[node name="Panel3" type="Panel" parent="MainUI/LawUI/HBoxContainer2" unique_id=22067532]
-custom_minimum_size = Vector2(100, 120)
+[node name="Panel3" type="Panel" parent="MainUI/LawUI/HBoxContainer2" unique_id=262847458]
+custom_minimum_size = Vector2(111, 147.435)
 layout_mode = 2
 tooltip_text = "empire's advisor that benefits the empire"
 theme_override_styles/panel = ExtResource("3_8wxc5")
 
-[node name="Button" type="Button" parent="MainUI/LawUI/HBoxContainer2/Panel3" unique_id=690249411]
+[node name="Button" type="Button" parent="MainUI/LawUI/HBoxContainer2/Panel3" unique_id=314836257]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 0
-offset_top = 82.0
-offset_right = 100.0
-offset_bottom = 119.0
+offset_left = 4.0
+offset_top = 106.0
+offset_right = 107.0
+offset_bottom = 143.0
 tooltip_text = "empire's advisor that benefits the empire"
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
@@ -1135,11 +1146,12 @@ theme_override_styles/hover = ExtResource("3_a7rub")
 theme_override_styles/disabled = ExtResource("5_8kplt")
 text = "Empty"
 
-[node name="InfoLabel" type="Label" parent="MainUI/LawUI/HBoxContainer2/Panel3" unique_id=1175470120]
+[node name="InfoLabel" type="Label" parent="MainUI/LawUI/HBoxContainer2/Panel3" unique_id=1657981966]
 layout_mode = 0
-offset_top = 5.0
-offset_right = 100.0
-offset_bottom = 81.0
+offset_left = 4.0
+offset_top = 7.0
+offset_right = 107.0
+offset_bottom = 106.0
 tooltip_text = "empire's advisor that benefits the empire"
 label_settings = SubResource("LabelSettings_agxn6")
 
@@ -1147,9 +1159,9 @@ label_settings = SubResource("LabelSettings_agxn6")
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 0
 offset_left = 148.0
-offset_top = 568.0
+offset_top = 564.0
 offset_right = 248.0
-offset_bottom = 606.0
+offset_bottom = 602.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
 theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
@@ -2207,6 +2219,7 @@ offset_bottom = 198.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_k0c2n")
 
 [node name="AdvisorUI" type="Panel" parent="MainUI" unique_id=1107612450]
+visible = false
 z_index = 3
 offset_left = 102.0
 offset_top = 173.0
@@ -2239,7 +2252,7 @@ offset_left = 11.0
 offset_top = 41.0
 offset_right = 482.0
 offset_bottom = 324.0
-columns = 4
+columns = 3
 
 [node name="AdvisorTemplate" type="Panel" parent="MainUI/AdvisorUI/GridContainer" unique_id=971885222]
 visible = false
@@ -2518,7 +2531,7 @@ self_modulate = Color(1, 1, 1, 0.45882353)
 z_index = 3
 offset_right = 1152.0
 offset_bottom = 648.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_mn4ff")
+theme_override_styles/panel = SubResource("StyleBoxFlat_66cgr")
 
 [node name="RestartButton" type="Button" parent="MainUI/WinLoseUI" unique_id=456964855]
 custom_minimum_size = Vector2(0, 30)
