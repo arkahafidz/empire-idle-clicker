@@ -293,6 +293,9 @@ const milestones: Dictionary = {
 }
 
 # REVOLT
+var revolt_active: bool = false
+var revolt_battle_progress: float = 50.0
+var revolt_enemy_size: float = 0.0
 var revolt_buffer_cd: float = 60.0
 var revolt_data: Dictionary = {
 	1: {
@@ -305,9 +308,8 @@ the military are willing to help us.",
 	},
 	2: {
 		"text": "the people decides to revolt and take down our government.
-the military are willing to help us.", 
+the military are not willing to help us", 
 		"options": [
-			{"label": "supress them down"},
 			{"label": "surrender (you'll lose)"}
 		]
 	}
@@ -759,6 +761,24 @@ func convert_prod_reso() -> bool:
 	production_points = 0.0
 	ui_changed.emit()
 	return true
+	
+# REVOLT LOGIC
+func start_revolt_battle() -> void:
+	revolt_active = true
+	revolt_battle_progress = 50.0
+	revolt_enemy_size = maxf(10.0, military_size * 0.8)
+	ui_changed.emit()
+	
+func tick_revolt() -> String:
+	var empire_power: float = maxf(1.0, military_size)
+	var ratio: float = empire_power / (empire_power + revolt_enemy_size)
+	var shift: float = (ratio - 0.5) * 30.0
+	revolt_battle_progress = clampf(revolt_battle_progress + shift, 0.0, 100.0)
+	
+	if revolt_battle_progress >= 100.0:
+		revolt_active = false
+		return "win"
+	return "idk"
 	
 # DANGER ZONE :3
 func reset_the_whole_game() -> void:

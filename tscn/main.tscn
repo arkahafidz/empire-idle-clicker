@@ -260,6 +260,25 @@ font = ExtResource("2_a7rub")
 font_size = 50
 font_color = Color(0, 0, 0, 1)
 
+[sub_resource type="LabelSettings" id="LabelSettings_qjce3"]
+font = ExtResource("2_a7rub")
+font_size = 30
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a5dkx"]
+bg_color = Color(0.4862745, 0, 0, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_moqmh"]
+bg_color = Color(0, 0.52156866, 0, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
 [sub_resource type="LabelSettings" id="LabelSettings_ydd80"]
 font = ExtResource("2_a7rub")
 font_size = 30
@@ -2757,6 +2776,7 @@ theme_override_styles/hover = ExtResource("3_a7rub")
 text = "Option"
 
 [node name="RevoltUI" type="Panel" parent="MainUI" unique_id=179541130]
+visible = false
 z_index = 3
 offset_left = 102.0
 offset_top = 173.0
@@ -2806,6 +2826,45 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_863k2")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_y5plf")
 theme_override_styles/hover = ExtResource("3_a7rub")
 text = "surrender (you'll lose)"
+
+[node name="RevoltOngoingUI" type="Panel" parent="MainUI" unique_id=1135926361]
+z_index = 3
+offset_left = 102.0
+offset_top = 173.0
+offset_right = 597.7143
+offset_bottom = 520.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_8wxc5")
+
+[node name="MilitarySide" type="Label" parent="MainUI/RevoltOngoingUI" unique_id=1490514943]
+layout_mode = 0
+offset_left = 36.0
+offset_top = 52.0
+offset_right = 118.0
+offset_bottom = 90.75
+text = "Military"
+label_settings = SubResource("LabelSettings_qjce3")
+
+[node name="PeopleSide" type="Label" parent="MainUI/RevoltOngoingUI" unique_id=1542529516]
+layout_mode = 0
+offset_left = 378.0
+offset_top = 52.0
+offset_right = 438.0
+offset_bottom = 90.75
+text = "People"
+label_settings = SubResource("LabelSettings_qjce3")
+
+[node name="BattleProgress" type="ProgressBar" parent="MainUI/RevoltOngoingUI" unique_id=1906029778]
+z_index = 3
+layout_mode = 0
+offset_left = 32.0
+offset_top = 94.0
+offset_right = 449.0
+offset_bottom = 109.0
+tooltip_text = "work combo decay"
+theme_override_styles/background = SubResource("StyleBoxFlat_a5dkx")
+theme_override_styles/fill = SubResource("StyleBoxFlat_moqmh")
+value = 50.0
+show_percentage = false
 
 [node name="SettingsUI" type="Panel" parent="MainUI" unique_id=1707003212]
 visible = false

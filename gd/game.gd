@@ -218,6 +218,8 @@ var upgrades_cards: Dictionary = {}
 	$RevoltUI/VBoxContainer/Option1,
 	$RevoltUI/VBoxContainer/Option2,
 ]
+@onready var revolt_ongoing: Panel = $RevoltOngoingUI
+@onready var battle_progress: ProgressBar = $RevoltOngoingUI/BattleProgress
 
 # SOUNDS
 @onready var asp: AudioStreamPlayer = $"../AudioStreamPlayer"
@@ -281,6 +283,9 @@ func _ready() -> void:
 		
 	for a in range(option_buttons.size()):
 		option_buttons[a].pressed.connect(option_triggered.bind(a))
+		
+	for a in range(revolt_options.size()):
+		revolt_options[a].pressed.connect(r_option_triggered.bind(a))
 		
 	for a in range(law_advisor_slot.size()):
 		law_advisor_slot[a].pressed.connect(fire_advisor.bind(a))
@@ -1338,4 +1343,15 @@ func r_option_triggered(choice: int) -> void:
 	
 	revolt_panel.visible = false
 	if choice == 0:
-		Events.
+		Events.game_running = true
+	if choice == 1:
+		Events.game_running = false
+		game_lose = true
+		winlose_label.text = "You lose"
+		winlose_panel.visible = true
+	refresh_all_ui()
+		
+func open_revolt_battle() -> void:
+	Events.start_revolt_battle()
+	
+		
