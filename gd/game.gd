@@ -13,6 +13,7 @@ extends CanvasLayer
 	$WorkUI/ChangePanel/VBoxContainer/Action1,
 	$WorkUI/ChangePanel/VBoxContainer/Action2
 ]
+@onready var change_work_button: Button = $WorkUI/ChangeButton
 
 var production_buttons: Dictionary = {}
 @onready var production_panel: Panel = $ProductionUI
@@ -218,6 +219,7 @@ var milestone_cards: Dictionary = {}
 var upgrades_cards: Dictionary = {}
 @onready var upgrade_templates: Panel = $UpgradeUI/VBoxContainer/UpgradeTemplate
 @onready var upgrade_lists: VBoxContainer = $UpgradeUI/VBoxContainer
+@onready var upgrade_circle: Panel = $NavigationUI/UpgradeCircle
 
 # MILITARY
 @onready var recruit_button: Button = $MilitaryUI/RecruitButton
@@ -258,6 +260,7 @@ var upgrades_cards: Dictionary = {}
 @onready var open_internal: Button = $InternalButton
 @onready var close_internal: Button = $InternalUI/CloseButton
 @onready var internal_info_label: Label = $InternalUI/InfoLabel
+@onready var internal_circle: Panel = $InternalCircle
 
 @onready var internal_public_label: Label = $InternalUI/PublicLabel
 @onready var internal_military_label: Label = $InternalUI/MilitaryLabel
@@ -311,6 +314,9 @@ var bgm_bus: int
 
 # MILESTONE
 var current_focus: String = ""
+
+# UPGRADE
+var any_can_upgrade: bool = false
 
 func _ready() -> void:
 	sfx_bus = AudioServer.get_bus_index("SFX")
@@ -409,6 +415,9 @@ func _ready() -> void:
 	close_internal.pressed.connect(func() -> void: 
 		internal_panel.visible = false
 		)
+	change_work_button.pressed.connect(func() -> void: 
+		change_panel.visible = true
+		)
 		
 	restart_button.pressed.connect(restart)
 	pause_button.pressed.connect(play_pause)
@@ -419,6 +428,7 @@ func _ready() -> void:
 	setup_tax_buttos()
 	setup_military_buttons()
 	setup_government_buttons()
+	setup_change_buttons()
 	dynamic_miletstone_ui()
 	dynamic_upgrades_ui()
 	dynamic_production_ui()
@@ -588,9 +598,13 @@ func refresh_all_ui() -> void:
 			if can_afford == true:
 				ui["cost"].text = "Cost: $" + Events.format_number(cost)
 				ui["btn"].text = "Upgrade"
+				any_can_upgrade = true
 			else:
 				ui["cost"].text = "Cost: $" + Events.format_number(cost)
 				ui["btn"].text = "not enough"
+				any_can_upgrade = false
+				
+		upgrade_circle.visible = any_can_upgrade
 			
 		for id in p_upgrades_cards:
 			var u: Dictionary = Events.prestige_upgrades[id]
@@ -707,6 +721,7 @@ func refresh_all_ui() -> void:
 		sync_tax_buttons()
 		sync_military_buttons()
 		sync_government_buttons()
+		sync_work_mode_ui()
 		set_internal_label()
 		apply_resources()
 		
@@ -850,7 +865,9 @@ func setup_change_buttons() -> void:
 		btn.toggle_mode = true
 		btn.pressed.connect(func() -> void:
 			Events.set_work_mode(mode)
+			change_panel.visible = false
 			)
+	sync_work_mode_ui()
 	
 # SYNC LOGIC
 func sync_nav_buttons() -> void:
@@ -975,7 +992,6 @@ func sync_work_mode_ui() -> void:
 			else:
 				work_button.text = "no research"
 				work_button.disabled = true
-			
 		
 # PANEL LOGIC
 func toggle_panel(key: String) -> void:
@@ -1640,7 +1656,11 @@ func i_option_triggered(choice: int) -> void:
 func set_internal_label() -> void:
 	var id: Array[int] = Events.get_internal_id()
 	var texts: Array[String] = []
+	if id.has(2) or id.has(3) or id.has(4):
+		internal_circle.visible = true
+	else:
+		internal_circle.visible = false
 	for text in id:
 		var data: Dictionary = Events.internal_data[text]
 		texts.append(str(data.get("text", "")))
-	internal_info_label.text = str(texts)
+	internal_info_label.text = "\n".join(texts)

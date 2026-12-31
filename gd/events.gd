@@ -483,10 +483,12 @@ func get_internal_id() -> Array[int]:
 	var texts: Array[int] = []
 	if stability <= 25.0:
 		texts.append(2)
-	elif get_military_satisfaction() <= 30.0:
+	if get_military_satisfaction() <= 30.0:
 		texts.append(3)
-	elif get_government_satisfaction() <= 30.0:
+	if get_government_satisfaction() <= 30.0:
 		texts.append(4)
+	if texts.is_empty():
+		texts.append(1)
 	return texts
 	
 # UPGRADES LOGIC
