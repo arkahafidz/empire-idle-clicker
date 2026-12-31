@@ -110,6 +110,12 @@ var p_upgrades_cards: Dictionary = {}
 	$LawUI/HBoxContainer3/Military3
 ]
 
+@onready var government_buttons: Array[Button] = [
+	$LawUI/HBoxContainer4/Government1,
+	$LawUI/HBoxContainer4/Government2,
+	$LawUI/HBoxContainer4/Government3
+]
+
 var advisor_cards: Dictionary = {}
 @onready var advisor_lists: GridContainer = $AdvisorUI/GridContainer
 @onready var advisor_template: Panel = $AdvisorUI/GridContainer/AdvisorTemplate
@@ -310,6 +316,9 @@ func _ready() -> void:
 	for a in range(revolt_options.size()):
 		revolt_options[a].pressed.connect(r_option_triggered.bind(a))
 		
+	for a in range(coup_options.size()):
+		coup_options[a].pressed.connect(c_option_triggered.bind(a))
+		
 	for a in range(law_advisor_slot.size()):
 		law_advisor_slot[a].pressed.connect(fire_advisor.bind(a))
 		
@@ -389,6 +398,7 @@ func _ready() -> void:
 	Events.ui_changed.connect(refresh_all_ui)
 	setup_tax_buttos()
 	setup_military_buttons()
+	setup_government_buttons()
 	dynamic_miletstone_ui()
 	dynamic_upgrades_ui()
 	dynamic_production_ui()
@@ -429,6 +439,7 @@ func _physics_process(delta: float) -> void:
 		
 	tick_cd += delta
 	Events.revolt_buffer_cd -= delta
+	Events.coup_buffer_cd -= delta
 	if tick_cd >= 1.0:
 		var ips: float = Events.get_ips()
 		tick_cd = 0.0
@@ -466,6 +477,11 @@ func _physics_process(delta: float) -> void:
 			var a: int = randi_range(1, 5)
 			if a == 1:
 				trigger_revolt()
+		if Events.get_military_satisfaction() <= 25 and Events.coup_buffer_cd <= 0.0:
+			Events.coup_buffer_cd = 0.0
+			var a: int = randi_range(1, 10)
+			if a == 1:
+				trigger_coup()
 		refresh_all_ui()
 
 	selfwork_space_cd -= delta
@@ -659,6 +675,9 @@ func refresh_all_ui() -> void:
 		check_milestones()
 		sync_focused_milestone()
 		sync_law_advisor_slot()
+		sync_tax_buttons()
+		sync_military_buttons()
+		sync_government_buttons()
 		apply_resources()
 		
 # WORK LOGIC
@@ -749,6 +768,18 @@ func setup_tax_buttos() -> void:
 			)
 	sync_tax_buttons()
 	
+func setup_government_buttons() -> void:
+	var lvls = [Events.governemnt_level.low, Events.governemnt_level.medium, Events.governemnt_level.high]
+	for a in range(government_buttons.size()):
+		var btn: Button = government_buttons[a]
+		var lvl: Events.governemnt_level = lvls[a]
+		btn.toggle_mode = true
+		btn.pressed.connect(func() -> void:
+			Events.set_government_level(lvl)
+			sync_government_buttons()
+			)
+	sync_government_buttons()
+	
 # SYNC LOGIC
 func sync_nav_buttons() -> void:
 	for key in nav_buttons:
@@ -781,6 +812,24 @@ func sync_military_buttons() -> void:
 		var btn: Button = military_buttons[a]
 		var is_active = (lvls[a] == Events.current_military)
 		var is_adj: bool = (absi(lvls[a] - Events.current_military) == 1)
+		btn.set_pressed_no_signal(is_active)
+		btn.disabled = is_active
+		
+		if is_active == true:
+			btn.text = name[a]
+		elif is_adj == false:
+			btn.text = name[a] + "🔒"
+		else: 
+			btn.text = name[a]
+			
+func sync_government_buttons() -> void:
+	var lvls = [Events.governemnt_level.low, Events.governemnt_level.medium, Events.governemnt_level.high]
+	var name: Array[String] = ["low", "medium", "high"]
+	
+	for a in range(government_buttons.size()):
+		var btn: Button = government_buttons[a]
+		var is_active = (lvls[a] == Events.current_government)
+		var is_adj: bool = (absi(lvls[a] - Events.current_government) == 1)
 		btn.set_pressed_no_signal(is_active)
 		btn.disabled = is_active
 		
@@ -1442,8 +1491,10 @@ func c_option_triggered(choice: int) -> void:
 	var action: String = str(opts[choice].get("action", ""))
 	coup_panel.visible = false
 	Events.current_coup_id = 0
-	if action == "battle":
+	if action == "pay":
 		Events.game_running = true
+		Events.current_military = Events.military_level.medium
+		coup_panel.visible = false
 	if action == "lose":
 		Events.game_running = false
 		game_lose = true

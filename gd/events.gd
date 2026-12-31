@@ -5,6 +5,7 @@ signal ui_changed
 # LEVELS
 enum tax_level { low, medium, high}
 enum military_level {low, medium, high}
+enum governemnt_level {low, medium, high}
 
 # STATS
 var political_power: float = 100.0
@@ -109,6 +110,7 @@ var prestige_upgrades: Dictionary = {
 # LAW
 var current_tax: tax_level = tax_level.high
 var current_military: military_level = military_level.medium
+var current_government: governemnt_level = governemnt_level.medium
 var hired_advisors: Array[String] = []
 
 const tax_conf: Dictionary = {
@@ -327,6 +329,7 @@ the military are likely willing to help us",
 
 # COUP
 var current_coup_id: int = 0
+var coup_buffer_cd: float = 0.0
 var coup_data: Dictionary = {
 	1: {
 		"text": "the military are upset with our action.
@@ -337,6 +340,7 @@ the only solution is pay them and enact medium military control law",
 		]
 	}
 }
+# GOVERNMENT
 
 # GET LOGIC
 func get_cps() -> float:
@@ -419,6 +423,15 @@ func get_military_satisfaction() -> float:
 	elif current_military == military_level.medium:
 		return 50.0
 	elif current_military == military_level.low:
+		return 20.0
+	return 0.0
+	
+func get_government_satisfaction() -> float:
+	if current_government == governemnt_level.high:
+		return 90.0
+	elif current_government == governemnt_level.medium:
+		return 50.0
+	elif current_government == governemnt_level.low:
 		return 20.0
 	return 0.0
 	
@@ -621,6 +634,17 @@ func set_military_level(lvl: military_level) -> void:
 		return
 	political_power -= 3.0
 	current_military = lvl
+	ui_changed.emit()
+	
+func set_government_level(lvl: governemnt_level) -> void:
+	if current_government == lvl:
+		return
+	if absi(lvl - current_government) != 1:
+		return
+	if political_power <= 3.0:
+		return
+	political_power -= 3.0
+	current_government = lvl
 	ui_changed.emit()
 
 # FOCUS TREE LOGIC
