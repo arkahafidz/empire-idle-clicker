@@ -239,15 +239,26 @@ var upgrades_cards: Dictionary = {}
 	$CoupUI/VBoxContainer/Option2,
 ]
 
+# IMPEACH
+@onready var impeach_panel: Panel = $CoupUI
+@onready var impeach_label: Label = $CoupUI/Label
+@onready var impeach_options: Array[Button] = [
+	$ImpeachUI/VBoxContainer/Option1,
+	$ImpeachUI/VBoxContainer/Option2,
+]
+
 # INTERNAL
 @onready var internal_panel: Panel = $InternalUI
 @onready var open_internal: Button = $InternalButton
 @onready var close_internal: Button = $InternalUI/CloseButton
+@onready var internal_info_label: Label = $InternalUI/InfoLabel
 
 @onready var internal_public_label: Label = $InternalUI/PublicLabel
 @onready var internal_military_label: Label = $InternalUI/MilitaryLabel
 @onready var internal_public_progress: ProgressBar = $InternalUI/PublicProgress
 @onready var internal_military_progress: ProgressBar = $InternalUI/MilitaryProgress
+@onready var internal_government_label: Label = $InternalUI/GovernmentLabel
+@onready var internal_government_progress: ProgressBar = $InternalUI/GovernmentProgress
 
 # SOUNDS
 @onready var asp: AudioStreamPlayer = $"../AudioStreamPlayer"
@@ -440,6 +451,7 @@ func _physics_process(delta: float) -> void:
 	tick_cd += delta
 	Events.revolt_buffer_cd -= delta
 	Events.coup_buffer_cd -= delta
+	Events.impeach_buffer_cd -= delta
 	if tick_cd >= 1.0:
 		var ips: float = Events.get_ips()
 		tick_cd = 0.0
@@ -482,6 +494,11 @@ func _physics_process(delta: float) -> void:
 			var a: int = randi_range(1, 10)
 			if a == 1:
 				trigger_coup()
+		if Events.get_government_satisfaction() <= 25 and Events.impeach_buffer_cd <= 0.0:
+			Events.impeach_buffer_cd = 0.0
+			var a: int = randi_range(1, 10)
+			if a == 1:
+				trigger_impeachment()
 		refresh_all_ui()
 
 	selfwork_space_cd -= delta
@@ -541,6 +558,8 @@ func refresh_all_ui() -> void:
 		internal_public_progress.value = Events.stability
 		internal_military_label.text = "military satisfaction: " + str(Events.get_military_satisfaction()) + "%"
 		internal_military_progress.value = Events.get_military_satisfaction()
+		internal_government_label.text = "government satisfaction: " + str(Events.get_government_satisfaction()) + "%"
+		internal_government_progress.value = Events.get_government_satisfaction()
 		
 		if Events.treasury >= 3.0:
 			infolabel_stab_one.text = "Cost: $" + str(stabilize_cost)
@@ -678,6 +697,7 @@ func refresh_all_ui() -> void:
 		sync_tax_buttons()
 		sync_military_buttons()
 		sync_government_buttons()
+		set_internal_label()
 		apply_resources()
 		
 # WORK LOGIC
@@ -1501,3 +1521,50 @@ func c_option_triggered(choice: int) -> void:
 		winlose_label.text = "You lose"
 		winlose_panel.visible = true
 	refresh_all_ui()
+
+# IMPEACHMENT LOGIC
+func trigger_impeachment() -> void:
+	var id: int = Events.get_impeach_id()
+	Events.current_impeach_id = id
+	var data: Dictionary = Events.impeach_data[id]
+	impeach_label.text = str(data.get("text", ""))
+	
+	var opts: Array = data.get("options", [])
+	for a in range(impeach_options.size()):
+		var has_opt: bool = a < opts.size()
+		impeach_options[a].visible = has_opt
+		if has_opt == true:
+			impeach_options[a].text = str(opts[a].get("label", ""))
+			
+	impeach_panel.visible = true
+	Events.game_running = false
+	
+func i_option_triggered(choice: int) -> void:
+	if Events.game_running == false:
+		pause_button.text = "⏸"
+	elif Events.game_running == true:
+		pause_button.text = "▶ \n paused"
+	
+	var opts: Array = Events.impeach_data[Events.current_impeach_id].get("options", [])
+	var action: String = str(opts[choice].get("action", ""))
+	impeach_panel.visible = false
+	Events.current_impeach_id = 0
+	if action == "pay":
+		Events.game_running = true
+		Events.current_government = Events.governemnt_level.medium
+		impeach_panel.visible = false
+	if action == "lose":
+		Events.game_running = false
+		game_lose = true
+		winlose_label.text = "You lose"
+		winlose_panel.visible = true
+	refresh_all_ui()
+
+# INTERNAL LOGIC
+func set_internal_label() -> void:
+	var id: Array[int] = Events.get_internal_id()
+	var texts: Array[String] = []
+	for text in id:
+		var data: Dictionary = Events.internal_data[text]
+		texts.append(str(data.get("text", "")))
+	internal_info_label.text = str(texts)

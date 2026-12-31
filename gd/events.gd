@@ -341,6 +341,34 @@ the only solution is pay them and enact medium military control law",
 	}
 }
 # GOVERNMENT
+var current_impeach_id: int = 0
+var impeach_buffer_cd: float = 0.0
+var impeach_data: Dictionary = {
+	1: {
+		"text": "the parliament are upset with our action.
+the only solution is pay them and enact medium government spending law", 
+		"options": [
+			{"label": "pay them", "action": "pay"},
+			{"label": "surrender (you'll lose)", "action": "lose"}
+		]
+	}
+}
+
+# INTERNAL
+var internal_data: Dictionary = {
+	1: {
+		"text": "your empire are not in critical situation"
+	},
+	2: {
+		"text": "your people are not happy"
+	},
+	3: {
+		"text": "your military are not happy"
+	},
+	4: {
+		"text": "your government are not happy"
+	}
+}
 
 # GET LOGIC
 func get_cps() -> float:
@@ -444,6 +472,19 @@ func get_revolt_id() -> int:
 	
 func get_coup_id() -> int:
 	return 1
+	
+func get_impeach_id() -> int:
+	return 1
+	
+func get_internal_id() -> Array[int]:
+	var texts: Array[int] = []
+	if stability <= 25.0:
+		texts.append(2)
+	elif get_military_satisfaction() <= 30.0:
+		texts.append(3)
+	elif get_government_satisfaction() <= 30.0:
+		texts.append(4)
+	return texts
 	
 # UPGRADES LOGIC
 func buy_prestige_upgrade(id: String) -> bool:

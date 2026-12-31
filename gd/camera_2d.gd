@@ -17,7 +17,7 @@ func _process(delta: float) -> void:
 	zoom = zoom.lerp(Vector2.ONE * zoom_level, tw)
 	
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventMouseButton:	
+	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_WHEEL_UP and event.pressed:
 			zoom_toward_mouse(zoom_step)
 		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN and event.pressed:
