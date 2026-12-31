@@ -225,6 +225,24 @@ var upgrades_cards: Dictionary = {}
 @onready var military_number_label: Label = $RevoltOngoingUI/MilitaryNumber
 @onready var people_number_label: Label = $RevoltOngoingUI/PeopleNumber
 
+# COUP
+@onready var coup_panel: Panel = $CoupUI
+@onready var coup_label: Label = $CoupUI/Label
+@onready var coup_options: Array[Button] = [
+	$CoupUI/VBoxContainer/Option1,
+	$CoupUI/VBoxContainer/Option2,
+]
+
+# INTERNAL
+@onready var internal_panel: Panel = $InternalUI
+@onready var open_internal: Button = $InternalButton
+@onready var close_internal: Button = $InternalUI/CloseButton
+
+@onready var internal_public_label: Label = $InternalUI/PublicLabel
+@onready var internal_military_label: Label = $InternalUI/MilitaryLabel
+@onready var internal_public_progress: ProgressBar = $InternalUI/PublicProgress
+@onready var internal_military_progress: ProgressBar = $InternalUI/MilitaryProgress
+
 # SOUNDS
 @onready var asp: AudioStreamPlayer = $"../AudioStreamPlayer"
 @onready var pickaxe_sfx: AudioStream = preload("res://sfx/floraphonic-metal-hit-73-193332.mp3")
@@ -355,6 +373,12 @@ func _ready() -> void:
 		)
 	close_credit.pressed.connect(func() -> void: 
 		credit_panel.visible = false
+		)
+	open_internal.pressed.connect(func() -> void: 
+		internal_panel.visible = true
+		)
+	close_internal.pressed.connect(func() -> void: 
+		internal_panel.visible = false
 		)
 		
 	restart_button.pressed.connect(restart)
@@ -497,6 +521,10 @@ func refresh_all_ui() -> void:
 		military_cost_ph.text = "$" + Events.format_number(Events.get_military_cost_ps()) + "/s"
 		recruit_button.text = "recruit \n$" + Events.format_number(Events.get_military_cost())
 		military_satisfaction.value = Events.get_military_satisfaction()
+		internal_public_label.text = "public satisfaction: " + str(Events.stability) + "%"
+		internal_public_progress.value = Events.stability
+		internal_military_label.text = "military satisfaction: " + str(Events.get_military_satisfaction()) + "%"
+		internal_military_progress.value = Events.get_military_satisfaction()
 		
 		if Events.treasury >= 3.0:
 			infolabel_stab_one.text = "Cost: $" + str(stabilize_cost)
@@ -1386,3 +1414,39 @@ func open_revolt_battle() -> void:
 	Events.start_revolt_battle()
 	battle_progress.value = Events.revolt_battle_progress
 	revolt_ongoing.visible = true
+
+# COUP LOGIC
+func trigger_coup() -> void:
+	var id: int = Events.get_coup_id()
+	Events.current_coup_id = id
+	var data: Dictionary = Events.coup_data[id]
+	coup_label.text = str(data.get("text", ""))
+	
+	var opts: Array = data.get("options", [])
+	for a in range(coup_options.size()):
+		var has_opt: bool = a < opts.size()
+		coup_options[a].visible = has_opt
+		if has_opt == true:
+			coup_options[a].text = str(opts[a].get("label", ""))
+			
+	coup_panel.visible = true
+	Events.game_running = false
+	
+func c_option_triggered(choice: int) -> void:
+	if Events.game_running == false:
+		pause_button.text = "⏸"
+	elif Events.game_running == true:
+		pause_button.text = "▶ \n paused"
+	
+	var opts: Array = Events.coup_data[Events.current_coup_id].get("options", [])
+	var action: String = str(opts[choice].get("action", ""))
+	coup_panel.visible = false
+	Events.current_coup_id = 0
+	if action == "battle":
+		Events.game_running = true
+	if action == "lose":
+		Events.game_running = false
+		game_lose = true
+		winlose_label.text = "You lose"
+		winlose_panel.visible = true
+	refresh_all_ui()

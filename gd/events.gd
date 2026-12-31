@@ -325,6 +325,19 @@ the military are likely willing to help us",
 	}
 }
 
+# COUP
+var current_coup_id: int = 0
+var coup_data: Dictionary = {
+	1: {
+		"text": "the military are upset with our action.
+the only solution is pay them and enact medium military control law", 
+		"options": [
+			{"label": "pay them", "action": "pay"},
+			{"label": "surrender (you'll lose)", "action": "lose"}
+		]
+	}
+}
+
 # GET LOGIC
 func get_cps() -> float:
 	var base: float = 1 + upgrades["ui1"]["qty"] * upgrades["ui1"]["effect"]
@@ -415,6 +428,9 @@ func get_revolt_id() -> int:
 	elif get_military_satisfaction() <= 30.0:
 		return 2
 	return 3
+	
+func get_coup_id() -> int:
+	return 1
 	
 # UPGRADES LOGIC
 func buy_prestige_upgrade(id: String) -> bool:
