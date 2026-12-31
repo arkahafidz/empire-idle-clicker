@@ -8,13 +8,30 @@ var zoom_level: float = 1.0
 var is_panning: bool = false
 var last_mouse_pos: Vector2 = Vector2.ZERO
 
+var decay: float = 1.5
+var max_offset: Vector2 = Vector2(100, 50)
+var max_rotation: float = 0.1
+
+var trauma: float = 0.0
+
 func _ready() -> void:
 	zoom_level = clampf(zoom.x, min_zoom, max_zoom)
 	zoom = Vector2.ONE * zoom_level
+	Events.camera_shake_triggered.connect(add_trauma)
 	
 func _process(delta: float) -> void:
 	var tw: float = 1.0 - exp(-5 * delta)
 	zoom = zoom.lerp(Vector2.ONE * zoom_level, tw)
+	
+	if trauma > 0.0:
+		trauma = max(trauma - decay * delta, 0.0)
+		var shake: float = trauma * trauma
+		offset.x = max_offset.x * shake * randf_range(-1.0, 1.0)
+		offset.y = max_offset.y * shake * randf_range(-1.0, 1.0)
+		rotation = max_rotation * shake * randf_range(-1.0, 1.0)
+	else:
+		offset = Vector2.ZERO
+		rotation = 0.0
 	
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
@@ -42,3 +59,6 @@ func zoom_toward_mouse(f: float) -> void:
 	var anchorr: Vector2 = mouse_screen - viewport_size * 0.5
 	
 	position += anchorr * (1.0 / old_z - 1.0 / zoom_level)
+	
+func add_trauma(amt: float) -> void:
+	trauma = clamp(trauma + amt, 0.0, 1.0)

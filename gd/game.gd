@@ -708,6 +708,7 @@ func selfwork() -> void:
 		swing_pickaxe()
 		spawn_pickaxe_particles()
 		Events.register_work_production()
+		Events.camera_shake_triggered.emit(0.25)
 		
 		var tween: Tween = create_tween()
 		tween.tween_property(work_button, "scale", Vector2(1.5, 1.5), 0.05)

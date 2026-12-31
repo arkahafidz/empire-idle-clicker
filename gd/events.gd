@@ -1,6 +1,7 @@
 extends Node
 
 signal ui_changed
+signal camera_shake_triggered(amt: float)
 
 # LEVELS
 enum tax_level { low, medium, high}
@@ -8,9 +9,9 @@ enum military_level {low, medium, high}
 enum governemnt_level {low, medium, high}
 
 # STATS
-var political_power: float = 100.0
+var political_power: float = 10.0
 var treasury: float = 0.0
-var stability: float = 25.0
+var stability: float = 50.0
 var prestige: int = 1
 var prestige_cost: float = 50000.0
 var prestige_points: int = 0
@@ -18,7 +19,7 @@ var population: int = 100
 var res_food: float = 500.0
 var res_water: float = 1000.0
 
-var military_size: float = 1000.0
+var military_size: float = 0.0
 var military_cost_base: float = 1.0
 var military_cost_recruit: float = military_cost_base * (treasury * 0.25)
 

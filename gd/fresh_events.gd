@@ -5,17 +5,22 @@ signal ui_changed
 # LEVELS
 enum tax_level { low, medium, high}
 enum military_level {low, medium, high}
+enum governemnt_level {low, medium, high}
 
 # STATS
-var political_power: float = 0.0
+var political_power: float = 10.0
 var treasury: float = 0.0
 var stability: float = 50.0
 var prestige: int = 1
 var prestige_cost: float = 50000.0
 var prestige_points: int = 0
 var population: int = 100
-var res_food: float = 100.0
-var res_water: float = 100.0
+var res_food: float = 500.0
+var res_water: float = 1000.0
+
+var military_size: float = 0.0
+var military_cost_base: float = 1.0
+var military_cost_recruit: float = military_cost_base * (treasury * 0.25)
 
 # OFFLINE
 const offline_min: float = 60.0
@@ -34,7 +39,8 @@ var selfwork_hit: bool = false
 
 var work_count: int = 0
 var production_points: float = 0.0
-var added_resource: int = 0
+var production_specialization: float = 0.0
+var added_resource: int = 1
 var resources: Dictionary = {
 	1: {
 		"name": "food",
@@ -51,6 +57,7 @@ var current_event_id: int = 0
 var incident_data: Dictionary = {
 	1: {
 		"text": "the famine haunts the empire", 
+		"weight": 66,
 		"options": [
 			{"label": "help", "effect": -0.4, "stability": 5.0},
 			{"label": "help but half", "effect": -0.55, "stability": 2.0},
@@ -59,6 +66,7 @@ var incident_data: Dictionary = {
 	},
 	2: {
 		"text": "sudden explosions within the empire", 
+		"weight": 33,
 		"options": [
 			{"label": "tackle the victims and repair the damages", "effect": -0.8, "stability": 15.0},
 			{"label": "repair the damages only", "effect": -0.5, "stability": 8.0},
@@ -67,6 +75,7 @@ var incident_data: Dictionary = {
 	},
 	3: {
 		"text": "the people wants our commitment", 
+		"weight": 11,
 		"options": [
 			{"label": "help them", "effect": -0.5, "stability": 11.0},
 			{"label": "tell them to wait", "effect": 0, "stability": 1.0},
@@ -94,13 +103,14 @@ var upgrades: Dictionary = {
 
 # PRESTIGE UPGRADES
 var prestige_upgrades: Dictionary = {
-	"p1": {"title": "2x CPS", "type": "cps_mult", "effect": 1.2, "cost": 1.0, "qty": 0, "costx": 2.0},
-	"p2": {"title": "2x IPS", "type": "ips_mult", "effect": 1.2, "cost": 1.0, "qty": 0, "costx": 2.0}
+	"p1": {"title": "2x CPS", "type": "cps_mult", "effect": 2.0, "cost": 1.0, "qty": 0, "costx": 2.0},
+	"p2": {"title": "2x IPS", "type": "ips_mult", "effect": 2.0, "cost": 1.0, "qty": 0, "costx": 2.0}
 }
 
 # LAW
-var current_tax: tax_level = tax_level.medium
+var current_tax: tax_level = tax_level.high
 var current_military: military_level = military_level.medium
+var current_government: governemnt_level = governemnt_level.medium
 var hired_advisors: Array[String] = []
 
 const tax_conf: Dictionary = {
@@ -130,18 +140,24 @@ const military_conf: Dictionary = {
 const advisors: Dictionary = {
 	"ad1": {
 		"name": "Anthonny",
+		"type": "economist",
+		"desc": "political power +5%",
 		"cost": 150,
 		"stab_ps": 0.1,
 		"pp_ps": 0.05
 	},
 	"ad2": {
 		"name": "John Sim",
+		"type": "economist",
+		"desc": "political power +5%",
 		"cost": 300,
 		"stab_ps": 0.3,
 		"pp_ps": 0.2
 	},
 	"ad3": {
 		"name": "Timothy",
+		"type": "economist",
+		"desc": "political power +5%",
 		"cost": 500,
 		"stab_ps": 0.6,
 		"pp_ps": 0.4
@@ -278,6 +294,82 @@ const milestones: Dictionary = {
 	}
 }
 
+# REVOLT
+var revolt_active: bool = true
+var revolt_battle_progress: float = 50.0
+var revolt_enemy_size: float = 0.0
+var revolt_enemy_size_last: float = 0.0
+var revolt_buffer_cd: float = 0.0
+var current_revolt_id: int = 0
+var revolt_data: Dictionary = {
+	1: {
+		"text": "the people decides to revolt and take down our government.
+the military are willing to help us.", 
+		"options": [
+			{"label": "supress them down", "action": "battle"},
+			{"label": "surrender (you'll lose)", "action": "lose"}
+		]
+	},
+	2: {
+		"text": "the people decides to revolt and take down our government.
+the military are not willing to help us", 
+		"options": [
+			{"label": "surrender (you'll lose)", "action": "lose"}
+		]
+	},
+	3: {
+		"text": "the people decides to revolt and take down our government.
+the military are likely willing to help us", 
+		"options": [
+			{"label": "supress them down", "action": "battle"},
+			{"label": "surrender (you'll lose)", "action": "lose"}
+		]
+	}
+}
+
+# COUP
+var current_coup_id: int = 0
+var coup_buffer_cd: float = 0.0
+var coup_data: Dictionary = {
+	1: {
+		"text": "the military are upset with our action.
+the only solution is pay them and enact medium military control law", 
+		"options": [
+			{"label": "pay them", "action": "pay"},
+			{"label": "surrender (you'll lose)", "action": "lose"}
+		]
+	}
+}
+# GOVERNMENT
+var current_impeach_id: int = 0
+var impeach_buffer_cd: float = 0.0
+var impeach_data: Dictionary = {
+	1: {
+		"text": "the parliament are upset with our action.
+the only solution is pay them and enact medium government spending law", 
+		"options": [
+			{"label": "pay them", "action": "pay"},
+			{"label": "surrender (you'll lose)", "action": "lose"}
+		]
+	}
+}
+
+# INTERNAL
+var internal_data: Dictionary = {
+	1: {
+		"text": "your empire are not in critical situation"
+	},
+	2: {
+		"text": "your people are not happy"
+	},
+	3: {
+		"text": "your military are not happy"
+	},
+	4: {
+		"text": "your government are not happy"
+	}
+}
+
 # GET LOGIC
 func get_cps() -> float:
 	var base: float = 1 + upgrades["ui1"]["qty"] * upgrades["ui1"]["effect"]
@@ -289,11 +381,12 @@ func get_cps() -> float:
 	
 func get_gross_income() -> float:
 	var base: int = upgrades["ui2"]["qty"] * upgrades["ui2"]["effect"]
+	var pop_bonus: float = float(get_population_growth()) * 2.0
 	var p_mult: float = float(prestige) * pow(prestige_upgrades["p2"]["effect"], prestige_upgrades["p2"]["qty"])
-	return round(base * p_mult)
+	return round((base + pop_bonus) * p_mult)
 	
 func get_income_mult() -> float:
-	var mult: float = stability_penalty() * get_tax_mult() * get_military_mult()
+	var mult: float = stability_penalty_economy() * get_tax_mult() * get_military_mult()
 	if has_tree("open_market"):
 		print("yess")
 		mult *= 1.1
@@ -330,6 +423,68 @@ func get_tax_mult() -> float:
 
 func get_military_mult() -> float:
 	return float(military_conf[current_military]["ips_mult"])
+	
+func get_population_growth() -> int:
+	var f_surplus: bool = res_food > population * 0.2
+	var w_surplus: bool = res_water > population * 0.2
+	if not f_surplus or not w_surplus:
+		return 0
+	
+	var growth: float = 1.0
+	if w_surplus == true:
+		growth += 0.5
+	if f_surplus == true:
+		growth += 0.5
+	if current_tax == tax_level.high:
+		growth *= 0.3
+	return maxi(0, int(round(growth)))
+	
+func get_military_cost() -> float:
+	return military_cost_base * (treasury * 0.25)
+	
+func get_military_cost_ps() -> float:
+	return (military_size * 0.05)
+	
+func get_military_satisfaction() -> float:
+	if current_military == military_level.high:
+		return 90.0
+	elif current_military == military_level.medium:
+		return 50.0
+	elif current_military == military_level.low:
+		return 20.0
+	return 0.0
+	
+func get_government_satisfaction() -> float:
+	if current_government == governemnt_level.high:
+		return 90.0
+	elif current_government == governemnt_level.medium:
+		return 50.0
+	elif current_government == governemnt_level.low:
+		return 20.0
+	return 0.0
+	
+func get_revolt_id() -> int:
+	if get_military_satisfaction() >= 60.0:
+		return 1
+	elif get_military_satisfaction() <= 30.0:
+		return 2
+	return 3
+	
+func get_coup_id() -> int:
+	return 1
+	
+func get_impeach_id() -> int:
+	return 1
+	
+func get_internal_id() -> Array[int]:
+	var texts: Array[int] = []
+	if stability <= 25.0:
+		texts.append(2)
+	elif get_military_satisfaction() <= 30.0:
+		texts.append(3)
+	elif get_government_satisfaction() <= 30.0:
+		texts.append(4)
+	return texts
 	
 # UPGRADES LOGIC
 func buy_prestige_upgrade(id: String) -> bool:
@@ -369,7 +524,7 @@ func buy_upgrade_bulk(id: String, amount: int) -> int:
 # PRESTIGE LOGIC
 func trigger_rebirth() -> bool:
 	var cost: int = int(prestige_cost)
-	if treasury < cost and stability < 75.0:
+	if treasury < cost or stability < 75.0:
 		return false
 	treasury = 0
 	for id in upgrades:
@@ -401,8 +556,21 @@ func apply_incident_effects(choice: int) -> void:
 	current_event_id = 0
 	ui_changed.emit()
 	
+func pick_random_incidents() -> int:
+	var total: int = 0
+	for id in incident_data:
+		total += int(incident_data[id].get("weight", 1))
+		
+	var roll: int = randi_range(1, total)
+	var current: int = 0
+	for id in incident_data:
+		current += int(incident_data[id].get("weight", 1))
+		if roll <= current:
+			return id
+	return 00
+	
 # PENALTY LOGIC
-func stability_penalty() -> float:
+func stability_penalty_economy() -> float:
 	if Events.stability >= 70:
 		print("2x")
 		return 1.3
@@ -412,6 +580,18 @@ func stability_penalty() -> float:
 	elif Events.stability <= 30:
 		print("0.5x")
 		return 0.4
+	return 1.0
+	
+func stability_penalty_political() -> float:
+	if Events.stability >= 70:
+		print("2x")
+		return 1.5
+	elif Events.stability >= 31:
+		print("1x")
+		return 1.0
+	elif Events.stability <= 30:
+		print("0.5x")
+		return 0.5
 	return 1.0
 	
 func tax_penalty() -> void:
@@ -478,6 +658,8 @@ func format_number(val: float) -> String:
 func set_tax_level(lvl: tax_level) -> void:
 	if current_tax == lvl:
 		return
+	if absi(lvl - current_tax) != 1:
+		return
 	if political_power <= 3.0:
 		return
 	political_power -= 3.0
@@ -487,10 +669,23 @@ func set_tax_level(lvl: tax_level) -> void:
 func set_military_level(lvl: military_level) -> void:
 	if current_military == lvl:
 		return
+	if absi(lvl - current_military) != 1:
+		return
 	if political_power <= 3.0:
 		return
 	political_power -= 3.0
 	current_military = lvl
+	ui_changed.emit()
+	
+func set_government_level(lvl: governemnt_level) -> void:
+	if current_government == lvl:
+		return
+	if absi(lvl - current_government) != 1:
+		return
+	if political_power <= 3.0:
+		return
+	political_power -= 3.0
+	current_government = lvl
 	ui_changed.emit()
 
 # FOCUS TREE LOGIC
@@ -562,6 +757,12 @@ func advisor_effect() -> void:
 	if has_advisor("ad3"):
 		stability += 0.6
 		political_power -= 0.4
+
+func fire_advisor(id: String) -> bool:
+	hired_advisors.erase(id)
+	ui_changed.emit()
+	return true
+		
 # OFFLINE LOGIC
 func apply_offline_progress(last_saved: float) -> void:
 	var rn: float = Time.get_unix_time_from_system()
@@ -618,7 +819,11 @@ func claim_milestone(id: String) -> bool:
 	return true
 	
 func add_resource_to_prod(id: int) -> void:
+	if added_resource == id:
+		return
 	added_resource = id
+	production_specialization = 0.0
+	work_count = 0
 	ui_changed.emit()
 	
 func register_work_production() -> void:
@@ -634,16 +839,41 @@ func convert_prod_reso() -> bool:
 	var reso: Dictionary = resources[added_resource]
 	var reso_name: String = str(reso.get("name", ""))
 	var pconvert: float = float(reso.get("pconvert", 0.0))
-	var amt: float = pconvert
+	var multi: float = 1.0 + (production_specialization / 100.0)
+	var amt: float = pconvert * multi
 	
 	if reso_name == "food":
-		res_food += amt
+		res_food += amt 
 	elif reso_name == "water":
 		res_water += amt
+	else:
+		print("error")
 	
 	production_points = 0.0
 	ui_changed.emit()
 	return true
+	
+# REVOLT LOGIC
+func start_revolt_battle() -> void:
+	revolt_active = true
+	game_running = false
+	revolt_battle_progress = 50.0
+	revolt_enemy_size = maxf(10.0, military_size * 0.8)
+	revolt_enemy_size_last = revolt_enemy_size
+	ui_changed.emit()
+	
+func tick_revolt() -> String:
+	var empire_power: float = maxf(1.0, military_size)
+	var casualties: float = 1.0 - (revolt_enemy_size / revolt_enemy_size_last)
+	revolt_battle_progress = clampf(casualties * 100.0, 0.0, 100.0)
+	
+	military_size = maxf(0.0, military_size - (revolt_enemy_size * 0.01))
+	revolt_enemy_size = maxf(0.0, revolt_enemy_size - (empire_power * 0.01))
+	
+	if revolt_battle_progress >= 100.0:
+		revolt_active = false
+		return "win"
+	return "idk"
 	
 # DANGER ZONE :3
 func reset_the_whole_game() -> void:
