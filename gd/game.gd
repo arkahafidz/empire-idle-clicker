@@ -188,7 +188,8 @@ var milestone_cards: Dictionary = {}
 	"law": $LawUI,
 	"work": $WorkUI,
 	"upgrade": $UpgradeUI,
-	"prestige": $RebirthUI
+	"prestige": $RebirthUI,
+	"military": $MilitaryUI
 }
 
 # NAVIGATION BUTTONS
@@ -197,7 +198,8 @@ var milestone_cards: Dictionary = {}
 	"law": $NavigationUI/VBoxContainer/LawButton,
 	"work": $NavigationUI/VBoxContainer/WorkButton,
 	"upgrade": $NavigationUI/VBoxContainer/UpgradeButton,
-	"prestige": $NavigationUI/VBoxContainer/RebirthButton
+	"prestige": $NavigationUI/VBoxContainer/RebirthButton,
+	"military": $NavigationUI/VBoxContainer/MilitaryButton
 }
 
 # UPGRADES
@@ -267,9 +269,6 @@ var bgm_bus: int
 var current_focus: String = ""
 
 func _ready() -> void:
-	open_revolt_battle()
-	
-	
 	sfx_bus = AudioServer.get_bus_index("SFX")
 	bgm_bus = AudioServer.get_bus_index("BGM")
 	sfx_slider.value = db_to_linear(AudioServer.get_bus_volume_db(sfx_bus))
@@ -398,11 +397,14 @@ func _physics_process(delta: float) -> void:
 				revolt_ongoing.visible = false
 				Events.game_running = true
 				Events.revolt_active = false
+				Events.stability = 50.0
+				Events.revolt_buffer_cd = 60.0
 
 	if Events.game_running == false:
 		return
 		
 	tick_cd += delta
+	Events.revolt_buffer_cd -= delta
 	if tick_cd >= 1.0:
 		var ips: float = Events.get_ips()
 		tick_cd = 0.0
@@ -435,6 +437,11 @@ func _physics_process(delta: float) -> void:
 		spawn_and_move_clouds()
 		if Events.stability > 100:
 			Events.stability = 100
+		if Events.stability <= 25 and Events.revolt_buffer_cd <= 0.0:
+			Events.revolt_buffer_cd = 0.0
+			var a: int = randi_range(1, 5)
+			if a == 1:
+				trigger_revolt()
 		refresh_all_ui()
 
 	selfwork_space_cd -= delta
@@ -1341,6 +1348,7 @@ func recruit_military() -> void:
 # REVOLT LOGIC
 func trigger_revolt() -> void:
 	var id: int = Events.get_revolt_id()
+	Events.current_revolt_id = id
 	var data: Dictionary = Events.revolt_data[id]
 	revolt_label.text = str(data.get("text", ""))
 	
@@ -1360,11 +1368,14 @@ func r_option_triggered(choice: int) -> void:
 	elif Events.game_running == true:
 		pause_button.text = "▶ \n paused"
 	
+	var opts: Array = Events.revolt_data[Events.current_revolt_id].get("options", [])
+	var action: String = str(opts[choice].get("action", ""))
 	revolt_panel.visible = false
-	if choice == 0:
+	Events.current_revolt_id = 0
+	if action == "battle":
 		Events.game_running = true
 		open_revolt_battle()
-	if choice == 1:
+	if action == "lose":
 		Events.game_running = false
 		game_lose = true
 		winlose_label.text = "You lose"

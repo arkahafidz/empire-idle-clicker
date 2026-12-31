@@ -9,7 +9,7 @@ enum military_level {low, medium, high}
 # STATS
 var political_power: float = 100.0
 var treasury: float = 0.0
-var stability: float = 50.0
+var stability: float = 25.0
 var prestige: int = 1
 var prestige_cost: float = 50000.0
 var prestige_points: int = 0
@@ -297,21 +297,30 @@ var revolt_active: bool = true
 var revolt_battle_progress: float = 50.0
 var revolt_enemy_size: float = 0.0
 var revolt_enemy_size_last: float = 0.0
-var revolt_buffer_cd: float = 60.0
+var revolt_buffer_cd: float = 0.0
+var current_revolt_id: int = 0
 var revolt_data: Dictionary = {
 	1: {
 		"text": "the people decides to revolt and take down our government.
 the military are willing to help us.", 
 		"options": [
-			{"label": "supress them down"},
-			{"label": "surrender (you'll lose)"}
+			{"label": "supress them down", "action": "battle"},
+			{"label": "surrender (you'll lose)", "action": "lose"}
 		]
 	},
 	2: {
 		"text": "the people decides to revolt and take down our government.
 the military are not willing to help us", 
 		"options": [
-			{"label": "surrender (you'll lose)"}
+			{"label": "surrender (you'll lose)", "action": "lose"}
+		]
+	},
+	3: {
+		"text": "the people decides to revolt and take down our government.
+the military are likely willing to help us", 
+		"options": [
+			{"label": "supress them down", "action": "battle"},
+			{"label": "surrender (you'll lose)", "action": "lose"}
 		]
 	}
 }
@@ -401,11 +410,11 @@ func get_military_satisfaction() -> float:
 	return 0.0
 	
 func get_revolt_id() -> int:
-	if get_military_satisfaction() <= 60.0:
+	if get_military_satisfaction() >= 60.0:
 		return 1
 	elif get_military_satisfaction() <= 30.0:
 		return 2
-	return 0
+	return 3
 	
 # UPGRADES LOGIC
 func buy_prestige_upgrade(id: String) -> bool:
