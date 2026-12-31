@@ -7,6 +7,7 @@ extends CanvasLayer
 @onready var efficiency_work_label: Label = $WorkUI/VBoxContainer/EfficiencyLabel
 @onready var resource_label: Label = $WorkUI/ResourceLabel
 @onready var resource_progress: ProgressBar = $WorkUI/ResourceProgress
+@onready var change_button:
 
 var production_buttons: Dictionary = {}
 @onready var production_panel: Panel = $ProductionUI
@@ -283,6 +284,9 @@ var selfwork_space_cd: float = 0.0
 # COMBO
 var current_combo: int = 0
 
+# WORK
+var hit_chance_miss: float = 0.0
+
 # COSTS
 var stabilize_cost: int = int(Events.treasury * 0.75)
 
@@ -476,6 +480,7 @@ func _physics_process(delta: float) -> void:
 		Events.advisor_effect()
 		Events.tax_penalty()
 		Events.military_penalty()
+		Events.government_penalty()	
 		Events.res_food_penalty()
 		Events.res_water_penalty()
 
@@ -539,7 +544,7 @@ func refresh_all_ui() -> void:
 		tier_progress.value = Events.prestige
 		open_tier.text = "Tier: " + str(Events.prestige)
 		tier_empire_label.text = "Tier: " + str(Events.prestige)
-		chance_work_label.text = "pickaxe chance hit: %" + str(Events.get_hitchance() * 100.0)
+		chance_work_label.text = "pickaxe chance hit: %" + str(Events.get_hitchance() + hit_chance_miss * 100.0)
 		efficiency_work_label.text = "pickaxe efficiency: " + str(Events.get_efficiency())
 		gi_label.text = "$" + str(Events.get_gross_income())
 		expenses_label.text = "$" + str(Events.get_expenses())
@@ -701,6 +706,17 @@ func refresh_all_ui() -> void:
 		apply_resources()
 		
 # WORK LOGIC
+func apply_cam_shake() -> void:
+	match current_combo:
+		1:
+			Events.camera_shake_triggered.emit(0.20)
+		2:
+			Events.camera_shake_triggered.emit(0.22)
+		3:
+			Events.camera_shake_triggered.emit(0.28)
+		4:
+			Events.camera_shake_triggered.emit(0.30)
+		
 func selfwork() -> void:
 	if Events.game_running == true:
 		combo_selfwork()
@@ -708,7 +724,7 @@ func selfwork() -> void:
 		swing_pickaxe()
 		spawn_pickaxe_particles()
 		Events.register_work_production()
-		Events.camera_shake_triggered.emit(0.25)
+		apply_cam_shake()
 		
 		var tween: Tween = create_tween()
 		tween.tween_property(work_button, "scale", Vector2(1.5, 1.5), 0.05)
@@ -724,13 +740,18 @@ func selfwork() -> void:
 		if Events.selfwork_stone_durability <= 0.0:
 			Events.selfwork_stone_durability = 5.0
 			stone_dur.value = Events.selfwork_stone_durability
-			if randf() <= Events.get_hitchance():
+			if randf() <= Events.get_hitchance() + hit_chance_miss:
+				hit_chance_miss = 0.0
 				total_gained = Events.get_cps() * current_combo
 				Events.treasury += total_gained
 				spawn_floating_income(total_gained)
 				Events.selfwork_hit = true
 				spawn_floating_label()
 			else:
+				hit_chance_miss += 5.0
+				total_gained = Events.get_cps() * current_combo * 0.1
+				Events.treasury += total_gained
+				spawn_floating_income(total_gained)
 				Events.selfwork_hit = false
 				spawn_floating_label()
 		Events.selfwork_hit = false

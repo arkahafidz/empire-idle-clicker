@@ -610,6 +610,14 @@ func military_penalty() -> void:
 		Events.stability += 0.6
 	elif Events.current_military == Events.military_level.high:
 		stability += 1.2
+		
+func government_penalty() -> void:
+	if Events.current_government == governemnt_level.low:
+		Events.political_power += 0.2
+	elif Events.current_government == Events.governemnt_level.medium:
+		Events.political_power += 0.4
+	elif Events.current_government == Events.governemnt_level.high:
+		political_power += 0.8
 
 func res_food_penalty() -> void:
 	if res_food < population * 0.1:
