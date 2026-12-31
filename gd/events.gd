@@ -7,6 +7,7 @@ signal camera_shake_triggered(amt: float)
 enum tax_level { low, medium, high}
 enum military_level {low, medium, high}
 enum governemnt_level {low, medium, high}
+enum work_mode {work, accelerate_research}
 
 # STATS
 var political_power: float = 10.0
@@ -33,6 +34,7 @@ var pending_offline: int = 0
 var game_running: bool = true
 
 # WORK
+var current_work_mode: work_mode = work_mode.work
 var selfwork_chance: float = 0.2
 var selfwork_pickaxe_damage: float = 1.0
 var selfwork_stone_durability: float = 5.0
@@ -698,6 +700,12 @@ func set_government_level(lvl: governemnt_level) -> void:
 	ui_changed.emit()
 
 # FOCUS TREE LOGIC
+func accelerate_research(amt: float) -> bool:
+	if not tree_research_started:
+		return false
+	tick_research(amt)
+	return true
+
 func choose_tree(id: String) -> bool:
 	if unlocked_tree.has(id):
 		return false
@@ -741,6 +749,12 @@ func can_choose_tree(id: String) -> bool:
 			return false
 			
 	return true
+	
+func set_work_mode(mode: work_mode) -> void:
+	if current_work_mode == mode:
+		return
+	current_work_mode = mode
+	ui_changed.emit()
 	
 # ADVISOR LOGIC
 func has_advisor(id: String) -> bool:

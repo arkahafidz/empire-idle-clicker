@@ -7,7 +7,12 @@ extends CanvasLayer
 @onready var efficiency_work_label: Label = $WorkUI/VBoxContainer/EfficiencyLabel
 @onready var resource_label: Label = $WorkUI/ResourceLabel
 @onready var resource_progress: ProgressBar = $WorkUI/ResourceProgress
-@onready var change_button:
+
+@onready var change_panel: Panel = $WorkUI/ChangePanel
+@onready var change_buttons: Array[Button] = [
+	$WorkUI/ChangePanel/VBoxContainer/Action1,
+	$WorkUI/ChangePanel/VBoxContainer/Action2
+]
 
 var production_buttons: Dictionary = {}
 @onready var production_panel: Panel = $ProductionUI
@@ -318,7 +323,7 @@ func _ready() -> void:
 	setup_nav_buttons()
 		
 	stabilize_button.pressed.connect(stabilize)
-	work_button.pressed.connect(selfwork)
+	work_button.pressed.connect(on_work_pressed)
 	rebirth_button.pressed.connect(func() -> void:
 		if Events.trigger_rebirth():
 			print("test")
@@ -706,6 +711,13 @@ func refresh_all_ui() -> void:
 		apply_resources()
 		
 # WORK LOGIC
+func on_work_pressed() -> void:
+	match Events.current_work_mode:
+		Events.work_mode.work:
+			selfwork()
+		Events.work_mode.accelerate_research:
+			pass
+
 func apply_cam_shake() -> void:
 	match current_combo:
 		1:
@@ -778,6 +790,11 @@ func spawn_pickaxe_particles() -> void:
 	await get_tree().create_timer(1.0).timeout
 	dup.queue_free()
 		
+func accelerate_research() -> void:
+	Events.accelerate_research(0.5)
+	tree_progress_ov.value = Events.tree_research_time
+	refresh_all_ui()
+
 # SETUP LOGIC
 func setup_nav_buttons() -> void:
 	for key in nav_buttons:
@@ -821,6 +838,19 @@ func setup_government_buttons() -> void:
 			sync_government_buttons()
 			)
 	sync_government_buttons()
+	
+func setup_change_buttons() -> void:
+	var modes = [
+		Events.work_mode.work,
+		Events.work_mode.accelerate_research
+	]
+	for a in range(change_buttons.size()):
+		var btn: Button = change_buttons[a]
+		var mode: Events.work_mode = modes[a]
+		btn.toggle_mode = true
+		btn.pressed.connect(func() -> void:
+			Events.set_work_mode(mode)
+			)
 	
 # SYNC LOGIC
 func sync_nav_buttons() -> void:
@@ -922,6 +952,30 @@ func sync_focused_milestone() -> void:
 		var is_focused = (m_id == id)
 		fbtn.text = "focused" if is_focused else "focus"
 		fbtn.disabled = Events.is_milestone_claimed(m_id)
+		
+func sync_work_mode_ui() -> void:
+	var modes = [
+		Events.work_mode.work,
+		Events.work_mode.accelerate_research
+	]
+	for a in range(change_buttons.size()):
+		var btn: Button = change_buttons[a]
+		var is_active: bool = (modes[a] == Events.current_work_mode)
+		btn.set_pressed_no_signal(is_active)
+		btn.disabled = is_active
+		
+	match Events.current_work_mode:
+		Events.work_mode.work:
+			work_button.text = "work"
+			work_button.disabled = false
+		Events.work_mode.accelerate_research:
+			if Events.tree_research_started:
+				work_button.text = "accelerate"
+				work_button.disabled = false
+			else:
+				work_button.text = "no research"
+				work_button.disabled = true
+			
 		
 # PANEL LOGIC
 func toggle_panel(key: String) -> void:
