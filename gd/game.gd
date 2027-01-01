@@ -71,6 +71,7 @@ var p_upgrades_cards: Dictionary = {}
 @onready var gi_label: Label = $OverviewUI/GIPanel/Label
 @onready var expenses_label: Label = $OverviewUI/ExpensesPanel/Label
 @onready var ni_label: Label = $OverviewUI/NIPanel/Label
+@onready var overview_circle: Panel = $NavigationUI/OverviewCircle
 
 # FOCUS TREE
 @onready var tree_panel: Panel = $TreeUI
@@ -188,13 +189,15 @@ var milestone_cards: Dictionary = {}
 @onready var cloud: Node2D = $"../Clouds/Cloud"
 @onready var trees: Node2D = $"../Trees"
 
+@onready var whole_empire: Node2D = $"../Empire"
 @onready var tier_empire1: Node2D = $"../Empire/Tier1"
 @onready var tier_empire2: Node2D = $"../Empire/Tier2"
 @onready var tier_empire3: Node2D = $"../Empire/Tier3"
 @onready var tier_empire4: Node2D = $"../Empire/Tier4"
 @onready var tier_empire5: Node2D = $"../Empire/Tier5"
+@onready var empire_floating: Label = $"../FloatingLabel"
 
-@onready var empire_flag: Panel = $"../Flag/Panel6"
+@onready var empire_flag: Panel = $"../Empire/Flag/Panel6"
 
 # UI PANELS
 @onready var panels: Dictionary = {
@@ -749,7 +752,8 @@ func refresh_all_ui() -> void:
 		else:
 			produce_button.disabled = false
 			produce_button.text = "produce"
-				
+			
+		overview_circle.visible = not Events.tree_research_started
 		cancel_tree_research.visible = Events.tree_research_started
 		check_milestones()
 		sync_focused_milestone()
@@ -842,9 +846,22 @@ func spawn_pickaxe_particles() -> void:
 	dup.queue_free()
 		
 func accelerate_research() -> void:
+	if not Events.tree_research_started:
+		return
+	var tweena: Tween = create_tween()
+	tweena.tween_property(work_button, "scale", Vector2(1.5, 1.5), 0.05)
+	tweena.tween_property(work_button, "scale", Vector2(1., 1), 0.1)
 	Events.accelerate_research(0.1)
 	tree_progress_ov.value = Events.tree_research_time
+	squishy_empire()
+	spawn_floating_research()
 	refresh_all_ui()
+	
+func squishy_empire() -> void:
+	var tween: Tween = create_tween()
+	tween.tween_property(whole_empire, "scale", Vector2(1.1, 0.8), 0.1)
+	tween.tween_property(whole_empire, "scale", Vector2(0.8, 1.1), 0.1)
+	tween.tween_property(whole_empire, "scale", Vector2.ONE, 0.1)
 
 # SETUP LOGIC
 func setup_nav_buttons() -> void:
@@ -1074,6 +1091,18 @@ func spawn_floating_label() -> void:
 	var tween_opa: Tween = create_tween()
 	tween.tween_property(dup, "position:y", 300, 3.0)
 	tween_opa.tween_property(dup, "modulate:a", 0.0, 3.0)
+	await tween.finished
+	dup.queue_free()
+	
+func spawn_floating_research() -> void:
+	var dup: Label = empire_floating.duplicate()
+	empire_floating.get_parent().add_child(dup)
+	dup.text = "+1% research time"
+	dup.position.x = randi_range(140, 180)
+	var tween: Tween = create_tween()
+	var tween_opa: Tween = create_tween()
+	tween.tween_property(dup, "position:y", 150, 2.0)
+	tween_opa.tween_property(dup, "modulate:a", 0.0, 2.0)
 	await tween.finished
 	dup.queue_free()
 	
