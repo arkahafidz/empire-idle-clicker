@@ -278,6 +278,10 @@ var upgrades_cards: Dictionary = {}
 @onready var cancel_button: Button = $ConfirmUI/ConfirmButton
 @onready var confirm_label: Label = $ConfirmUI/Label
 
+# NEWS
+@onready var news_panel: Panel = $NewsUI
+@onready var news_label: Label = $NewsUI/Label
+
 # SOUNDS
 @onready var asp: AudioStreamPlayer = $"../AudioStreamPlayer"
 @onready var pickaxe_sfx: AudioStream = preload("res://sfx/floraphonic-metal-hit-73-193332.mp3")
@@ -293,6 +297,7 @@ var game_lose: bool = false
 # COOLDOWNS
 var tick_cd: float = 0.0
 var tickk_cd: float = 0.0
+var tickkk_cd: float = 0.0
 var incidents_cd: float = 0.0
 var stabilize_cd: float = 0.0
 var combo_selfwork_cd: float = 0.0
@@ -452,6 +457,7 @@ func _ready() -> void:
 	dynamic_advisor_ui()
 	sway_trees()
 	wave_empire_flag()
+	next_news()
 	refresh_all_ui()
 	
 	await get_tree().create_timer(2.0).timeout
@@ -491,6 +497,7 @@ func _physics_process(delta: float) -> void:
 		return
 		
 	tick_cd += delta
+	tickkk_cd += delta
 	Events.revolt_buffer_cd -= delta
 	Events.coup_buffer_cd -= delta
 	Events.impeach_buffer_cd -= delta
@@ -542,6 +549,10 @@ func _physics_process(delta: float) -> void:
 			if a == 1:
 				trigger_impeachment()
 		refresh_all_ui()
+		
+	news_label.position.x -= 50.0 * delta
+	if news_label.position.x + news_label.size.x < 0.0:
+		next_news()
 
 	selfwork_space_cd -= delta
 	if selfwork_space_cd <= 0.0:
@@ -1724,3 +1735,11 @@ func ok_confirm() -> void:
 	close_confirm()
 	if action.is_valid():
 		action.call()
+		
+# NEWS LOGIC
+func next_news() -> void:
+	var id: int = Events.get_news_id()
+	var data: Dictionary = Events.news_data[id]
+	news_label.text = str(data.get("text", ""))
+	news_label.reset_size()
+	news_label.position.x = news_panel.size.x

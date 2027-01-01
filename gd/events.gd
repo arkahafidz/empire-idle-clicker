@@ -374,6 +374,25 @@ var internal_data: Dictionary = {
 	}
 }
 
+# NEWS
+var news_data: Dictionary = {
+	0: {
+		"text": "Sir I Want Eat just found a mysterious cup in his house!"
+	},
+	1: {
+		"text": "our people are eating right now"
+	},
+	2: {
+		"text": "a man just found a mysterious flying plate on his garden!"
+	},
+	3: {
+		"text": "your people are hungry bro.."
+	},
+	4: {
+		"text": "ok3"
+	}
+}
+
 # GET LOGIC
 func get_stability_ps() -> float:
 	var total: float = 0.0
@@ -519,6 +538,12 @@ func get_internal_id() -> Array[int]:
 	if texts.is_empty():
 		texts.append(1)
 	return texts
+	
+func get_news_id() -> int:
+	var pool: Array[int] = [0, 1, 2]
+	if stability <= 25.0:
+		pool.append(3)
+	return pool.pick_random()
 	
 func get_max_upgrades(id: String) -> int:
 	var u: Dictionary = upgrades[id]
