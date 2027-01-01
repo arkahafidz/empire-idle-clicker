@@ -201,6 +201,11 @@ font = ExtResource("2_a7rub")
 font_size = 20
 font_color = Color(0, 0, 0, 1)
 
+[sub_resource type="LabelSettings" id="LabelSettings_ehxgi"]
+font = ExtResource("2_a7rub")
+font_size = 20
+font_color = Color(0, 0, 0, 1)
+
 [sub_resource type="LabelSettings" id="LabelSettings_8wxc5"]
 font = ExtResource("2_a7rub")
 font_size = 20
@@ -2059,12 +2064,12 @@ horizontal_alignment = 1
 
 [node name="StabilityPSLabel" type="Label" parent="MainUI/StatsUI" unique_id=303854692]
 layout_mode = 0
-offset_left = 289.0
-offset_top = 37.0
-offset_right = 339.0
-offset_bottom = 63.0
+offset_left = 288.0
+offset_top = 25.0
+offset_right = 338.0
+offset_bottom = 51.0
 text = "0"
-label_settings = SubResource("LabelSettings_mn4ff")
+label_settings = SubResource("LabelSettings_ehxgi")
 horizontal_alignment = 1
 
 [node name="Panel5" type="Panel" parent="MainUI/StatsUI" unique_id=851737350]
@@ -2971,7 +2976,7 @@ layout_mode = 0
 offset_left = 17.0
 offset_top = 51.0
 offset_right = 474.0
-offset_bottom = 129.0
+offset_bottom = 144.0
 tooltip_text = "your empire's quick stats"
 theme_override_styles/panel = ExtResource("3_8wxc5")
 
@@ -3030,6 +3035,26 @@ offset_left = 252.0
 offset_top = 106.0
 offset_right = 463.0
 offset_bottom = 117.0
+tooltip_text = "earn more CPS"
+theme_override_styles/background = SubResource("StyleBoxFlat_a7rub")
+theme_override_styles/fill = SubResource("StyleBoxFlat_g6ans")
+show_percentage = false
+
+[node name="ChanceLabel" type="Label" parent="MainUI/InternalUI" unique_id=1963550356]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 115.0
+offset_right = 235.0
+offset_bottom = 140.83334
+text = "revolt chance: 0%"
+label_settings = SubResource("LabelSettings_agxn6")
+
+[node name="ChanceProgress" type="ProgressBar" parent="MainUI/InternalUI" unique_id=130482223]
+layout_mode = 0
+offset_left = 252.0
+offset_top = 124.0
+offset_right = 463.0
+offset_bottom = 135.0
 tooltip_text = "earn more CPS"
 theme_override_styles/background = SubResource("StyleBoxFlat_a7rub")
 theme_override_styles/fill = SubResource("StyleBoxFlat_g6ans")

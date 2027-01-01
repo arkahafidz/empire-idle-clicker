@@ -298,7 +298,8 @@ const milestones: Dictionary = {
 }
 
 # REVOLT
-var revolt_active: bool = true
+var revolt_active: bool = false
+var revolt_chance: float = 0.0
 var revolt_battle_progress: float = 50.0
 var revolt_enemy_size: float = 0.0
 var revolt_enemy_size_last: float = 0.0
@@ -374,6 +375,24 @@ var internal_data: Dictionary = {
 }
 
 # GET LOGIC
+func get_stability_ps() -> float:
+	var total: float = 0.0
+	
+	match current_tax:
+		tax_level.low: total -= 0.2
+		tax_level.medium: total -= 0.6
+		tax_level.high: total -= 1.2
+	match current_military:
+		military_level.low: total += 0.2
+		military_level.medium: total += 0.6
+		military_level.high: total += 1.2
+	if res_food < population * 0.1:
+		total -= 0.5
+	if res_water < population * 0.1:
+		total -= 0.5
+	
+	return total
+	
 func get_cps() -> float:
 	var base: float = 1 + upgrades["ui1"]["qty"] * upgrades["ui1"]["effect"]
 	var mult: float = float(prestige) * pow(prestige_upgrades["p1"]["effect"], prestige_upgrades["p1"]["qty"])
@@ -472,6 +491,16 @@ func get_revolt_id() -> int:
 	elif get_military_satisfaction() <= 30.0:
 		return 2
 	return 3
+
+func get_revolt_chance() -> float:
+	if stability > 25.0:
+		return 0.0
+	var base_chance: float = lerpf(0.35, 0.10, stability / 25.0)
+	var pop: float = maxf(1.0, float(population))
+	var military_ratio: float = military_size / pop
+	var unrest: float = clampf(1.0 - military_ratio, 0.2, 1.0)
+	return clampf(base_chance * unrest, 0.01, 0.5)
+	
 	
 func get_coup_id() -> int:
 	return 1
@@ -883,8 +912,7 @@ func convert_prod_reso() -> bool:
 	var amt: float = pconvert * multi
 	
 	if reso_name == "food":
-		res_food += amt 
-	elif reso_name == "water":
+		res_food += amt
 		res_water += amt
 	else:
 		print("error")
@@ -910,6 +938,9 @@ func tick_revolt() -> String:
 	military_size = maxf(0.0, military_size - (revolt_enemy_size * 0.01))
 	revolt_enemy_size = maxf(0.0, revolt_enemy_size - (empire_power * 0.01))
 	
+	if military_size <= 0.0:
+		revolt_active = false
+		return "lose"
 	if revolt_battle_progress >= 100.0:
 		revolt_active = false
 		return "win"

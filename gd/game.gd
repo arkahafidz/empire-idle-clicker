@@ -38,6 +38,7 @@ var production_buttons: Dictionary = {}
 @onready var rebirth_label_stats: Label = $StatsUI/RebirthLabel
 @onready var effect_label: Label = $StatsUI/EffectLabel
 @onready var stability_label: Label = $StatsUI/StabilityLabel
+@onready var stability_ps_label: Label = $StatsUI/StabilityPSLabel
 @onready var open_tier: Button = $StatsUI/TierButton
 @onready var population_label: Label = $StatsUI/PopulationLabel
 @onready var food_label: Label = $StatsUI/FoodLabel
@@ -268,6 +269,8 @@ var upgrades_cards: Dictionary = {}
 @onready var internal_military_progress: ProgressBar = $InternalUI/MilitaryProgress
 @onready var internal_government_label: Label = $InternalUI/GovernmentLabel
 @onready var internal_government_progress: ProgressBar = $InternalUI/GovernmentProgress
+@onready var internal_chance_label: Label = $InternalUI/ChanceLabel
+@onready var internal_chance_progress: ProgressBar = $InternalUI/ChanceProgress
 
 # CONFIRM
 @onready var confirm_panel: Panel = $ConfirmUI
@@ -479,6 +482,10 @@ func _physics_process(delta: float) -> void:
 				Events.revolt_active = false
 				Events.stability = 50.0
 				Events.revolt_buffer_cd = 60.0
+			elif result == "lose":
+				game_lose = true
+				winlose_label.text = "you lose"
+				winlose_panel.visible = true
 
 	if Events.game_running == false:
 		return
@@ -522,8 +529,7 @@ func _physics_process(delta: float) -> void:
 			Events.stability = 100
 		if Events.stability <= 25 and Events.revolt_buffer_cd <= 0.0:
 			Events.revolt_buffer_cd = 0.0
-			var a: int = randi_range(1, 5)
-			if a == 1:
+			if randf() < Events.get_revolt_chance():
 				trigger_revolt()
 		if Events.get_military_satisfaction() <= 25 and Events.coup_buffer_cd <= 0.0:
 			Events.coup_buffer_cd = 0.0
@@ -596,6 +602,9 @@ func refresh_all_ui() -> void:
 		internal_military_progress.value = Events.get_military_satisfaction()
 		internal_government_label.text = "government satisfaction: " + str(Events.get_government_satisfaction()) + "%"
 		internal_government_progress.value = Events.get_government_satisfaction()
+		stability_ps_label.text = str(Events.get_stability_ps())
+		internal_chance_label.text = "revolt chance: " + str(Events.get_revolt_chance() * 100.0) + "%"
+		internal_chance_progress.value = Events.get_revolt_chance() * 100.0
 		
 		if Events.treasury >= 3.0:
 			infolabel_stab_one.text = "Cost: $" + str(stabilize_cost)
