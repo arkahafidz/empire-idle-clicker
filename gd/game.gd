@@ -232,6 +232,7 @@ var upgrades_cards: Dictionary = {}
 @onready var military_number: Label = $MilitaryUI/NumberLabel
 @onready var military_cost_ph: Label = $MilitaryUI/ConsumeLabel
 @onready var military_satisfaction: ProgressBar = $MilitaryUI/HappinessProgress
+@onready var military_satis_label: Label = $MilitaryUI/HappinessLabel
 
 # REVOLT
 @onready var revolt_panel: Panel = $RevoltUI
@@ -280,7 +281,7 @@ var upgrades_cards: Dictionary = {}
 # CONFIRM
 @onready var confirm_panel: Panel = $ConfirmUI
 @onready var confirm_button: Button = $ConfirmUI/ConfirmButton
-@onready var cancel_button: Button = $ConfirmUI/ConfirmButton
+@onready var cancel_button: Button = $ConfirmUI/CancelButton
 @onready var confirm_label: Label = $ConfirmUI/Label
 
 # NEWS
@@ -368,6 +369,9 @@ func _ready() -> void:
 		
 	for a in range(coup_options.size()):
 		coup_options[a].pressed.connect(c_option_triggered.bind(a))
+		
+	for a in range(impeach_options.size()):
+		impeach_options[a].pressed.connect(i_option_triggered.bind(a))
 		
 	for a in range(law_advisor_slot.size()):
 		law_advisor_slot[a].pressed.connect(fire_advisor.bind(a))
@@ -617,6 +621,7 @@ func refresh_all_ui() -> void:
 		military_number.text = Events.format_number(Events.military_size)
 		military_cost_ph.text = "$" + Events.format_number(Events.get_military_cost_ps()) + "/s"
 		recruit_button.text = "recruit \n$" + Events.format_number(Events.get_military_cost())
+		military_satis_label.text = "military satisfaction: " + str(Events.get_military_satisfaction()) + "%"
 		military_satisfaction.value = Events.get_military_satisfaction()
 		internal_public_label.text = "public satisfaction: " + str(Events.stability) + "%"
 		internal_public_progress.value = Events.stability
@@ -770,7 +775,7 @@ func refresh_all_ui() -> void:
 			recruit_button.text = "not enough"
 		else:
 			recruit_button.disabled = false
-			recruit_button.text = "recruit"
+			recruit_button.text = "recruit \n$" + Events.format_number(Events.get_military_cost())
 			
 		overview_circle.visible = not Events.tree_research_started
 		cancel_tree_research.visible = Events.tree_research_started
@@ -1170,11 +1175,10 @@ func trigger_incident_ui() -> void:
 	var opts: Array = data.get("options", [])
 	for a in range (option_buttons.size()):
 		var has_opt: bool = a < opts.size() and str(opts[a]) != ""
-		var opt: Dictionary = opts[a]
-		var text: String = str(opt.get("label", ""))
 		option_buttons[a].visible = has_opt
 		if has_opt:
-			option_buttons[a].text = text
+			var opt: Dictionary = opts[a]
+			option_buttons[a].text = str(opt.get("label", ""))
 	incidents_ui.visible = true
 	Events.game_running = false
 		
@@ -1494,14 +1498,26 @@ func spawn_caravan() -> void:
 		return
 	elif r == 5:
 		var dup: Node2D = caravan.duplicate()
+		var claim_btn: Button = dup.get_node_or_null("ClaimButton")
+		var label: Label = dup.get_node_or_null("Label")
 		people.add_child(dup)
 		dup.visible = true
 		dup.position.x = -50
 		var tween: Tween = create_tween()
 		tween.tween_property(dup, "modulate:a", 1.0, 1.0)
+		tween.parallel().tween_property(label, "modulate:a", 1.0, 1.0)
 		tween.parallel().tween_property(dup, "position:x", 870, 30.0)
 		tween.tween_property(dup, "modulate:a", 0.0, 1.0)
 		tween.tween_callback(dup.queue_free)
+		
+		claim_btn.pressed.connect(func() -> void:
+			var prize: float = 20.0
+			Events.treasury += prize
+			spawn_floating_income(prize)
+			refresh_all_ui()
+			label.visible = false
+			claim_btn.queue_free()
+			)
 		
 func spawn_and_move_clouds() -> void:
 	var r: int = randi_range(1, 5)

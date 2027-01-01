@@ -85,6 +85,20 @@ var incident_data: Dictionary = {
 			{"label": "no lol", "stability": -20.0}
 		]
 	},
+	4: {
+		"text": "food surplus", 
+		"weight": 8,
+		"options": [
+			{"label": "ohohooho", "effect": 1.5, "stability": 5.0},
+		]
+	},
+	5: {
+		"text": "economic boom", 
+		"weight": 5,
+		"options": [
+			{"label": "omagadd", "effect": 2.5, "stability": 25.0},
+		]
+	},
 }
 
 # UPGRADES
@@ -170,7 +184,7 @@ const advisors: Dictionary = {
 		"m_satis": 20.0
 	},
 	"ad5": {
-		"name": "Timothy",
+		"name": "IQGenius",
 		"type": "scholar",
 		"desc": "research time +20%",
 		"cost": 800,
@@ -865,6 +879,8 @@ func has_advisor(id: String) -> bool:
 	return hired_advisors.has(id)
 	
 func hire_advisor(id: String) -> bool:
+	if has_advisor(id) or hired_advisors.size() >= 3:
+		return false
 	var data: Dictionary = advisors[id]
 	var cost: int = int(data.get("cost", 0))
 	if treasury < cost:
@@ -968,7 +984,7 @@ func convert_prod_reso() -> bool:
 	
 	if reso_name == "food":
 		res_food += amt
-	if reso_name == "water":
+	elif reso_name == "water":
 		res_water += amt
 	else:
 		print("error")
