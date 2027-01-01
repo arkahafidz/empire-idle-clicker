@@ -269,6 +269,12 @@ var upgrades_cards: Dictionary = {}
 @onready var internal_government_label: Label = $InternalUI/GovernmentLabel
 @onready var internal_government_progress: ProgressBar = $InternalUI/GovernmentProgress
 
+# CONFIRM
+@onready var confirm_panel: Panel = $ConfirmUI
+@onready var confirm_button: Button = $ConfirmUI/ConfirmButton
+@onready var cancel_button: Button = $ConfirmUI/ConfirmButton
+@onready var confirm_label: Label = $ConfirmUI/Label
+
 # SOUNDS
 @onready var asp: AudioStreamPlayer = $"../AudioStreamPlayer"
 @onready var pickaxe_sfx: AudioStream = preload("res://sfx/floraphonic-metal-hit-73-193332.mp3")
@@ -318,6 +324,9 @@ var current_focus: String = ""
 # UPGRADE
 var any_can_upgrade: bool = false
 
+# CONFIRM
+var confirm_action: Callable
+
 func _ready() -> void:
 	sfx_bus = AudioServer.get_bus_index("SFX")
 	bgm_bus = AudioServer.get_bus_index("BGM")
@@ -327,14 +336,16 @@ func _ready() -> void:
 	bgm_slider.value_changed.connect(set_bgm_volume)
 	asp.play()
 	setup_nav_buttons()
-		
+
 	stabilize_button.pressed.connect(stabilize)
 	work_button.pressed.connect(on_work_pressed)
 	rebirth_button.pressed.connect(func() -> void:
-		if Events.trigger_rebirth():
-			print("test")
-			print(Events.prestige)
+		ask_confirm("you sure want to prestige now? \n all of your progress will be zero again", func() -> void:
+			if Events.trigger_rebirth():
+				print("test")
+				print(Events.prestige)
 		)
+	)
 		
 	for a in range(option_buttons.size()):
 		option_buttons[a].pressed.connect(option_triggered.bind(a))
@@ -363,7 +374,7 @@ func _ready() -> void:
 		btn.pressed.connect(open_tree_confirm.bind(id))
 	
 	cancel_tree_research.pressed.connect(func() -> void: 
-		Events.cancel_tree_research()
+		ask_confirm("you sure want to cancel your research?", Events.cancel_tree_research)
 		)
 	open_tier.pressed.connect(func() -> void: 
 		tier_panel.visible = true
@@ -423,6 +434,8 @@ func _ready() -> void:
 	pause_button.pressed.connect(play_pause)
 	produce_button.pressed.connect(Events.convert_prod_reso)
 	recruit_button.pressed.connect(recruit_military)
+	confirm_button.pressed.connect(ok_confirm)
+	cancel_button.pressed.connect(close_confirm)
 		
 	Events.ui_changed.connect(refresh_all_ui)
 	setup_tax_buttos()
@@ -1418,9 +1431,12 @@ func dynamic_production_ui() -> void:
 		production_list.add_child(button)
 		
 		button.pressed.connect(func() -> void:
-			Events.add_resource_to_prod(id)
-			apply_resources()
+			ask_confirm("you sure? \n specialization and stuff will be resetted", func() -> void:
+				Events.add_resource_to_prod(id)
+				production_panel.visible = false
+				apply_resources()
 			)
+		)
 		production_buttons[id] = {
 			"btn": button
 		}
@@ -1429,7 +1445,7 @@ func apply_resources() -> void:
 	if Events.resources.has(Events.added_resource):
 		var reso: Dictionary = Events.resources[Events.added_resource]
 		resource_label.text = str(reso.get("name", "")) + " " + str(Events.production_points) + "/100"
-		specialization_label.text = str(reso.get("name", "")) + " " + str(Events.production_specialization) + "/100"
+		specialization_label.text = "specialization: " + str(reso.get("name", "")) + " " + str(Events.production_specialization) + "%"
 	else:
 		resource_label.text = "none " + str( Events.production_points) + "/100"
 		
@@ -1524,7 +1540,7 @@ func fire_advisor(button_index: int) -> void:
 	if button_index >= Events.hired_advisors.size():
 		return
 	var ad_id: String = Events.hired_advisors[button_index]
-	Events.fire_advisor(ad_id)
+	ask_confirm("you sure want to fire this guy?", Events.fire_advisor.bind(ad_id))
 	
 # MILITARY LOGIC
 func recruit_military() -> void:
@@ -1664,3 +1680,19 @@ func set_internal_label() -> void:
 		var data: Dictionary = Events.internal_data[text]
 		texts.append(str(data.get("text", "")))
 	internal_info_label.text = "\n".join(texts)
+	
+# CONFIRM LOGIC
+func ask_confirm(msg: String, action: Callable) -> void:
+	confirm_action = action
+	confirm_label.text = msg
+	confirm_panel.visible = true
+	
+func close_confirm() -> void:
+	confirm_action = Callable()
+	confirm_panel.visible = false
+	
+func ok_confirm() -> void:
+	var action: Callable = confirm_action
+	close_confirm()
+	if action.is_valid():
+		action.call()

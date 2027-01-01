@@ -8,7 +8,7 @@ var zoom_level: float = 1.0
 var is_panning: bool = false
 var last_mouse_pos: Vector2 = Vector2.ZERO
 
-var decay: float = 1.5
+var decay: float = 2.0
 var max_offset: Vector2 = Vector2(100, 50)
 var max_rotation: float = 0.1
 
