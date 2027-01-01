@@ -900,6 +900,7 @@ middle_mouse_paste_enabled = false
 drag_and_drop_selection_enabled = false
 
 [node name="WorkUI" type="Panel" parent="MainUI" unique_id=774302830]
+visible = false
 offset_left = 650.0
 offset_right = 1052.0
 offset_bottom = 648.0
@@ -2010,7 +2011,7 @@ custom_minimum_size = Vector2(0, 30)
 layout_mode = 0
 offset_left = 8.0
 offset_top = 7.0
-offset_right = 100.0
+offset_right = 89.0
 offset_bottom = 43.0
 tooltip_text = "click to open your empire's tier stats, reach to the end of tier to win"
 mouse_default_cursor_shape = 2
@@ -2028,18 +2029,18 @@ text = "Tier: 1"
 
 [node name="Panel" type="Panel" parent="MainUI/StatsUI" unique_id=2017402255]
 layout_mode = 0
-offset_left = 119.0
+offset_left = 100.0
 offset_top = 7.0
-offset_right = 198.0
+offset_right = 179.0
 offset_bottom = 44.0
 tooltip_text = "your treasury"
 theme_override_styles/panel = SubResource("StyleBoxFlat_qtm2r")
 
 [node name="Panel2" type="Panel" parent="MainUI/StatsUI" unique_id=1104719258]
 layout_mode = 0
-offset_left = 206.0
+offset_left = 187.0
 offset_top = 7.0
-offset_right = 283.0
+offset_right = 264.0
 offset_bottom = 44.0
 tooltip_text = "your income per second"
 theme_override_styles/panel = SubResource("StyleBoxFlat_qtm2r")
@@ -2055,18 +2056,18 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_qtm2r")
 
 [node name="Panel4" type="Panel" parent="MainUI/StatsUI" unique_id=196080033]
 layout_mode = 0
-offset_left = 289.0
+offset_left = 270.0
 offset_top = 7.0
-offset_right = 339.0
+offset_right = 337.0
 offset_bottom = 44.0
 tooltip_text = "your empire's stability, each level has a penalty keep it above 1% else you will lose"
 theme_override_styles/panel = SubResource("StyleBoxFlat_qtm2r")
 
 [node name="TreasuryLabel" type="Label" parent="MainUI/StatsUI" unique_id=762053530]
 layout_mode = 0
-offset_left = 119.0
+offset_left = 100.0
 offset_top = 11.0
-offset_right = 198.0
+offset_right = 179.0
 offset_bottom = 37.0
 text = "0$"
 label_settings = SubResource("LabelSettings_agxn6")
@@ -2075,9 +2076,9 @@ horizontal_alignment = 1
 [node name="EffectLabel" type="Label" parent="MainUI/StatsUI" unique_id=255295336]
 z_index = 5
 layout_mode = 0
-offset_left = 129.0
+offset_left = 110.0
 offset_top = 29.0
-offset_right = 188.0
+offset_right = 169.0
 offset_bottom = 55.0
 label_settings = SubResource("LabelSettings_g6ans")
 horizontal_alignment = 1
@@ -2095,9 +2096,9 @@ horizontal_alignment = 1
 
 [node name="IncomePSLabel" type="Label" parent="MainUI/StatsUI" unique_id=1787509360]
 layout_mode = 0
-offset_left = 206.0
+offset_left = 187.0
 offset_top = 11.0
-offset_right = 283.0
+offset_right = 264.0
 offset_bottom = 37.0
 text = "0/s"
 label_settings = SubResource("LabelSettings_agxn6")
@@ -2105,9 +2106,9 @@ horizontal_alignment = 1
 
 [node name="StabilityLabel" type="Label" parent="MainUI/StatsUI" unique_id=1437912606]
 layout_mode = 0
-offset_left = 289.0
+offset_left = 270.0
 offset_top = 11.0
-offset_right = 339.0
+offset_right = 308.0
 offset_bottom = 37.0
 text = "0"
 label_settings = SubResource("LabelSettings_mn4ff")
@@ -2115,10 +2116,10 @@ horizontal_alignment = 1
 
 [node name="StabilityPSLabel" type="Label" parent="MainUI/StatsUI" unique_id=303854692]
 layout_mode = 0
-offset_left = 288.0
-offset_top = 25.0
-offset_right = 338.0
-offset_bottom = 51.0
+offset_left = 314.0
+offset_top = 11.0
+offset_right = 337.0
+offset_bottom = 37.0
 text = "0"
 label_settings = SubResource("LabelSettings_ehxgi")
 horizontal_alignment = 1
@@ -2809,21 +2810,24 @@ theme_override_styles/hover = ExtResource("3_a7rub")
 theme_override_styles/disabled = ExtResource("5_8kplt")
 text = "X"
 
-[node name="GridContainer" type="GridContainer" parent="MainUI/AdvisorUI" unique_id=1645907118]
+[node name="ScrollContainer" type="ScrollContainer" parent="MainUI/AdvisorUI" unique_id=409657529]
 layout_mode = 0
 offset_left = 11.0
-offset_top = 41.0
-offset_right = 482.0
-offset_bottom = 324.0
+offset_top = 51.0
+offset_right = 483.0
+offset_bottom = 332.0
+
+[node name="GridContainer" type="GridContainer" parent="MainUI/AdvisorUI/ScrollContainer" unique_id=1645907118]
+layout_mode = 2
 columns = 3
 
-[node name="AdvisorTemplate" type="Panel" parent="MainUI/AdvisorUI/GridContainer" unique_id=971885222]
+[node name="AdvisorTemplate" type="Panel" parent="MainUI/AdvisorUI/ScrollContainer/GridContainer" unique_id=971885222]
 visible = false
 custom_minimum_size = Vector2(131, 174)
 layout_mode = 2
 theme_override_styles/panel = ExtResource("3_8wxc5")
 
-[node name="HireButton" type="Button" parent="MainUI/AdvisorUI/GridContainer/AdvisorTemplate" unique_id=123637531]
+[node name="HireButton" type="Button" parent="MainUI/AdvisorUI/ScrollContainer/GridContainer/AdvisorTemplate" unique_id=123637531]
 layout_mode = 0
 offset_left = 10.0
 offset_top = 128.0
@@ -2842,7 +2846,7 @@ theme_override_styles/hover = ExtResource("3_a7rub")
 theme_override_styles/disabled = ExtResource("5_8kplt")
 text = "hire"
 
-[node name="InfoLabel" type="Label" parent="MainUI/AdvisorUI/GridContainer/AdvisorTemplate" unique_id=2008462695]
+[node name="InfoLabel" type="Label" parent="MainUI/AdvisorUI/ScrollContainer/GridContainer/AdvisorTemplate" unique_id=2008462695]
 layout_mode = 0
 offset_left = 10.0
 offset_top = 9.0

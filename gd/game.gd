@@ -13,7 +13,7 @@ extends CanvasLayer
 	$WorkUI/ChangePanel/VBoxContainer/Action1,
 	$WorkUI/ChangePanel/VBoxContainer/Action2,
 	$WorkUI/ChangePanel/VBoxContainer/Action3,
-	$WorkUI/ChangePanel/VBoxContainer/Action4cha
+	$WorkUI/ChangePanel/VBoxContainer/Action4
 ]
 @onready var change_work_button: Button = $WorkUI/ChangeButton
 
@@ -128,8 +128,8 @@ var p_upgrades_cards: Dictionary = {}
 ]
 
 var advisor_cards: Dictionary = {}
-@onready var advisor_lists: GridContainer = $AdvisorUI/GridContainer
-@onready var advisor_template: Panel = $AdvisorUI/GridContainer/AdvisorTemplate
+@onready var advisor_lists: GridContainer = $AdvisorUI/ScrollContainer/GridContainer
+@onready var advisor_template: Panel = $AdvisorUI/ScrollContainer/GridContainer/AdvisorTemplate
 
 @onready var law_advisor_slot: Array[Button] = [
 	$LawUI/HBoxContainer2/Panel/Button,
@@ -476,8 +476,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		selfwork()
 	elif event.is_action_pressed("work") and Events.current_work_mode == Events.work_mode.accelerate_research:
 		accelerate_research()
+	elif event.is_action_pressed("work") and Events.current_work_mode == Events.work_mode.military_drill:
+		military_drill()
+	elif event.is_action_pressed("work") and Events.current_work_mode == Events.work_mode.political_rally:
+		political_rally()
 		
-	
 func _physics_process(delta: float) -> void:
 	if Events.revolt_active == true:
 		tickk_cd += delta
@@ -666,8 +669,12 @@ func refresh_all_ui() -> void:
 				
 		for id in advisor_cards:
 			var btn: Button = advisor_cards[id]["btn"]
+			var cost_ad: float = float(Events.advisors[id].get("cost", 0.0))
 			if Events.has_advisor(id):
 				btn.text = "Hired"
+				btn.disabled = true
+			elif Events.treasury < cost_ad:
+				btn.text = "not enough"
 				btn.disabled = true
 			else:
 				btn.text = "Hire"
@@ -758,6 +765,13 @@ func refresh_all_ui() -> void:
 			produce_button.disabled = false
 			produce_button.text = "produce"
 			
+		if Events.treasury <= 0.0:
+			recruit_button.disabled = true
+			recruit_button.text = "not enough"
+		else:
+			recruit_button.disabled = false
+			recruit_button.text = "recruit"
+			
 		overview_circle.visible = not Events.tree_research_started
 		cancel_tree_research.visible = Events.tree_research_started
 		check_milestones()
@@ -778,9 +792,9 @@ func on_work_pressed() -> void:
 		Events.work_mode.accelerate_research:
 			accelerate_research()
 		Events.work_mode.military_drill:
-			pass
+			military_drill()
 		Events.work_mode.political_rally:
-			pass
+			political_rally()
 
 func apply_cam_shake() -> void:
 	match current_combo:
@@ -863,7 +877,7 @@ func accelerate_research() -> void:
 	Events.accelerate_research(0.1)
 	tree_progress_ov.value = Events.tree_research_time
 	squishy_empire()
-	spawn_floating_research()
+	spawn_floating_empire("research time +1%")
 	refresh_all_ui()
 	
 func squishy_empire() -> void:
@@ -876,10 +890,18 @@ func military_drill() -> void:
 	var tweena: Tween = create_tween()
 	tweena.tween_property(work_button, "scale", Vector2(1.5, 1.5), 0.05)
 	tweena.tween_property(work_button, "scale", Vector2(1., 1), 0.1)
-	Events.accelerate_research(0.1)
-	tree_progress_ov.value = Events.tree_research_time
+	Events.military_drill(10.0)
 	squishy_empire()
-	spawn_floating_research()
+	spawn_floating_empire("military size +10")
+	refresh_all_ui()
+	
+func political_rally() -> void:
+	var tweena: Tween = create_tween()
+	tweena.tween_property(work_button, "scale", Vector2(1.5, 1.5), 0.05)
+	tweena.tween_property(work_button, "scale", Vector2(1., 1), 0.1)
+	Events.political_rally(0.05)
+	squishy_empire()
+	spawn_floating_empire("political power +0.05")
 	refresh_all_ui()
 
 # SETUP LOGIC
@@ -1123,10 +1145,10 @@ func spawn_floating_label() -> void:
 	await tween.finished
 	dup.queue_free()
 	
-func spawn_floating_research() -> void:
+func spawn_floating_empire(type: String) -> void:
 	var dup: Label = empire_floating.duplicate()
 	empire_floating.get_parent().add_child(dup)
-	dup.text = "+1% research time"
+	dup.text = type
 	dup.position.x = randi_range(140, 180)
 	var tween: Tween = create_tween()
 	var tween_opa: Tween = create_tween()
@@ -1275,6 +1297,12 @@ func check_winlose() -> void:
 		Events.game_running = false
 		game_lose = true
 		winlose_label.text = "You lose"
+		winlose_panel.visible = true
+		refresh_all_ui()
+	if Events.prestige >= 5.0:
+		Events.game_running = false
+		game_lose = true
+		winlose_label.text = "You win"
 		winlose_panel.visible = true
 		refresh_all_ui()
 

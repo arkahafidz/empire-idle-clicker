@@ -161,6 +161,20 @@ const advisors: Dictionary = {
 		"desc": "political power +15%",
 		"cost": 500,
 		"pp_ps": 0.15
+	},
+	"ad4": {
+		"name": "Lt. Roger",
+		"type": "military",
+		"desc": "military satisfaction +20%",
+		"cost": 750,
+		"m_satis": 20.0
+	},
+	"ad5": {
+		"name": "Timothy",
+		"type": "scholar",
+		"desc": "research time +20%",
+		"cost": 800,
+		"rt": 0.2
 	}
 }
 
@@ -500,13 +514,16 @@ func get_military_cost_ps() -> float:
 	return (military_size * 0.05)
 	
 func get_military_satisfaction() -> float:
+	var total: float = 0.0
 	if current_military == military_level.high:
-		return 90.0
+		total = 80.0
 	elif current_military == military_level.medium:
-		return 50.0
+		total = 40.0
 	elif current_military == military_level.low:
-		return 20.0
-	return 0.0
+		total = 20.0	
+	if has_advisor("ad4"):
+		total += 20.0
+	return clampf(total, 0.0, 100.0)
 	
 func get_government_satisfaction() -> float:
 	if current_government == governemnt_level.high:
@@ -802,7 +819,10 @@ func choose_tree(id: String) -> bool:
 	return true
 		
 func tick_research(delta: float) -> void:
-	tree_research_time += delta
+	var speed_mult: float = 1.0
+	if has_advisor("ad5"):
+		speed_mult += 0.2
+	tree_research_time += delta * speed_mult
 	if tree_research_time >= 10.0:
 		var done: String = researching_tree_id
 		tree_research_started = false
@@ -985,6 +1005,12 @@ func tick_revolt() -> String:
 # MILITARY LOGIC
 func military_drill(amt: float) -> bool:
 	military_size += amt
+	ui_changed.emit()
+	return true
+	
+# RALLY LOGIC
+func political_rally(amt: float) -> bool:
+	political_power += amt
 	ui_changed.emit()
 	return true
 	
