@@ -314,6 +314,11 @@ font = ExtResource("2_a7rub")
 font_size = 30
 font_color = Color(0, 0, 0, 1)
 
+[sub_resource type="LabelSettings" id="LabelSettings_eqmtf"]
+font = ExtResource("2_a7rub")
+font_size = 20
+font_color = Color(0, 0, 0, 1)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_66cgr"]
 bg_color = Color(0, 0, 0, 1)
 corner_radius_top_left = 10
@@ -821,7 +826,7 @@ label_settings = SubResource("LabelSettings_agxn6")
 
 [node name="UpgradeButton" type="Button" parent="MainUI/UpgradeUI/VBoxContainer/UpgradeTemplate" unique_id=1028380582]
 layout_mode = 0
-offset_left = 272.0
+offset_left = 263.0
 offset_top = 8.0
 offset_right = 368.0
 offset_bottom = 39.0
@@ -838,17 +843,36 @@ theme_override_styles/hover = ExtResource("3_a7rub")
 theme_override_styles/disabled = ExtResource("5_8kplt")
 text = "Upgrade"
 
+[node name="MaxButton" type="Button" parent="MainUI/UpgradeUI/VBoxContainer/UpgradeTemplate" unique_id=65878821]
+layout_mode = 0
+offset_left = 322.0
+offset_top = 43.0
+offset_right = 370.0
+offset_bottom = 72.0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_a7rub")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_863k2")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_y5plf")
+theme_override_styles/hover = ExtResource("3_a7rub")
+theme_override_styles/disabled = ExtResource("5_8kplt")
+text = "max"
+
 [node name="BulkEdit" type="LineEdit" parent="MainUI/UpgradeUI/VBoxContainer/UpgradeTemplate" unique_id=579786703]
 layout_mode = 0
-offset_left = 272.0
+offset_left = 263.0
 offset_top = 43.0
-offset_right = 368.0
+offset_right = 317.08334
 offset_bottom = 72.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_selected_color = Color(0, 0, 0, 1)
 theme_override_colors/font_placeholder_color = Color(0, 0, 0, 0.6)
 theme_override_styles/normal = ExtResource("3_a7rub")
-placeholder_text = "buy amount"
+placeholder_text = "amount"
 alignment = 1
 max_length = 1
 context_menu_enabled = false
@@ -1077,10 +1101,10 @@ show_percentage = false
 [node name="ChangePanel" type="Panel" parent="MainUI/WorkUI" unique_id=1385568291]
 visible = false
 layout_mode = 0
-offset_left = 264.0
-offset_top = 196.0
-offset_right = 389.0
-offset_bottom = 292.0
+offset_left = 247.0
+offset_top = 443.0
+offset_right = 372.0
+offset_bottom = 539.0
 tooltip_text = "your empire's quick stats"
 theme_override_styles/panel = ExtResource("3_8wxc5")
 
@@ -1829,6 +1853,25 @@ theme_override_styles/disabled = ExtResource("5_8kplt")
 toggle_mode = true
 text = "Upgrade"
 
+[node name="MilitaryButton" type="Button" parent="MainUI/NavigationUI/VBoxContainer" unique_id=2027558587]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_a7rub")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_863k2")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_y5plf")
+theme_override_styles/hover = ExtResource("3_a7rub")
+theme_override_styles/disabled = ExtResource("5_8kplt")
+toggle_mode = true
+text = "Military"
+
 [node name="RebirthButton" type="Button" parent="MainUI/NavigationUI/VBoxContainer" unique_id=1094503422]
 custom_minimum_size = Vector2(70, 70)
 layout_mode = 2
@@ -1847,25 +1890,6 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_fco5v")
 theme_override_styles/disabled = ExtResource("5_8kplt")
 toggle_mode = true
 text = "Prestige"
-
-[node name="MilitaryButton" type="Button" parent="MainUI/NavigationUI/VBoxContainer" unique_id=456063811]
-custom_minimum_size = Vector2(70, 70)
-layout_mode = 2
-mouse_default_cursor_shape = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
-theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
-theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
-theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
-theme_override_colors/font_disabled_color = Color(0, 0, 0, 1)
-theme_override_fonts/font = ExtResource("2_a7rub")
-theme_override_font_sizes/font_size = 20
-theme_override_styles/normal = SubResource("StyleBoxFlat_k3nvp")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_b7fts")
-theme_override_styles/hover = SubResource("StyleBoxFlat_fco5v")
-theme_override_styles/disabled = ExtResource("5_8kplt")
-toggle_mode = true
-text = "Military"
 
 [node name="PauseButton" type="Button" parent="MainUI/NavigationUI/VBoxContainer" unique_id=698038151]
 z_index = 3
@@ -2029,6 +2053,16 @@ offset_left = 289.0
 offset_top = 11.0
 offset_right = 339.0
 offset_bottom = 37.0
+text = "0"
+label_settings = SubResource("LabelSettings_mn4ff")
+horizontal_alignment = 1
+
+[node name="StabilityPSLabel" type="Label" parent="MainUI/StatsUI" unique_id=303854692]
+layout_mode = 0
+offset_left = 289.0
+offset_top = 37.0
+offset_right = 339.0
+offset_bottom = 63.0
 text = "0"
 label_settings = SubResource("LabelSettings_mn4ff")
 horizontal_alignment = 1
@@ -3529,24 +3563,34 @@ theme_override_styles/hover = ExtResource("3_a7rub")
 theme_override_styles/disabled = ExtResource("5_8kplt")
 text = "X"
 
+[node name="AcumulatedLabel" type="Label" parent="MainUI/OfflineUI" unique_id=1335439508]
+layout_mode = 0
+offset_left = 11.0
+offset_top = 111.0
+offset_right = 485.0
+offset_bottom = 149.75
+text = "You got $100"
+label_settings = SubResource("LabelSettings_s3ifu")
+horizontal_alignment = 1
+
 [node name="TimeLabel" type="Label" parent="MainUI/OfflineUI" unique_id=1961754969]
 layout_mode = 0
 offset_left = 17.0
-offset_top = 166.0
+offset_top = 153.0
 offset_right = 488.0
-offset_bottom = 192.0
+offset_bottom = 179.0
 text = "not playing game for 9h 9m"
 label_settings = SubResource("LabelSettings_agxn6")
 horizontal_alignment = 1
 
-[node name="AcumulatedLabel" type="Label" parent="MainUI/OfflineUI" unique_id=1335439508]
+[node name="InfoLabel" type="Label" parent="MainUI/OfflineUI" unique_id=164595531]
 layout_mode = 0
-offset_left = 11.0
-offset_top = 124.0
-offset_right = 485.0
-offset_bottom = 162.75
-text = "You got $100"
-label_settings = SubResource("LabelSettings_s3ifu")
+offset_left = 163.0
+offset_top = 184.0
+offset_right = 340.0
+offset_bottom = 209.83333
+text = "(30% of your income/s)"
+label_settings = SubResource("LabelSettings_eqmtf")
 horizontal_alignment = 1
 
 [node name="WinLoseUI" type="Panel" parent="MainUI" unique_id=596398003]

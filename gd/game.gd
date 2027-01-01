@@ -457,9 +457,12 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if Events.game_running == false:
 		return
-	if event.is_action_pressed("work") and selfwork_space_cd <= 0.0:
+	if event.is_action_pressed("work") and Events.current_work_mode == Events.work_mode.work and selfwork_space_cd <= 0.0:
 		selfwork_space_cd = 0.1
 		selfwork()
+	elif event.is_action_pressed("work") and Events.current_work_mode == Events.work_mode.accelerate_research:
+		accelerate_research()
+		
 	
 func _physics_process(delta: float) -> void:
 	if Events.revolt_active == true:
@@ -744,7 +747,7 @@ func on_work_pressed() -> void:
 		Events.work_mode.work:
 			selfwork()
 		Events.work_mode.accelerate_research:
-			pass
+			accelerate_research()
 
 func apply_cam_shake() -> void:
 	match current_combo:
@@ -819,7 +822,7 @@ func spawn_pickaxe_particles() -> void:
 	dup.queue_free()
 		
 func accelerate_research() -> void:
-	Events.accelerate_research(0.5)
+	Events.accelerate_research(0.1)
 	tree_progress_ov.value = Events.tree_research_time
 	refresh_all_ui()
 
@@ -1173,8 +1176,16 @@ func offline_popup() -> void:
 	if Events.pending_offline_gain <= 0:
 		return
 	var time: int = int(Events.pending_offline / 60.0)
+	var hours: int = time / 60
+	var mins: int = time % 60
+	var text: String = ""
+	if hours > 0:
+		text = str(hours) + "h " + str(mins) + "m"
+	else:
+		text = str(mins) + "m"
+	
 	offline_panel.visible = true
-	time_offline_label.text = "not playing game for " + str(time) + " mins"
+	time_offline_label.text = "not playing game for " + text
 	acumulated_label.text = "you got $" + str(Events.pending_offline_gain)
 	Events.pending_offline = 0
 	Events.pending_offline_gain = 0
@@ -1198,7 +1209,7 @@ func restart() -> void:
 func play_pause() -> void:
 	if incidents_cd > 0.0:
 		if Events.game_running == true:
-			pause_button.text = "▶ \n paused"
+			pause_button.text = "▶"
 			Events.game_running = false
 		elif Events.game_running == false:
 			pause_button.text = "⏸"
@@ -1299,6 +1310,7 @@ func dynamic_upgrades_ui() -> void:
 		var qty_label: Label = card.get_node("QuantityLabel")
 		var upgrade_button: Button = card.get_node("UpgradeButton")
 		var bulk_edit: LineEdit = card.get_node("BulkEdit")
+		var max_button: Button = card.get_node("MaxButton")
 		
 		var title: String = str(data.get("title", id))
 		var cost: float = float(data.get("cost", 0.0))
@@ -1313,12 +1325,19 @@ func dynamic_upgrades_ui() -> void:
 			if Events.buy_upgrade_bulk(id, amount) > 0:
 				play_sfx(upgrade_sfx)
 			)
+		max_button.pressed.connect(func() -> void:
+			var max_mat: int = Events.get_max_upgrades(id)
+			if max_mat > 0 and Events.buy_upgrade_bulk(id, max_mat) > 0:
+				play_sfx(upgrade_sfx)
+			)
+			
 		upgrades_cards[id] = {
 			"root": card,
 			"btn": upgrade_button,
 			"qty": qty_label,
 			"cost": cost_label,
-			"bulk": bulk_edit
+			"bulk": bulk_edit,
+			"maxbtn": max_button
 		}
 
 func get_bulk_amount(id: String) -> int:
@@ -1571,7 +1590,7 @@ func r_option_triggered(choice: int) -> void:
 	if Events.game_running == false:
 		pause_button.text = "⏸"
 	elif Events.game_running == true:
-		pause_button.text = "▶ \n paused"
+		pause_button.text = "▶"
 	
 	var opts: Array = Events.revolt_data[Events.current_revolt_id].get("options", [])
 	var action: String = str(opts[choice].get("action", ""))
@@ -1613,7 +1632,7 @@ func c_option_triggered(choice: int) -> void:
 	if Events.game_running == false:
 		pause_button.text = "⏸"
 	elif Events.game_running == true:
-		pause_button.text = "▶ \n paused"
+		pause_button.text = "▶"
 	
 	var opts: Array = Events.coup_data[Events.current_coup_id].get("options", [])
 	var action: String = str(opts[choice].get("action", ""))
@@ -1651,7 +1670,7 @@ func i_option_triggered(choice: int) -> void:
 	if Events.game_running == false:
 		pause_button.text = "⏸"
 	elif Events.game_running == true:
-		pause_button.text = "▶ \n paused"
+		pause_button.text = "▶"
 	
 	var opts: Array = Events.impeach_data[Events.current_impeach_id].get("options", [])
 	var action: String = str(opts[choice].get("action", ""))

@@ -491,6 +491,21 @@ func get_internal_id() -> Array[int]:
 		texts.append(1)
 	return texts
 	
+func get_max_upgrades(id: String) -> int:
+	var u: Dictionary = upgrades[id]
+	var base: float = float(u["cost"])
+	var mult: float = float(u["costx"])
+	
+	if treasury < base:
+		return 0
+	if is_equal_approx(mult, 1.0):
+		return int(float(treasury / base))
+		
+	var val: float = (treasury * (mult - 1.0) / base) + 1.0
+	var count: int = int(floor(log(val) / log(mult)))
+	
+	return count
+	
 # UPGRADES LOGIC
 func buy_prestige_upgrade(id: String) -> bool:
 	var u: Dictionary = prestige_upgrades[id]
