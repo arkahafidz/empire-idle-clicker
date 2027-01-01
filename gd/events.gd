@@ -7,7 +7,7 @@ signal camera_shake_triggered(amt: float)
 enum tax_level { low, medium, high}
 enum military_level {low, medium, high}
 enum governemnt_level {low, medium, high}
-enum work_mode {work, accelerate_research}
+enum work_mode {work, accelerate_research, military_drill, political_rally}
 
 # STATS
 var political_power: float = 10.0
@@ -144,26 +144,23 @@ const advisors: Dictionary = {
 	"ad1": {
 		"name": "Anthonny",
 		"type": "economist",
-		"desc": "political power +5%",
+		"desc": "income +10%",
 		"cost": 150,
-		"stab_ps": 0.1,
-		"pp_ps": 0.05
+		"ips_ps": 1.10
 	},
 	"ad2": {
 		"name": "John Sim",
-		"type": "economist",
-		"desc": "political power +5%",
-		"cost": 300,
-		"stab_ps": 0.3,
-		"pp_ps": 0.2
+		"type": "propagandist",
+		"desc": "stability +0.8",
+		"cost": 500,
+		"stab_ps": 0.8,
 	},
 	"ad3": {
 		"name": "Timothy",
-		"type": "economist",
-		"desc": "political power +5%",
+		"type": "politician",
+		"desc": "political power +15%",
 		"cost": 500,
-		"stab_ps": 0.6,
-		"pp_ps": 0.4
+		"pp_ps": 0.15
 	}
 }
 
@@ -409,6 +406,20 @@ func get_stability_ps() -> float:
 		total -= 0.5
 	if res_water < population * 0.1:
 		total -= 0.5
+	if has_advisor("ad2"):
+		total += 0.8
+	if has_tree("open_market"):
+		total -= 0.4
+	if has_tree("invest_economy"):
+		total -= 0.6
+	if has_tree("give_absolute_freedom"):
+		total -= 1.0
+	if has_tree("empire_control"):
+		total += 0.7
+	if has_tree("media_control"):
+		total += 0.4
+	if has_tree("proclaim_military"):
+		total += 0.8
 	
 	return total
 	
@@ -435,6 +446,8 @@ func get_income_mult() -> float:
 		mult *= 1.2
 	if has_tree("give_absolute_freedom"):
 		mult *= 1.4
+	if has_advisor("ad1"):
+		mult *= 1.10
 	return mult
 	
 func get_ips() -> float:
@@ -843,14 +856,11 @@ func hire_advisor(id: String) -> bool:
 	
 func advisor_effect() -> void:
 	if has_advisor("ad1"):
-		stability += 0.1
-		political_power -= 0.05
+		print("ada")
 	if has_advisor("ad2"):
-		stability += 0.3
-		political_power -= 0.2
+		stability += 0.8
 	if has_advisor("ad3"):
-		stability += 0.6
-		political_power -= 0.4
+		print("ok")
 
 func fire_advisor(id: String) -> bool:
 	hired_advisors.erase(id)
@@ -938,6 +948,7 @@ func convert_prod_reso() -> bool:
 	
 	if reso_name == "food":
 		res_food += amt
+	if reso_name == "water":
 		res_water += amt
 	else:
 		print("error")
@@ -970,6 +981,12 @@ func tick_revolt() -> String:
 		revolt_active = false
 		return "win"
 	return "idk"
+	
+# MILITARY LOGIC
+func military_drill(amt: float) -> bool:
+	military_size += amt
+	ui_changed.emit()
+	return true
 	
 # DANGER ZONE :3
 func reset_the_whole_game() -> void:

@@ -11,7 +11,9 @@ extends CanvasLayer
 @onready var change_panel: Panel = $WorkUI/ChangePanel
 @onready var change_buttons: Array[Button] = [
 	$WorkUI/ChangePanel/VBoxContainer/Action1,
-	$WorkUI/ChangePanel/VBoxContainer/Action2
+	$WorkUI/ChangePanel/VBoxContainer/Action2,
+	$WorkUI/ChangePanel/VBoxContainer/Action3,
+	$WorkUI/ChangePanel/VBoxContainer/Action4cha
 ]
 @onready var change_work_button: Button = $WorkUI/ChangeButton
 
@@ -252,8 +254,8 @@ var upgrades_cards: Dictionary = {}
 ]
 
 # IMPEACH
-@onready var impeach_panel: Panel = $CoupUI
-@onready var impeach_label: Label = $CoupUI/Label
+@onready var impeach_panel: Panel = $ImpeachUI
+@onready var impeach_label: Label = $ImpeachUI/Label
 @onready var impeach_options: Array[Button] = [
 	$ImpeachUI/VBoxContainer/Option1,
 	$ImpeachUI/VBoxContainer/Option2,
@@ -511,7 +513,10 @@ func _physics_process(delta: float) -> void:
 		check_milestones()
 		
 		Events.treasury -= Events.get_military_cost_ps()
-		Events.political_power += (0.1 * Events.stability_penalty_political())
+		var pp_mult: float = 1.0
+		if Events.has_advisor("ad3"):
+			pp_mult = 1.15
+		Events.political_power += (0.1 * Events.stability_penalty_political() * pp_mult)
 		var consumption: float = float(Events.population) * 0.05
 		Events.res_food -= consumption
 		Events.res_water -= consumption
@@ -772,6 +777,10 @@ func on_work_pressed() -> void:
 			selfwork()
 		Events.work_mode.accelerate_research:
 			accelerate_research()
+		Events.work_mode.military_drill:
+			pass
+		Events.work_mode.political_rally:
+			pass
 
 func apply_cam_shake() -> void:
 	match current_combo:
@@ -815,7 +824,7 @@ func selfwork() -> void:
 				Events.selfwork_hit = true
 				spawn_floating_label()
 			else:
-				hit_chance_miss += 5.0
+				hit_chance_miss += 0.05
 				total_gained = Events.get_cps() * current_combo * 0.1
 				Events.treasury += total_gained
 				spawn_floating_income(total_gained)
@@ -862,6 +871,16 @@ func squishy_empire() -> void:
 	tween.tween_property(whole_empire, "scale", Vector2(1.1, 0.8), 0.1)
 	tween.tween_property(whole_empire, "scale", Vector2(0.8, 1.1), 0.1)
 	tween.tween_property(whole_empire, "scale", Vector2.ONE, 0.1)
+	
+func military_drill() -> void:
+	var tweena: Tween = create_tween()
+	tweena.tween_property(work_button, "scale", Vector2(1.5, 1.5), 0.05)
+	tweena.tween_property(work_button, "scale", Vector2(1., 1), 0.1)
+	Events.accelerate_research(0.1)
+	tree_progress_ov.value = Events.tree_research_time
+	squishy_empire()
+	spawn_floating_research()
+	refresh_all_ui()
 
 # SETUP LOGIC
 func setup_nav_buttons() -> void:
@@ -910,7 +929,9 @@ func setup_government_buttons() -> void:
 func setup_change_buttons() -> void:
 	var modes = [
 		Events.work_mode.work,
-		Events.work_mode.accelerate_research
+		Events.work_mode.accelerate_research,
+		Events.work_mode.military_drill,
+		Events.work_mode.political_rally
 	]
 	for a in range(change_buttons.size()):
 		var btn: Button = change_buttons[a]
@@ -1026,7 +1047,9 @@ func sync_focused_milestone() -> void:
 func sync_work_mode_ui() -> void:
 	var modes = [
 		Events.work_mode.work,
-		Events.work_mode.accelerate_research
+		Events.work_mode.accelerate_research,
+		Events.work_mode.military_drill,
+		Events.work_mode.political_rally
 	]
 	for a in range(change_buttons.size()):
 		var btn: Button = change_buttons[a]
@@ -1045,6 +1068,12 @@ func sync_work_mode_ui() -> void:
 			else:
 				work_button.text = "no research"
 				work_button.disabled = true
+		Events.work_mode.military_drill:
+			work_button.text = "drill"
+			work_button.disabled = false
+		Events.work_mode.political_rally:
+			work_button.text = "rally"
+			work_button.disabled = false
 		
 # PANEL LOGIC
 func toggle_panel(key: String) -> void:
@@ -1613,9 +1642,9 @@ func fire_advisor(button_index: int) -> void:
 # MILITARY LOGIC
 func recruit_military() -> void:
 	if Events.treasury >= Events.get_military_cost():
+		Events.treasury -= Events.get_military_cost()
 		Events.military_size += 100.0
 		Events.military_cost_base *= 1.2
-		Events.treasury -= Events.military_cost_recruit
 	refresh_all_ui()
 	
 # REVOLT LOGIC

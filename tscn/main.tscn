@@ -900,7 +900,6 @@ middle_mouse_paste_enabled = false
 drag_and_drop_selection_enabled = false
 
 [node name="WorkUI" type="Panel" parent="MainUI" unique_id=774302830]
-visible = false
 offset_left = 650.0
 offset_right = 1052.0
 offset_bottom = 648.0
@@ -960,10 +959,10 @@ anchor_left = 0.48800004
 anchor_top = 0.72800004
 anchor_right = 0.48800004
 anchor_bottom = 0.72800004
-offset_left = 59.82399
-offset_top = -67.74402
-offset_right = 167.82399
-offset_bottom = -37.74402
+offset_left = 60.82399
+offset_top = -80.74402
+offset_right = 168.82399
+offset_bottom = -50.74402
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(54, 32)
@@ -1118,19 +1117,19 @@ show_percentage = false
 [node name="ChangePanel" type="Panel" parent="MainUI/WorkUI" unique_id=1385568291]
 visible = false
 layout_mode = 0
-offset_left = 247.0
-offset_top = 443.0
-offset_right = 372.0
-offset_bottom = 539.0
+offset_left = 257.0
+offset_top = 429.0
+offset_right = 366.0
+offset_bottom = 633.0
 tooltip_text = "your empire's quick stats"
 theme_override_styles/panel = ExtResource("3_8wxc5")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MainUI/WorkUI/ChangePanel" unique_id=2541349]
 layout_mode = 0
-offset_left = 12.0
+offset_left = 4.0
 offset_top = 7.0
-offset_right = 112.0
-offset_bottom = 47.0
+offset_right = 104.0
+offset_bottom = 89.0
 
 [node name="Action1" type="Button" parent="MainUI/WorkUI/ChangePanel/VBoxContainer" unique_id=1647606971]
 custom_minimum_size = Vector2(100, 0)
@@ -1166,6 +1165,42 @@ theme_override_styles/hover = ExtResource("3_a7rub")
 theme_override_styles/disabled = ExtResource("5_8kplt")
 text = "Accelerate
 research"
+
+[node name="Action3" type="Button" parent="MainUI/WorkUI/ChangePanel/VBoxContainer" unique_id=1498529080]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+tooltip_text = "work and get $$$"
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_a7rub")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_863k2")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_y5plf")
+theme_override_styles/hover = ExtResource("3_a7rub")
+theme_override_styles/disabled = ExtResource("5_8kplt")
+text = "Military
+Drill"
+
+[node name="Action4" type="Button" parent="MainUI/WorkUI/ChangePanel/VBoxContainer" unique_id=173749266]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+tooltip_text = "work and get $$$"
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_a7rub")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_863k2")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_y5plf")
+theme_override_styles/hover = ExtResource("3_a7rub")
+theme_override_styles/disabled = ExtResource("5_8kplt")
+text = "Political
+Rally"
 
 [node name="LawUI" type="Panel" parent="MainUI" unique_id=1317705041]
 visible = false
